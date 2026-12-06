@@ -16,7 +16,6 @@
       --accent-2: #10b981;
       --warn: #f59e0b;
       --danger: #ef4444;
-      --purple: #a78bfa;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -31,12 +30,11 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Top bar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(2, 6, 23, 0.92);
+      background: rgba(2, 6, 23, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
@@ -46,28 +44,16 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 16px;
-      color: #f8fafc;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: #f8fafc; }
     .brand-badge {
       background: linear-gradient(135deg, #06b6d4, #2563eb);
       color: #fff;
       padding: 6px 10px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
     }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .search-box {
       background: var(--bg-soft);
       border: 1px solid var(--border);
@@ -99,13 +85,12 @@
     .btn-green { background: #059669; border-color: #10b981; }
     .btn-green:hover { background: #047857; }
 
-    /* Layout */
     .layout {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 24px;
+      grid-template-columns: 280px 1fr;
+      gap: 22px;
       padding: 20px;
     }
     @media (max-width: 960px) {
@@ -113,7 +98,6 @@
       .sidebar { position: static !important; max-height: none !important; }
     }
 
-    /* Sidebar */
     .sidebar {
       position: sticky;
       top: 72px;
@@ -139,18 +123,12 @@
       padding: 6px 10px;
       border-radius: 8px;
       color: #cbd5e1;
-      font-size: 13px;
+      font-size: 12.5px;
       margin-bottom: 2px;
     }
     .nav-link:hover { background: var(--bg-soft); color: #fff; text-decoration: none; }
 
-    /* Role filter pills */
-    .role-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .role-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .role-pill {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -163,13 +141,8 @@
       transition: .15s;
     }
     .role-pill:hover { border-color: var(--accent); color: #fff; }
-    .role-pill.active {
-      background: #0284c7;
-      border-color: #38bdf8;
-      color: #fff;
-    }
+    .role-pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
 
-    /* Main content cards */
     .section {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -178,7 +151,7 @@
       margin-bottom: 20px;
     }
     .section.hidden-by-filter { display: none; }
-    h1 { font-size: 24px; margin: 0 0 8px; color: #f8fafc; }
+    h1 { font-size: 23px; margin: 0 0 8px; color: #f8fafc; }
     h2 {
       font-size: 18px;
       margin: 0 0 12px;
@@ -200,9 +173,7 @@
     }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
-    @media (max-width: 820px) {
-      .grid-2, .grid-4 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 820px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
     .mini-card {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid var(--border);
@@ -223,46 +194,10 @@
     .callout.ok { border-left-color: var(--accent-2); background: rgba(16, 185, 129, 0.08); }
     .callout.danger { border-left-color: var(--danger); background: rgba(239, 68, 68, 0.08); }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0;
-      font-size: 13px;
-    }
-    th, td {
-      border: 1px solid #1e293b;
-      padding: 8px 10px;
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      background: #1e293b;
-      color: #f8fafc;
-      font-weight: 700;
-    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    th, td { border: 1px solid #1e293b; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #1e293b; color: #f8fafc; font-weight: 700; }
     tr:nth-child(even) td { background: rgba(30, 41, 59, 0.35); }
-
-    .flow {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin: 12px 0;
-      padding: 12px;
-      background: #020617;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-    }
-    .flow-step {
-      background: #1e293b;
-      border: 1px solid #334155;
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #f8fafc;
-    }
-    .flow-arrow { color: var(--accent); font-weight: 800; }
 
     code {
       background: #1e293b;
@@ -286,18 +221,8 @@
     .badge.amber { color: #fcd34d; border-color: #92400e; background: #451a03; }
     .badge.purple { color: #ddd6fe; border-color: #5b21b6; background: #2e1065; }
 
-    .faq-item {
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      background: rgba(15, 23, 42, 0.5);
-    }
-    .faq-q { font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
-
-    /* Print / PDF styles */
     @media print {
-      body { background: #fff !important; color: #0f172a !important; font-size: 11pt; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 10.5pt; }
       .topbar, .sidebar, .role-bar, .no-print { display: none !important; }
       .layout { display: block; padding: 0; max-width: 100%; }
       .section {
@@ -308,10 +233,10 @@
         margin-bottom: 14px;
       }
       .section.hidden-by-filter { display: block !important; }
-      h1, h2, h3, .faq-q, .mini-card b { color: #0f172a !important; }
+      h1, h2, h3, .mini-card b { color: #0f172a !important; }
       p, li, td { color: #1e293b !important; }
       th { background: #e2e8f0 !important; color: #0f172a !important; }
-      .mini-card, .flow, .flow-step, .faq-item { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+      .mini-card { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
       code { background: #e2e8f0 !important; color: #0369a1 !important; }
     }
   </style>
@@ -321,385 +246,337 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-badge">ERP</span>
-      <span>📖 Полное руководство пользователя • Платформа автоматизации 2026</span>
+      <span>📖 Руководство пользователя • Платформа автоматизации 2026</span>
     </div>
     <div class="top-actions">
-      <input id="searchInput" class="search-box" type="search" placeholder="🔍 Поиск: М-29, УПД, КС-2, PIN, Табель..." oninput="filterGuide()" />
+      <input id="searchInput" class="search-box" type="search" placeholder="🔍 Поиск: М-29, УПД, КС-2, PIN, Табель, ОТиТБ..." oninput="filterGuide()" />
       <button class="btn btn-primary" onclick="window.print()">🖨️ Сохранить в PDF</button>
       <a class="btn btn-green" id="backToDashBtn" href="./">📊 Вернуться к Дашборду</a>
     </div>
   </header>
 
   <div class="layout">
-    <!-- Навигация -->
     <aside class="sidebar">
-      <div class="side-title">1. Обзор платформы</div>
-      <a class="nav-link" href="#overview">🎯 Назначение и архитектура</a>
-      <a class="nav-link" href="#contours">🧭 4 контура и состав таблиц</a>
-      <a class="nav-link" href="#security">🔐 Роли, PIN-коды и 152-ФЗ</a>
-      <a class="nav-link" href="#ai-automation">🤖 Автоматизация (Gemini AI)</a>
+      <div class="side-title">1. О платформе</div>
+      <a class="nav-link" href="#sec-1">🎯 Назначение и Диспетчерский пульт</a>
+      <a class="nav-link" href="#sec-1-contours">🧭 4 контура и состав таблиц</a>
 
-      <div class="side-title">2. Инструкции по ролям</div>
-      <a class="nav-link" href="#role-director">👑 Руководитель / ГИП</a>
-      <a class="nav-link" href="#role-supply">📦 Снабженец и Кладовщик</a>
-      <a class="nav-link" href="#role-prod">🏗️ Производство и Прораб</a>
-      <a class="nav-link" href="#role-bfu">💳 Финансы, БДР и КС-2 (БФУ)</a>
-      <a class="nav-link" href="#role-hr">👥 Кадры (152-ФЗ) и ОТиТБ</a>
+      <div class="side-title">2. Доступы и автоматизация</div>
+      <a class="nav-link" href="#sec-2-access">🔐 Персонально-ролевой доступ и 152-ФЗ</a>
+      <a class="nav-link" href="#sec-2-ai">🤖 Автоматизация ввода и ИИ-агент</a>
 
-      <div class="side-title">3. Дашборды и поддержка</div>
-      <a class="nav-link" href="#dashboards">📊 Веб-дашборды и ярлыки</a>
-      <a class="nav-link" href="#faq">🛠️ Защита формул, ошибки и FAQ</a>
-      <a class="nav-link" href="#support">🆘 Техподдержка платформы</a>
+      <div class="side-title">3. Подробные инструкции по таблицам</div>
+      <a class="nav-link" href="#sec-3-1">🚀 3.1. Мастер-Реестр работ (13 папок)</a>
+      <a class="nav-link" href="#sec-3-2">📦 3.2. Мастер-Склад ТМЦ и М-29</a>
+      <a class="nav-link" href="#sec-3-3">📋 3.3. АРМ Снабжения объекта</a>
+      <a class="nav-link" href="#sec-3-4">💳 3.4. Финансы, БДР, КС-2 и ФОТ</a>
+      <a class="nav-link" href="#sec-3-5a">⏱️ 3.5. Табель СМР и Табель АУП</a>
+      <a class="nav-link" href="#sec-3-5b">👥 3.6. Реестр сотрудников (152-ФЗ)</a>
+      <a class="nav-link" href="#sec-3-5c">🛡️ 3.7. Матрица ОТиТБ и уведомления</a>
+      <a class="nav-link" href="#sec-3-5d">📨 3.8. Корреспонденция и Отделы</a>
+
+      <div class="side-title">4. Расписание и поддержка</div>
+      <a class="nav-link" href="#sec-triggers">⏰ Авто-триггеры и ярлыки дашборда</a>
+      <a class="nav-link" href="#sec-support">🆘 ИИ-помощник и Техподдержка</a>
     </aside>
 
-    <!-- Основной контент -->
     <main>
-      <!-- Фильтр по ролям -->
       <div class="role-bar no-print">
         <button class="role-pill active" onclick="setRoleFilter('all', this)">🌐 Весь гайд</button>
         <button class="role-pill" onclick="setRoleFilter('director', this)">👑 Руководитель / ГИП</button>
         <button class="role-pill" onclick="setRoleFilter('supply', this)">📦 Снабжение / Склад</button>
         <button class="role-pill" onclick="setRoleFilter('prod', this)">🏗️ Производство</button>
-        <button class="role-pill" onclick="setRoleFilter('bfu', this)">💳 БФУ / Бухгалтерия</button>
+        <button class="role-pill" onclick="setRoleFilter('bfu', this)">💳 Финансы / БФУ</button>
         <button class="role-pill" onclick="setRoleFilter('hr', this)">👥 Кадры / ОТиТБ</button>
       </div>
 
-      <!-- 1. Обзор -->
-      <section id="overview" class="section hero" data-roles="all director supply prod bfu hr">
-        <h1>Платформа автоматизации строительно-монтажной компании (2026)</h1>
+      <!-- РАЗДЕЛ 1 -->
+      <section id="sec-1" class="section hero" data-roles="all director supply prod bfu hr">
+        <h1>1. О платформе: назначение и Интерактивный Диспетчерский пульт</h1>
         <p>
-          Единая сквозная система управления объектами строительства: от загрузки сметы и закупки ТМЦ до выдачи материалов по М-29, учёта табелей, расчёта ФОТ, закрытия актов КС-2 и онлайн-дашбордов руководителя.
+          Платформа предназначена для <b>автоматизации управления и контроля операционной деятельности и ресурсов компании в строительно-монтажной сфере</b> (объекты, материалы и склад, трудовые ресурсы и выработка, бюджеты и маржинальность).
         </p>
+        <div class="callout warn">
+          <b>Важно о позиционировании:</b> платформа <b>не подменяет</b> собой системы регламентированного бухгалтерского и налогового учёта (<b>1С:Бухгалтерия</b>, <b>1С:ЗУП</b>), CRM-системы (<b>Битрикс24</b> и др.). Она закрывает контур оперативного управления и контроля в реальном времени, а при необходимости может быть настроена на <b>обмен данными</b> с 1С, Битрикс24 и другими учётными системами.
+        </div>
+        <h3>Интерактивный Диспетчерский пульт (4 функциональных экрана / дашборда)</h3>
+        <p>Платформа развёрнута в форме интерактивного диспетчерского пульта (работает на ПК и смартфоне) с актуальными данными о всех ресурсах компании и операционной деятельности:</p>
         <div class="grid-4">
           <div class="mini-card">
-            <b>📄 Привычные Google Таблицы</b>
-            Сотрудники работают в понятных таблицах с нативными меню — обучение занимает 15 минут.
+            <b>1. Главная сводка (Руководитель)</b>
+            Портфель договоров и объектов, выручка КС-2, валовая маржа (БДР), БДДС, контроль поручений, штатная численность.
           </div>
           <div class="mini-card">
-            <b>☁️ Облачное Ядро</b>
-            Вся бизнес-логика, проверки и расчёты выполняются на сервере; в таблицах нет секретов и тяжёлого кода.
+            <b>2. Снабжение и комплектация</b>
+            Спецификации объектов, остатки и резервы Сводного склада, движение ТМЦ, выдача М-29, дефицит к закупке и светофоры УПД.
           </div>
           <div class="mini-card">
-            <b>🤖 Встроенный ИИ (Gemini)</b>
-            Автоматически распознаёт PDF/фото смет, спецификаций, УПД и КС-2, отсекая ошибки и дубли.
+            <b>3. Производство (СМР и Кадры)</b>
+            Производственный план и % выполнения СМР, сводный табель выработки часов по объектам/участкам, штат и допуски ОТиТБ.
           </div>
           <div class="mini-card">
-            <b>🔒 Строго по 152-ФЗ РФ</b>
-            Персональные данные (паспорта, СНИЛС) хранятся на Яндекс.Диске в РФ; в Google — только обезличенные Ник и Таб. №.
+            <b>4. Финансы и Экономика (БФУ)</b>
+            Исполнение БДР по объектам, закупки УПД vs предъявление КС-2, незавершёнка (WIP), расчёты ФОТ (Производство и АУП).
           </div>
         </div>
       </section>
 
-      <!-- 2. 4 контура и состав таблиц -->
-      <section id="contours" class="section" data-roles="all director supply prod bfu hr">
-        <h2>🧭 Архитектура: 4 контура и полный состав комплекта (21 таблица)</h2>
-        <p>Все таблицы связаны между собой через единый навигатор — <code>00_Паспорт_Комплекта_ID</code>. Данные вводятся <b>один раз</b> в точке возникновения и автоматически разносятся по зависимым таблицам и дашбордам.</p>
-
-        <div class="flow">
-          <div class="flow-step">1. Мастер-Реестр (Запуск объекта)</div>
-          <span class="flow-arrow">→</span>
-          <div class="flow-step">2. АРМ Снабжения (Спецификация AI + Запрос КП)</div>
-          <span class="flow-arrow">→</span>
-          <div class="flow-step">3. Мастер-Склад (УПД AI → Приход → Резерв → Акт М-29)</div>
-          <span class="flow-arrow">→</span>
-          <div class="flow-step">4. БДР объекта + Фин. регистр (Себестоимость vs КС-2)</div>
-          <span class="flow-arrow">→</span>
-          <div class="flow-step">5. Веб-Дашборды (Онлайн-срез)</div>
-        </div>
-
+      <section id="sec-1-contours" class="section" data-roles="all director supply prod bfu hr">
+        <h2>🧭 Состав рабочих таблиц по 4 функциональным контурам</h2>
+        <p>Все таблицы объединены в единый комплект через <code>00_Паспорт_Комплекта_ID</code> (единую карту ресурсов, ссылок и доступов):</p>
         <table>
           <thead>
             <tr>
               <th>Контур</th>
-              <th>Таблица / Модуль</th>
-              <th>Кто работает</th>
-              <th>Что вводится и что считается автоматически</th>
+              <th>Состав рабочих таблиц</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><span class="badge">Управление</span></td>
-              <td><b>00_Паспорт_Комплекта_ID</b></td>
-              <td>Админ / Директор</td>
-              <td>Единая карта всех ID папок, таблиц, ссылок на дашборды и Яндекс.Диск 152-ФЗ.</td>
+              <td><span class="badge">1. Управление</span></td>
+              <td><code>00_Паспорт_Комплекта_ID</code> • <b>Мастер-Реестр работ</b> и <b>Сводный мастер-реестр</b> • <b>Реестр корреспонденции и поручений</b> + <b>Реестр вложений</b> • <b>4 Реестра отделов</b> (ПТО, Снабжение, Финансы, Производство) • <b>Сейф PIN-кодов и Матрица допусков (Security_Vault / RBAC)</b>.</td>
             </tr>
             <tr>
-              <td><span class="badge">Управление</span></td>
-              <td><b>Мастер-Реестр работ 2026</b></td>
-              <td>Руководитель / ГИП</td>
-              <td>Регистрация объектов и договоров. По кнопке автоматически создаёт папки объекта, АРМ Снабжения и БДР.</td>
+              <td><span class="badge green">2. Снабжение и комплектация</span></td>
+              <td><b>Мастер-Склад ТМЦ и резервы</b> • <b>Эталонный Шаблон АРМ Снабжения</b> и индивидуальные <b>АРМ Снабжения [Код объекта]</b>.</td>
             </tr>
             <tr>
-              <td><span class="badge">Управление</span></td>
-              <td><b>Корреспонденция и поручения</b> + 4 Реестра отделов</td>
-              <td>Директор, Секретарь, Нач. отделов</td>
-              <td>Учёт входящих/исходящих писем, протоколов совещаний и поручений по отделам (ПТО, Снабжение, Финансы, Производство).</td>
+              <td><span class="badge amber">3. Производство</span></td>
+              <td><b>Производственный план</b> • <b>Табель (Производство)</b> и <b>Табель (АУП)</b> • <b>Реестр сотрудников</b> (обезличенный контур, синхронизируемый с Яндекс.Диском 152-ФЗ) • <b>Матрица ОТиТБ и Допусков</b>.</td>
             </tr>
             <tr>
-              <td><span class="badge green">Снабжение</span></td>
-              <td><b>АРМ Снабжения [Код объекта]</b></td>
-              <td>Снабженец, ПТО</td>
-              <td>Загрузка спецификации (AI), сверка со Складом, авто-рассылка запросов КП с архивацией PDF, сравнение цен 3 поставщиков, загрузка КС-2.</td>
-            </tr>
-            <tr>
-              <td><span class="badge green">Снабжение</span></td>
-              <td><b>Мастер-Склад ТМЦ и резервы</b></td>
-              <td>Кладовщик, Снабженец</td>
-              <td>Приход по УПД (Gemini AI), остатки и резервы под объекты, поиск наличия, выдача в монтаж с печатью <b>Акта М-29</b> и автосписанием в БДР.</td>
-            </tr>
-            <tr>
-              <td><span class="badge amber">Производство</span></td>
-              <td><b>Производственный план 2026</b></td>
-              <td>ГИП, Нач. участка</td>
-              <td>График СМР по объектам и месяцам, процент выполнения плана.</td>
-            </tr>
-            <tr>
-              <td><span class="badge amber">Производство</span></td>
-              <td><b>Табель 2026 (Производство / АУП)</b></td>
-              <td>Прораб, Нач. участка, Офис</td>
-              <td>Учёт часов по дням и объектам. Автоматически передаёт часы в Расчёты ФОТ.</td>
-            </tr>
-            <tr>
-              <td><span class="badge purple">Кадры 152-ФЗ</span></td>
-              <td><b>Реестр сотрудников</b> + <b>Матрица ОТиТБ</b></td>
-              <td>Кадровик, Инженер ОТиТБ</td>
-              <td>Обезличенная синхронизация штата с Яндекс.Диска, контроль сроков медосмотров и удостоверений.</td>
-            </tr>
-            <tr>
-              <td><span class="badge">БФУ</span></td>
-              <td><b>БДР объекта</b> + <b>Финансовый регистр КС-2</b> + <b>Расчёты ФОТ</b></td>
-              <td>Бухгалтер, Экономист, Директор</td>
-              <td>Автосбор фактических затрат ТМЦ (из М-29/УПД) и ФОТ (из Табелей), выручка по КС-2, валовая маржа и рентабельность.</td>
+              <td><span class="badge purple">4. Финансы и Экономика</span></td>
+              <td><b>Шаблон БДР и финотчет</b> и индивидуальные <b>БДР и финотчет [Код объекта]</b> • <b>Финансовый регистр затрат и КС-2</b> • <b>Расчеты с персоналом (Производство)</b> и <b>Расчеты с персоналом (АУП)</b>.</td>
             </tr>
           </tbody>
         </table>
       </section>
 
-      <!-- 3. Роли, PIN и 152-ФЗ -->
-      <section id="security" class="section" data-roles="all director supply prod bfu hr">
-        <h2>🔐 Безопасность, 5-значные PIN-коды (RBAC) и 152-ФЗ РФ</h2>
+      <!-- РАЗДЕЛ 2 -->
+      <section id="sec-2-access" class="section" data-roles="all director supply prod bfu hr">
+        <h2>🔐 2.1. Персонально-ролевая модель доступа (PIN / RBAC) и 152-ФЗ РФ</h2>
+        <p>В платформе действует <b>персонально-ролевая модель доступа</b>: роли и персональные права сотрудников определяются руководителем компании или уполномоченным лицом в закрытом <code>Security_Vault</code>.</p>
         <div class="grid-2">
           <div class="mini-card">
-            <b>🔑 Авторизация по 5-значному PIN-коду</b>
-            Критичные операции (проведение УПД, выдача М-29, рассылка КП, сторнирование, снятие блокировки, доступ к кадрам) требуют ввода личного 5-значного PIN-кода из закрытого <code>Security_Vault</code>. Каждое действие фиксируется в журнале: <i>кто, когда и что сделал</i>.
+            <b>🔑 5-значные PIN-коды и правило 20-минутной сессии</b>
+            Все критичные операции (проведение УПД, выдача М-29, отправка КП, подтверждение табеля, сторнирование, отметка исполнения поручений) требуют ввода личного 5-значного PIN. Сессия действует <b>20 минут</b>. Если за одним ПК посменно работают разные сотрудники, уходящий нажимает <code>🔒 Завершить сессию</code>, а новый входит через <code>👤 Войти (PIN)</code> для точной фиксации ФИО в журналах.
           </div>
           <div class="mini-card">
-            <b>🛡️ Контур персональных данных (152-ФЗ)</b>
-            Полные ФИО, паспорта, СНИЛС, ИНН и сканы хранятся <b>только на Яндекс.Диске в РФ</b>. При синхронизации Ядро читает Excel в оперативной памяти и переносит в Google только обезличенные поля (<code>Таб. №</code>, <code>Ник</code>, <code>Должность</code>, <code>Участок</code>).
+            <b>🛡️ Строгое разделение хранилищ (152-ФЗ РФ)</b>
+            <b>Google Диск:</b> только операционные таблицы и <b>13 рабочих папок каждого объекта</b> (создаются автоматически при регистрации объекта в Мастер-Реестре).<br/>
+            <b>Яндекс.Диск (РФ):</b> исключительно кадровые персональные данные (Excel реестр персонала и закрытая папка <code>01_Личные_дела</code>). В Google передаются только обезличенные <code>Таб. №</code> и <code>Ник</code>.
           </div>
         </div>
-        <div class="callout warn">
-          <b>Важно:</b> никогда не редактируйте вручную ячейки с формулами (итоги, остатки, сводные дашборды). На ключевых листах включена автоматическая защита <code>onEdit</code> — при случайном стирании формула восстановится сама.
-        </div>
       </section>
 
-      <!-- 4. Автоматизация ввода Gemini AI -->
-      <section id="ai-automation" class="section" data-roles="all director supply bfu">
-        <h2>🤖 Автоматизация ввода данных (Gemini 3.5 Flash AI)</h2>
-        <p>Сотрудникам не нужно вручную перебивать десятки позиций из PDF-смет, УПД и актов КС-2. ИИ делает это за 10–20 секунд:</p>
+      <section id="sec-2-ai" class="section" data-roles="all director supply prod bfu hr">
+        <h2>🤖 2.2. Базовые реестры, автоматизация ввода (Gemini AI) и защита данных</h2>
+        <div class="callout ok">
+          <b>Фундамент платформы:</b> планирование и учёт всех использованных ресурсов базируется и синхронизируется на основе <b>двух актуальных базовых реестров — Реестра объектов (Мастер-Реестр работ) и Реестра персонала (152-ФЗ)</b>.
+        </div>
+        <ol>
+          <li><b>Спецификация / Смета (Gemini AI):</b> PDF/фото сметы в папке объекта <code>Проекты</code> (Google Диск) → АРМ извлекает позиции, убирает дубли и сопоставляет коды склада (<code>ПТО-XXX → TMC-XXX</code>).</li>
+          <li><b>Запросы КП поставщикам:</b> дефицит автоматически попадает на Лист 2 АРМ → письма с PDF уходят выбранным поставщикам, архивируются в папку <code>Комплектация оборудования</code> и регистрируются в <code>Исходящей корреспонденции</code>.</li>
+          <li><b>УПД / ТОРГ-12 (Gemini AI):</b> PDF/фото УПД в папке объекта <code>поставка</code> (Google Диск) → ИИ автоматически <b>отклоняет счета на оплату и КП</b> и отсеивает услуги доставки → после проверки с PIN на Складе ТМЦ попадают в Остатки, Резервы, Журнал движения, АРМ, Финансовый регистр и Веб-Дашборды.</li>
+          <li><b>Выдача М-29 → автозапись в БДР:</b> списание со Склада формирует печатный Акт М-29 и автоматически переносит себестоимость выданных ТМЦ в <code>БДР объекта</code> (строка <code>2.2</code>).</li>
+          <li><b>Акт КС-2 (Gemini AI):</b> PDF в папке <code>Акты КС-2,3, с/ф</code> → ИИ обновляет закрытие в АРМ, выручку в БДР и Финансовом регистре.</li>
+          <li><b>Защита от ошибок, программный запрет и ИИ-агент:</b> в таблицах действует <b>программный запрет ввода данных в защищённые ячейки</b> (защита диапазонов + <code>onEdit</code>-щиты восстановления формул), контроль лимита строк и <b>встроенная служба техподдержки с ИИ-агентом пользователя</b> (кнопка <code>🆘</code> в любой таблице и на дашборде: чат с анализом скриншотов/фото, кнопка <code>🔧 Починить формулы листа</code> и передача тикета специалисту в 1 клик).</li>
+        </ol>
+      </section>
+
+      <!-- РАЗДЕЛ 3.1 -->
+      <section id="sec-3-1" class="section" data-roles="all director">
+        <h2>🚀 3.1. Мастер-Реестр работ 2026 г. (Точка запуска всех объектов)</h2>
+        <p><b>Листы:</b> <code>Реестр работ 2026</code> (строка <code>1</code> — заголовки <code>A1:T1</code>, данные объектов со <b>строки <code>2</code></b>), <code>Комментарии</code> (свободные заметки).</p>
+        <h3>Колонки ручного ввода и автоссылки (<code>A</code>–<code>T</code>)</h3>
         <table>
-          <thead>
-            <tr>
-              <th>Документ</th>
-              <th>Куда загрузить PDF / фото</th>
-              <th>Какую кнопку нажать</th>
-              <th>Что делает ИИ автоматически</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Колонки</th><th>Поле</th><th>Режим</th><th>Пояснение</th></tr></thead>
           <tbody>
-            <tr>
-              <td><b>Спецификация / Смета</b></td>
-              <td>Папка объекта → <code>Проекты</code></td>
-              <td>АРМ Снабжения → <code>📄 Загрузить спецификацию (Gemini AI)</code></td>
-              <td>Проверяет тип документа, извлекает все позиции, убирает дубли, сопоставляет со складом (<code>ПТО-XXX → TMC-XXX</code>) и заполняет Лист 1.</td>
-            </tr>
-            <tr>
-              <td><b>УПД / Накладная (Поставка)</b></td>
-              <td>Папка объекта → <code>Поставка</code></td>
-              <td>АРМ → <code>📥 Передать УПД в очередь Склада</code> → затем на Складе <code>✅ Проверить и провести УПД</code></td>
-              <td><b>Отсекает счета на оплату и КП</b> (пропускает только УПД/ТОРГ-12!), отфильтровывает услуги доставки, извлекает поставщика и ИНН, ставит ТМЦ на приход и резерв под объект, записывает скан в Фин. регистр.</td>
-            </tr>
-            <tr>
-              <td><b>Акт КС-2</b></td>
-              <td>Папка объекта → <code>КС-2</code></td>
-              <td>АРМ → <code>📑 Загрузить акт КС-2 (Gemini AI)</code></td>
-              <td>Распознаёт закрытые объёмы и суммы, обновляет закрытие ТМЦ в АРМ, выручку в БДР объекта и в Финансовом регистре.</td>
-            </tr>
+            <tr><td><code>A</code></td><td>№ п/п</td><td>Ручной</td><td>Порядковый номер</td></tr>
+            <tr><td><code>B</code>, <code>C</code></td><td>Код объекта, Наименование</td><td><b>Ручной (обязательно!)</b></td><td>Уникальный шифр (напр. <code>УТ-0000707</code>) и название (<code>КХП Wifi</code>).</td></tr>
+            <tr><td><code>D</code>, <code>E</code></td><td>Статус, Карточка договора</td><td>Ручной</td><td>Статус (<code>в работе</code> / <code>закрыт</code>) и текстовый № договора (<code>E</code> защищена от перезаписи ссылками).</td></tr>
+            <tr><td><code>H</code>, <code>I</code></td><td>Стоимость договора, Факт</td><td>Ручной</td><td>Суммы в рублях.</td></tr>
+            <tr><td><code>F</code></td><td>БДР/отчет по проекту</td><td><b>Авто</b></td><td>Подпапка <code>[Код]! БДР, отчет по проекту</code> — <b>внутри создаётся таблица <code>БДР и финотчет</code></b>.</td></tr>
+            <tr><td><code>G</code></td><td>График работ</td><td><b>Авто</b></td><td>Ссылка <code>📅 План 2026</code> прямо на строку объекта в <code>Производственном плане</code>.</td></tr>
+            <tr><td><code>J</code>–<code>T</code></td><td>11 рабочих подпапок объекта</td><td><b>Авто</b></td><td><code>J</code> Акты КС-2,3, с/ф • <code>K</code> договора, спецификации • <code>L</code> <b>Проекты</b> (сюда кладутся сметы для AI) • <code>M</code> ТЗ • <code>N</code> ТКП/смета • <code>O</code> ТМЦ ТКП • <code>P</code> <b>Комплектация оборудования</b> (коммерческая информация: запросы КП, КП поставщиков, PDF-архивы отправленных КП) • <code>Q</code> <b>поставка</b> (<b>внутри создаётся <code>АРМ Снабжения</code></b>; сюда кладутся PDF УПД/ТОРГ-12) • <code>R</code> ППР, наряды • <code>S</code> <b>Рабочая переписка</b> (сканы писем, протоколы и производственная переписка) • <code>T</code> <b>АТГ, журнал производства работ</b> (<b>внутри создаётся Журнал работ</b>).</td></tr>
           </tbody>
         </table>
-        <div class="callout ok">
-          <b>Контроль расхода ИИ:</b> каждое распознавание учитывается в Пульте Владельца (количество документов и токенов в месяц). При достижении 80% лимита администратор получает уведомление в Telegram.
-        </div>
-      </section>
-
-      <!-- 5. Роль: Руководитель / ГИП -->
-      <section id="role-director" class="section" data-roles="all director">
-        <h2>👑 Регламент: Руководитель / ГИП</h2>
-        <h3>1. Запуск нового объекта (2 минуты)</h3>
-        <ol>
-          <li>Откройте <b>Мастер-Реестр работ 2026</b>.</li>
-          <li>Добавьте новую строку: Код объекта (например, <code>УТ-0000707</code>), Наименование, Заказчик, Сумма договора, Ответственный ГИП.</li>
-          <li>Нажмите в меню <b><code>🏗️ Объекты → 🆕 Создать структуру объекта (Папки + АРМ + БДР)</code></b>.</li>
-          <li>Система автоматически создаст папку объекта на Google Диске (с подпапками <code>Проекты</code>, <code>Поставка</code>, <code>КС-2</code>, <code>Рабочая переписка</code>), скопирует чистые шаблоны <b>АРМ Снабжения</b> и <b>БДР</b>, пропишет их в Паспорт и добавит объект в Склад и Фин. регистр.</li>
-        </ol>
-        <h3>2. Контроль поручений и корреспонденции</h3>
+        <h3>Кнопки меню <code>🚀 Реестр проектов и объектов</code> и синхронизация</h3>
         <ul>
-          <li>Все входящие письма и протоколы совещаний регистрируются в <b>Реестре корреспонденции и поручений 2026</b>.</li>
-          <li>При назначении ответственного отдела задача автоматически дублируется в соответствующий <b>Реестр отдела</b> (ПТО, Снабжение, Финансы, Производство).</li>
-          <li>Ответственный отмечает выполнение в своём реестре (ввод PIN) → статус обновляется на <code>🟢 Исполнено (ФИО, дата)</code>.</li>
+          <li><b><code>📁 Сформировать папки для выделенной строки</code></b> (или <b><code>для всех объектов</code></b>) — создаёт 13 папок + 3 файла (БДР, АРМ, Журнал), проставляет ссылки <code>F</code>–<code>T</code> и регистрирует ID в Паспорте.</li>
+          <li><b><code>📋 Внести в план работ (и обновить справочники)</code></b> — обязательный второй шаг: передаёт объект в <b>Производственный план</b>, <b>Табель (Производство)</b> и <b>Расчеты с персоналом</b>.</li>
+          <li><b><code>📅 Создать таблицу на следующий год (PIN Админа)</code></b> — годовой переход. Подменю <b><code>⚙️ Сервис интегратора</code></b>: восстановление прав доступа, стандартизация заголовков <code>A1:T1</code>, проверка связи с Ядром.</li>
         </ul>
+        <p><b>Ошибки ввода:</b> если стёрли ссылку в <code>F..T</code> — повторно нажмите <code>📁 Сформировать папки для выделенной строки</code> (дубли не создадутся). Если опечатались в коде <code>B</code> после создания папок — обратитесь в <code>🆘 Техподдержку</code>.</p>
       </section>
 
-      <!-- 6. Роль: Снабжение и Склад -->
-      <section id="role-supply" class="section" data-roles="all supply">
-        <h2>📦 Регламент: Снабженец и Кладовщик</h2>
-        <h3>А. Работа в АРМ Снабжения объекта</h3>
+      <!-- РАЗДЕЛ 3.2 -->
+      <section id="sec-3-2" class="section" data-roles="all supply">
+        <h2>📦 3.2. Мастер-Склад ТМЦ и резервы</h2>
+        <table>
+          <thead><tr><th>Лист</th><th>Режим и назначение</th></tr></thead>
+          <tbody>
+            <tr><td><code>1_Остатки_и_Резервы</code></td><td><b>Только просмотр (Авто).</b> Колонки <code>F:H</code> и <code>J:L</code> защищены <code>onEdit</code>-щитом.</td></tr>
+            <tr><td><code>2_Журнал_движения_ТМЦ</code></td><td><b>Только просмотр (Авто).</b> История всех проводок <code>OP-...</code>. Правки — только через Сторно.</td></tr>
+            <tr><td><code>3_Комплектация</code></td><td><b>Лист с фильтром (`B2`)!</b> Выбор кода объекта в <code>B2</code> (или кнопка <code>📊 Переключить вид Листа 3</code>) переключает Сводный дашборд объектов ↔ Детальную спецификацию объекта.</td></tr>
+            <tr><td><code>4_Поиск_наличия_ТМЦ</code></td><td><b>Лист с фильтрами (`B2`, `D2`) и экспресс-перебросом!</b> Введите часть названия в <code>B2</code> и мин. остаток в <code>D2</code>. Для переброса: объект в <code>N</code>, кол-во в <code>O</code>, чекбокс <code>☑️</code> в <code>P</code>.</td></tr>
+            <tr><td><code>6_Выдача_М29</code></td><td><b>Ручной ввод:</b> <code>C2</code> (Объект), <code>C3</code> (Прораб), <b>жёлтый столбец <code>G</code></b> (кол-во к выдаче со строки <code>7</code>; защита не даст ввести больше резерва/остатка).</td></tr>
+            <tr><td><code>_Очередь_Поступлений</code></td><td>Буфер входящих УПД. Статусы-светофоры в столбце <code>H</code>: <code>🔴 Новый</code> → <code>🟡 Распознан</code> → <code>🟢 Проведено</code>.</td></tr>
+            <tr><td><code>0_Справочник_объектов</code>, <code>0_Синонимы_ТМЦ</code></td><td>Справочник объектов (обновляется из Реестра) и словарь синонимов ТМЦ.</td></tr>
+          </tbody>
+        </table>
+        <h3>Пошаговые операции и куда уходят данные</h3>
         <ol>
-          <li><b>Лист 1 (<code>1_Сквозная_комплектация_и_КС2</code>):</b> загрузите смету/спецификацию через <code>📄 Загрузить спецификацию (Gemini AI)</code>. Нажмите <code>🔄 Синхронизировать со Складом и М-29</code> — система покажет наличие на складе и <b>Дефицит</b> к закупке.</li>
-          <li><b>Лист 2 (<code>2_Запросы_поставщикам</code>):</b> сюда автоматически попадают <b>только дефицитные позиции</b>. В правой таблице выберите поставщиков галочками и нажмите <code>📧 Отправить запрос КП выбранным поставщикам</code> (ввод PIN). Система сама отправит письма с PDF-вложением, сохранит PDF в папку <code>Рабочая переписка</code>, зарегистрирует исходящий номер в Корреспонденции и поставит ссылку в столбец <code>L</code>.</li>
-          <li><b>Лист 3 (<code>3_Сравнение_цен_и_Счета</code>):</b> внесите цены от 1–3 поставщиков (слоты <code>КП 1 / 2 / 3</code>) — таблица сама выделит минимальную цену и победителя.</li>
-          <li><b>Поставка УПД:</b> положите PDF/фото УПД в папку объекта <code>Поставка</code> и нажмите <code>📥 Передать УПД в очередь Склада</code>.</li>
-          <li><b>Лист 0 (<code>0_Дашборд_Объекта</code>):</b> полностью автоматический (защищён от редактирования), показывает 4 KPI и статус закрытия ТМЦ в КС-2.</li>
-        </ol>
-
-        <h3>Б. Работа в Мастер-Складе ТМЦ и резервы</h3>
-        <ol>
-          <li><b>Приход по УПД (<code>_Очередь_Поступлений</code>):</b> нажмите <code>📄 Распознать очередь УПД (Gemini AI)</code> → затем <code>✅ Проверить и провести УПД</code>. В открывшемся окне проверьте распознанные строки, введите PIN и нажмите <b>Провести</b>. ТМЦ встанут на приход в <code>1_Остатки_и_Резервы</code>, зарезервируются под объект, запишутся в <code>2_Журнал_движения_ТМЦ</code> и в <code>Финансовый регистр</code>.</li>
-          <li><b>Поиск и резервирование (<code>4_Поиск_наличия_ТМЦ</code>):</b> введите часть названия в ячейку <code>B2</code> — список мгновенно отфильтруется локально.</li>
-          <li><b>Выдача на объект по Акту М-29 (<code>6_Выдача_М29</code>):</b>
-            <ul>
-              <li>Выберите объект в шапке → таблица покажет доступные в резерве/на складе позиции.</li>
-              <li>В жёлтый столбец <b><code>G (Выдать сейчас)</code></b> впишите вручную количество только по тем позициям, которые реально выдаёте (защита сразу не даст ввести больше остатка/резерва!).</li>
-              <li>Нажмите <code>📤 Провести выдачу М-29</code> (ввод PIN) → спишется остаток, обновится АРМ и <b>затраты автоматически отразятся в БДР объекта (строка 2.2)</b>.</li>
-              <li>Нажмите <code>🖨️ Печать Акта М-29</code> → сформируется чистый печатный бланк только по выбранным позициям (<code>G &gt; 0</code>).</li>
-            </ul>
-          </li>
+          <li><b>Авторизация:</b> <code>👤 Войти / Сменить сотрудника (PIN)</code> (сессия 20 мин; при смене сотрудника на общем ПК — <code>🔒 Завершить сессию</code>).</li>
+          <li><b>Приход по УПД:</b> новые документы подсвечиваются светофорами в <code>_Очередь_Поступлений</code>, на <code>0_Дашборд_Объекта</code> / <code>1_Сквозная_комплектация</code> в АРМ и на <b>Веб-Дашборде Снабжения</b>. На Складе нажмите <code>📄 Распознать УПД / ТН / ТТН (Gemini AI)</code> → <code>📥 Приёмка и корректировка из буфера (_Очередь_Поступлений)</code> → проверьте строки, введите PIN и проведите. <b>Данные уйдут в:</b> <code>1_Остатки_и_Резервы</code>, <code>2_Журнал_движения_ТМЦ</code>, <code>АРМ Снабжения</code>, <code>Финансовый регистр → 1_Факт_Закупки_УПД</code> (с ИНН и сканом в <code>M</code>) и <b>Веб-Дашборды</b>.</li>
+          <li><b>Выдача М-29:</b> <code>📋 Выдача М-29 → 🔄 2. Загрузить резервы по объекту</code> → впишите кол-во в жёлтый столбец <code>G</code> → <code>🖨️ 3. Сформировать и распечатать Акт М-29</code> (печатаются только строки с <code>G &gt; 0</code>) → после подписи прораба <code>✅ 4. Подтвердить выдачу (Списать со склада)</code> (PIN). <b>Данные уйдут в:</b> остатки Склада, <code>АРМ Снабжения</code>, <b><code>БДР объекта</code> (строка <code>2.2</code>)</b> и <b>Веб-Дашборды</b>.</li>
+          <li><b>Прочие кнопки меню:</b> <code>📥 Оприходовать ТМЦ</code> (ручной приход), <code>🚚 Комплектация / Переброс</code>, <code>📤 Выдать в монтаж (экспресс)</code>, <code>↩️ Сторнировать операцию (PIN Руководителя)</code> (единственно верный способ отменить ошибку!), <code>🔄 Синхронизировать объекты из Реестра</code>, <code>💾 Бэкап склада</code>.</li>
         </ol>
       </section>
 
-      <!-- 7. Роль: Производство -->
-      <section id="role-prod" class="section" data-roles="all prod">
-        <h2>🏗️ Регламент: Производство и Прораб</h2>
-        <h3>1. Табель 2026 (Производство)</h3>
+      <!-- РАЗДЕЛ 3.3 -->
+      <section id="sec-3-3" class="section" data-roles="all supply">
+        <h2>📋 3.3. АРМ Снабжения [Код объекта]</h2>
+        <p>Создаётся автоматически в папке <code>[Код]! поставка</code>. Состоит из 7 листов:</p>
         <ul>
-          <li>На листе нужного месяца выберите подразделение/участок и объект (меню <code>⏱️ Табель СМР 2026</code>).</li>
-          <li>Проставляйте часы работы по дням (<code>8</code>, <code>10</code>), отпуск (<code>О</code>), больничный (<code>Б</code>), прогул (<code>П</code>).</li>
-          <li>Итоговые столбцы справа (<code>Всего часов</code>, <code>База</code>, <code>Объекты</code>) пересчитываются автоматически.</li>
-          <li>При приёме/увольнении сотрудников нажмите <code>🔄 Синхронизировать штат</code> — текущий и будущие месяцы обновятся, прошлые останутся в архиве.</li>
-          <li>Для исправления ошибочных записей используйте <code>❌ Сторнирование (PIN Руководителя)</code>.</li>
+          <li><b><code>0_Дашборд_Объекта</code> (только просмотр, <code>onEdit</code>-защита):</b> строка <code>2</code> — светофор новых УПД; строка <code>4</code> — 4 KPI (<code>A4, C4, E4, G4</code>); строки <code>8+</code> — аудит <code>Выдано по М-29 vs Закрыто в КС-2</code>.</li>
+          <li><b><code>1_Сквозная_комплектация_и_КС2</code> (данные со строки <code>4</code>):</b> строка <code>1</code> — светофор <code>🚨 [НОВЫХ ДОКУМЕНТОВ]</code>; <code>A</code>–<code>F</code> потребность ПТО (импорт AI или вручную); <code>G</code>–<code>I</code> резерв/дефицит/в пути; <code>J</code>–<code>K</code> выдача М-29; <code>L</code>–<code>M</code> закрытие КС-2; <code>N</code>–<code>P</code> остаток у прораба и статус.</li>
+          <li><b><code>2_Запросы_поставщикам</code> (со строки <code>5</code>):</b> слева (<code>A</code>–<code>E</code>) автоматически только дефицит; справа (<code>F</code>–<code>L</code>) поставщики. Отметьте галочки в <code>A</code> и <code>F</code> → <code>📧 Отправить запрос КП</code> (PIN) → письма с PDF уходят поставщикам, PDF сохраняется в папку <b><code>Комплектация оборудования</code></b>, исходящий № регистрируется в <b><code>2_Исходящая_Корреспонденция</code></b>, ссылка пишется в <code>L</code>.</li>
+          <li><b><code>3_Сравнение_цен_и_Счета</code>:</b> ручной ввод цен в 3 слота (<code>КП 1 / 2 / 3</code>) → авторасчёт мин. цены и победителя.</li>
+          <li><b><code>4_Текст_запроса_КП</code></b> (шаблон письма), <b><code>5_Журнал_операций</code></b> (автолог), <b><code>⚙️_Настройки_и_Связи</code></b> (служебный).</li>
         </ul>
-        <h3>2. Производственный план 2026</h3>
-        <ul>
-          <li>Ведите плановые и фактические объёмы СМР по объектам — сводный прогресс автоматически отображается на дашборде <b>«2. Контур Производства»</b>.</li>
-        </ul>
+        <p><b>Главные кнопки меню <code>📦 Управление АРМ</code>:</b> <code>📄 Загрузить спецификацию (Gemini AI)</code> (из папки <code>Проекты</code>), <code>📥 Передать УПД из «Поставки» в очередь Склада</code> (только УПД/ТОРГ-12, счета и КП отклоняются), <code>📑 Загрузить акт КС-2 (Gemini AI)</code> (из <code>Акты КС-2,3, с/ф</code> → обновляет АРМ, БДР и Фин. регистр), <code>🔄 Синхронизировать со Складом и М-29</code>, <code>📧 Отправить запрос КП</code>, <code>🚦 Обновить «Светофор» и Дашборд</code>, <code>📊 Открыть Финансовый регистр</code>.</p>
       </section>
 
-      <!-- 8. Роль: БФУ / Бухгалтерия -->
-      <section id="role-bfu" class="section" data-roles="all bfu">
-        <h2>💳 Регламент: Финансы, БДР и КС-2 (БФУ)</h2>
-        <h3>1. БДР и финотчет объекта</h3>
+      <!-- РАЗДЕЛ 3.4 -->
+      <section id="sec-3-4" class="section" data-roles="all bfu director">
+        <h2>💳 3.4. Контур «Финансы и Экономика (БФУ)»</h2>
+        <h3>А. «БДР и финотчет — [Код]! [Наименование]»</h3>
         <ul>
-          <li><b>Строки 1.1–1.2 (Доходы):</b> План заполняется по договору, Факт — по подписанным актам КС-2.</li>
-          <li><b>Строка 2.1 (ФОТ, СМР):</b> Факт подтягивается из <code>Расчетов с персоналом</code>.</li>
-          <li><b>Строка 2.2 (Затраты на ТМЦ):</b> Факт обновляется <b>автоматически при каждой выдаче М-29 со Склада</b> (в себестоимость объекта попадают именно выданные в монтаж материалы!).</li>
-          <li>Валовая прибыль и рентабельность объекта считаются формулами автоматически.</li>
+          <li><b>Лист <code>БДР</code>:</b> колонка <code>B</code> — План по договору (ручной ввод), <code>C</code> — Факт (авто), <code>D</code> — Отклонение, <code>E</code> — % выполнения. <code>B5/C5</code> и <code>B6/C6</code> — Выручка СМР/ТМЦ по КС-2; <code>B9/C9</code> — ФОТ/СМР (из Расчётов ФОТ); <code>B10/C10</code> — <b>Затраты ТМЦ (автоматически из выдач М-29 со Склада!)</b>; <code>B11/C11</code> — накладные/АУП; <code>B14:C15</code> — Валовая прибыль и Рентабельность (защищены <code>onEdit</code>-щитом).</li>
+          <li><b>Меню <code>💰 Управление БДР</code>:</b> <code>🔄 Пересчитать Факт БДР из «Реестр_затрат» (2.1 / 2.2 / 2.3)</code>, <code>📦 Сверка ТМЦ: Склад ↔ Монтаж (М-29) ↔ КС-2</code>.</li>
         </ul>
-        <h3>2. Финансовый регистр затрат и КС-2</h3>
+        <h3>Б. «Финансовый регистр затрат и КС-2»</h3>
         <ul>
-          <li><b>Лист 1 (<code>1_Факт_Закупки_УПД</code>):</b> пополняется автоматически при проведении УПД на Складе (включая ИНН поставщика и ссылку на скан УПД в столбце <code>M</code>).</li>
-          <li><b>Лист 2 (<code>2_Факт_Предъявления_КС2</code>):</b> акты КС-2, предъявленные Заказчику.</li>
-          <li><b>Лист 3 (<code>3_Сводная_Маржинальность</code>):</b> автоматически сводит по каждому объекту закупки УПД, выручку КС-2, WIP (незавершёнку) и финансовый статус (<code>🟢 В прибыли</code> / <code>🟡 В работе (Не закрыто КС-2)</code>).</li>
-        </ul>
-        <h3>3. Расчёты с персоналом (ФОТ СМР и АУП)</h3>
-        <ul>
-          <li>Нажмите <code>🔄 Синхронизировать из Табеля</code> → пересчёт начислений по ставкам → для АУП доступно <code>📤 Распределить ФОТ АУП в БДР объектов</code>.</li>
-        </ul>
-      </section>
-
-      <!-- 9. Роль: Кадры 152-ФЗ и ОТиТБ -->
-      <section id="role-hr" class="section" data-roles="all hr">
-        <h2>👥 Регламент: Кадры (152-ФЗ) и ОТиТБ</h2>
-        <h3>1. Как вести кадры на Яндекс.Диске (152-ФЗ РФ)</h3>
-        <ol>
-          <li>В папке клиента на Яндекс.Диске лежит Excel-файл кадров (со словом <code>Реестр</code> или <code>Персонал</code> в названии, расширение <code>.xlsx</code>).</li>
-          <li>Обязательные обезличенные колонки в Excel: <code>Таб. №</code>, <code>Ник</code>, <code>Должность</code>, <code>Подразделение / Участок</code>, <code>Статус</code>, <code>Дата приема</code>, <code>Срок проверки ОТиТБ</code>.</li>
-          <li>Сканы паспортов, СНИЛС, медосмотров и удостоверений хранятся в закрытой папке <code>01_Личные_дела</code> на Яндекс.Диске.</li>
-          <li>После обновления Excel на Яндекс.Диске откройте Google-таблицу <b>Реестр сотрудников 2026</b> и нажмите <b><code>🔄 Синхронизировать штат с Яндекс.Диска</code></b> — обезличенный список сотрудников обновится в Реестре, Табелях и Матрице ОТиТБ.</li>
-        </ol>
-        <h3>2. Матрица ОТиТБ и Допусков 2026</h3>
-        <ul>
-          <li>Отслеживает сроки действия медосмотров, электробезопасности, работ на высоте и инструктажей. Истекающие допуски подсвечиваются и выводятся на дашборд Производства.</li>
-        </ul>
-      </section>
-
-      <!-- 10. Веб-дашборды -->
-      <section id="dashboards" class="section" data-roles="all director supply prod bfu hr">
-        <h2>📊 Работа с 4 Веб-Дашбордами (ПК и Смартфон)</h2>
-        <p>У каждого клиента есть защищённые персональные ссылки на 4 контура (с индивидуальным ключом доступа <code>&amp;k=...</code>):</p>
-        <div class="grid-4">
-          <div class="mini-card"><b>📈 Главная сводка</b>Выручка КС-2, маржа, БДДС, портфель объектов, поручения и штат.</div>
-          <div class="mini-card"><b>📦 Снабжение и Склад</b>Спецификации, остатки и резервы, движение ТМЦ, выдача М-29, дефицит.</div>
-          <div class="mini-card"><b>🏗️ Производство</b>План СМР, табель и выработка часов, допуски ОТиТБ.</div>
-          <div class="mini-card"><b>💳 БФУ / Финансы</b>БДР по объектам, закупки УПД vs КС-2, незавершёнка (WIP) и ФОТ.</div>
-        </div>
-        <h3>Как сделать ярлык как у мобильного приложения:</h3>
-        <ul>
-          <li><b>iPhone (Safari):</b> откройте свою ссылку дашборда → кнопка <b>«Поделиться»</b> (квадрат со стрелкой вверх) → <b>«На экран „Домой“»</b>.</li>
-          <li><b>Android (Chrome):</b> откройте ссылку → меню <b>⋮</b> → <b>«Добавить на главный экран»</b>.</li>
-          <li><b>ПК (Chrome / Edge):</b> откройте ссылку → иконка звёздочки (Закладки) или меню <b>⋮ → Сохранить и поделиться → Создать ярлык</b>.</li>
+          <li><b><code>1_Факт_Закупки_УПД</code> (со строки <code>5</code>):</b> заполняется автоматически при проведении УПД на Складе (<code>A</code>–<code>M</code>, включая ИНН и ссылку на скан УПД в <code>M</code>).</li>
+          <li><b><code>2_Факт_Предъявления_КС2</code> (со строки <code>5</code>):</b> акты КС-2 Заказчику.</li>
+          <li><b><code>3_Сводная_Маржинальность</code> (со строки <code>8</code>, только просмотр, <code>onEdit</code>-защита):</b> по каждому объекту сводит Себестоимость УПД (<code>C</code>), КС-2 (<code>D</code>), Маржу (<code>E</code>), Рентабельность (<code>F</code>), <b>WIP Незавершёнку (<code>G</code>)</b> и статус (<code>H</code>: <code>🟢 В прибыли</code> / <code>🟡 В работе (Не закрыто КС-2)</code>). Меню: <code>🔄 Синхронизировать объекты из Реестра в Маржинальность</code>.</li>
         </ul>
         <div class="callout">
-          <b>Обновление данных:</b> дашборд обновляется автоматически при открытии (10–25 сек), по кнопке <code>🔄 Обновить</code> и по расписанию (ночью и каждые 2 часа).
+          <b>Почему «Итого закуплено» в Финансовом регистре может быть больше строки <code>2.2</code> в БДР?</b> В Финансовом регистре учтены все купленные по УПД материалы (включая остаток на Складе), а в БДР объекта — только себестоимость ТМЦ, фактически выданных в монтаж по Акту М-29.
         </div>
-      </section>
-
-      <!-- 11. Защита формул и FAQ -->
-      <section id="faq" class="section" data-roles="all director supply prod bfu hr">
-        <h2>🛠️ Защита формул, частые вопросы и решение проблем</h2>
-
-        <div class="faq-item">
-          <div class="faq-q">❓ Я случайно удалил формулу в сводной таблице или на Складе — что делать?</div>
-          <div>На основных листах (<code>1_Остатки_и_Резервы</code>, <code>0_Дашборд_Объекта</code>, <code>3_Сводная_Маржинальность</code>) стоит защита <code>onEdit</code> — формула восстановится сама за 1–2 секунды. Если формула всё же сбилась, нажмите <code>Cmd+Z</code> (Отменить) или обратитесь в <code>🆘 Техподдержку</code>.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-q">❓ Появилось предупреждение «Заканчиваются свободные строки» — что делать?</div>
-          <div>Прокрутите лист до самого низа и нажмите стандартную кнопку Google Таблиц <b>«Добавить ещё 100 строк»</b>. Данные и формулы продолжат работать без сбоев.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-q">❓ При загрузке УПД ИИ написал «Документ отклонён: Счёт на оплату / КП»</div>
-          <div>Это встроенная защита от дублей и некорректного прихода: в папку <code>Поставка</code> кладутся только фактические отгрузочные документы (<b>УПД</b> или <b>ТОРГ-12</b>). Счета и КП хранятся в <code>Рабочая переписка</code>.</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-q">❓ На листе «6_Выдача_М29» не даёт ввести нужное количество в столбец G</div>
-          <div>Система проверяет доступный резерв под объект и свободный остаток на Складе. Сначала проведите УПД или зарезервируйте свободный остаток под нужный объект на Листе 3 (<code>3_Комплектация</code>).</div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-q">❓ Почему в БДР сумма затрат на ТМЦ меньше, чем «Итого закуплено» в Финансовом регистре?</div>
-          <div>Это корректно: в <b>Финансовом регистре</b> отражаются все закупленные по УПД материалы (включая те, что ещё лежат на Складе), а в <b>БДР объекта</b> попадает себестоимость только тех ТМЦ, которые фактически <b>выданы в монтаж по Акту М-29</b>.</div>
-        </div>
-      </section>
-
-      <!-- 12. Техподдержка -->
-      <section id="support" class="section" data-roles="all director supply prod bfu hr">
-        <h2>🆘 Служба техподдержки платформы</h2>
-        <p>Если возник вопрос, ошибка или нужно внести доработку — напишите прямо из вашей рабочей таблицы или веб-дашборда:</p>
+        <h3>В. «Расчеты с персоналом 2026 (Производство и АУП)»</h3>
         <ul>
-          <li><b>В любой Google-таблице:</b> откройте меню платформы → <b><code>🆘 Техподдержка / Сообщить о проблеме</code></b>.</li>
-          <li><b>На любом Веб-Дашборде:</b> нажмите кнопку <b><code>🆘 Поддержка</code></b> в правом нижнем углу экрана.</li>
+          <li><b>Меню <code>💼 Расчеты и ФОТ (Производство)</code>:</b> <code>1. Синхронизировать с Табелем</code> → <code>2. Ставки сдельщиков (прораб / Руководитель)</code> → <code>3. Синхронизировать Финансовый реестр и БДР объектов</code> (выгрузка в строку <code>2.1</code> БДР) • <code>4. Снять блокировку периода после 15 числа (PIN Руководителя)</code> • <code>5. Применить защиту диапазонов</code> • <code>6. Синхронная очистка (Табель + Расчеты)</code> и <code>7. Режим Тестовый ↔ Эксплуатация</code> • <code>8. Сформировать «Сводный ФОТ по объектам»</code> (колонка <code>P</code> идёт на Веб-Дашборд) • <code>9. Обновить справочник объектов</code> • <code>10. Подтвердить выплаты в «Журнале оплаты»</code>.</li>
+          <li><b>В «Расчетах с персоналом (АУП)»:</b> те же этапы + <code>📤 3. Распределить затраты на АУП в БДР объектов</code> (в строку <code>2.3</code> БДР).</li>
         </ul>
-        <p>Название вашей компании, таблицы, активный лист и прямая ссылка прикрепятся к обращению автоматически — инженер поддержки получит мгновенное уведомление в Telegram.</p>
+      </section>
+
+      <!-- РАЗДЕЛ 3.5А -->
+      <section id="sec-3-5a" class="section" data-roles="all prod">
+        <h2>⏱️ 3.5. Табель 2026 (Производство) и Табель 2026 (АУП)</h2>
+        <div class="callout danger">
+          <b>Главное правило Табеля Производства:</b> в листах месяцев (<code>Январь</code>–<code>Декабрь</code>) <b>ничего не заносится вручную</b> — они служат <b>только для просмотра и проверки</b> уже подтверждённых данных! Весь ввод данных выполняется исключительно через лист <b><code>АРМ_Табель_и_Расчеты</code></b> и верхнее меню <b><code>⏱️ Табель СМР 2026</code></b>.
+        </div>
+        <h3>Пошаговая инструкция ввода часов (Табель СМР)</h3>
+        <ol>
+          <li>Откройте лист <b><code>АРМ_Табель_и_Расчеты</code></b> (в ячейке <code>G1</code> отображается текущий режим: <code>🧪 ТЕСТОВЫЙ</code> или <code>🟢 ЭКСПЛУАТАЦИЯ</code>).</li>
+          <li>В верхнем меню таблицы нажмите <b><code>⏱️ Табель СМР 2026 → 1. Выбрать подразделение / участок / объект (База — 1-я)...</code></b> — выберите месяц (<code>B2</code>), ваш участок (<code>C2</code>) и объект или Базу (<code>D2</code>).</li>
+          <li><b>Внесите часы одним из 2 способов:</b>
+            <ul>
+              <li><i>Способ 1 (массовый ввод в сетке АРМ):</i> на листе <code>АРМ_Табель_и_Расчеты</code> со <b>строки <code>6</code></b> в днях <code>1–31</code> (колонки <code>E</code>–<code>AI</code>) впишите часы (<code>8</code>, <code>10</code>) или коды отсутствия (<code>Б</code>, <code>О</code>, <code>П</code>).</li>
+              <li><i>Способ 2 (точечный ввод через форму):</i> в верхнем меню нажмите <b><code>⏱️ Табель СМР 2026 → 2. Заполнить табель (Ник • Объект/База • Часы или Б, О, П)...</code></b> — заполните поля в окне.</li>
+            </ul>
+          </li>
+          <li><b>Обязательное подтверждение ввода:</b> после заполнения сетки АРМ нажмите в верхнем меню <b><code>⏱️ Табель СМР 2026 → 3. Подтвердить ввод из сетки АРМ и обнулить поле</code></b> (ввод личного PIN). Без этого шага данные остаются только в буфере АРМ и не попадают в листы месяцев. После подтверждения часы записываются в лист нужного месяца и <code>0_Журнал_Трудозатрат</code>, а сетка АРМ обнуляется для следующего объекта.</li>
+          <li><b>Оперативный контроль и передача в ФОТ / БДР:</b> откройте лист нужного месяца (<code>Январь</code>–<code>Декабрь</code>) и проверьте итоги (<code>AK</code> Всего часов, <code>AL</code> База, <code>AM</code>–<code>AO</code> П/О/Б, <code>AP</code> Разбивка по объектам). Поскольку Табель является показателем трудовых ресурсов и оперативных данных по ФОТ за прошедший <b>день, неделю и месяц</b>, передавайте данные регулярно через <b><code>5. Сформировать Расчеты за месяц и синхронизировать с файлом Расчетов</code></b> → <code>5.1. Ставки сдельщиков</code> → <b><code>6. Синхронизировать Финансовый реестр и БДР объектов</code></b> (или настройте ежедневный авто-триггер в меню <code>⏰</code>).</li>
+        </ol>
+        <h3>Исправление ошибок и режимы работы</h3>
+        <ul>
+          <li><b>ДО подтверждения ввода</b> (пока цифры в буфере <code>АРМ_Табель_и_Расчеты</code>) — ошибочные значения можно просто исправить или стереть вручную без сторнирования.</li>
+          <li><b>ПОСЛЕ подтверждения</b> (когда проводка записана в лист месяца) — используйте меню <b><code>❌ Сторнирование / Очистка ошибочных строк (PIN Руководителя)...</code></b>.</li>
+          <li><b>Тестовый режим ↔ Эксплуатация:</b> <code>🚀 Режим работы: Тестовый ↔ Ввод в эксплуатацию (Код Админа)</code>; перед запуском эксплуатации тестовые записи удаляются через <code>🧹 Синхронная очистка всех данных (Табель + Расчеты)</code>.</li>
+        </ul>
+      </section>
+
+      <!-- РАЗДЕЛ 3.5Б -->
+      <section id="sec-3-5b" class="section" data-roles="all hr">
+        <h2>👥 3.6. Реестр сотрудников 2026 (Кадры 152-ФЗ РФ)</h2>
+        <p><b>Листы:</b> <code>1_Штат_Производственый персонал</code>, <code>2_Штат_АУП</code>, <code>3_Архив_Уволенные</code> (данные со <b>строки <code>2</code></b>, колонки <code>A</code>–<code>H</code>: <code>№</code>, <code>Таб. №</code>, <code>Ник</code>, <code>Должность</code>, <code>Участок/отдел</code>, <code>Статус</code>, <code>Дата приема</code>, <code>📁 Папка сотрудника</code>), <code>Журнал действий</code>.</p>
+        <h3>Пошаговая инструкция (кадровик)</h3>
+        <ol>
+          <li>Откройте кадровую папку на <b>Яндекс.Диске (РФ)</b> (меню <code>👥 Кадры и Штат 152-ФЗ → 🌐 4. Открыть кадровую папку на Яндекс.Диске (152-ФЗ)...</code> — открывается под авторизованным Яндекс ID кадровика) и обновите Excel-файл <code>Реестр_персонала_*.xlsx</code>. Сканы паспортов и СНИЛС хранятся в закрытой папке <code>01_Личные_дела</code> на Яндекс.Диске.</li>
+          <li>В Google-таблице <code>Реестр сотрудников 2026</code> нажмите <b><code>🔄 1. Забрать свежий штат с Яндекс.Диска (152-ФЗ)</code></b> — система запросит и получит <b>только табельные номера и Ник сотрудника</b> (вместе с обезличенными должностью, участком и статусом).</li>
+          <li>Нажмите <b><code>📁 3. Создать папки сотрудников (Google Drive)</code></b> — создадутся обезличенные папки под удостоверения ОТиТБ (ссылка встанет в столбец <code>H</code>).</li>
+          <li>Нажмите <b><code>🚀 2. Обновить штат во всех Табелях и Расчетах</code></b> — актуальный штат автоматически обновится в Табелях СМР/АУП, Расчётах ФОТ и Матрице ОТиТБ.</li>
+        </ol>
+      </section>
+
+      <!-- РАЗДЕЛ 3.5В -->
+      <section id="sec-3-5c" class="section" data-roles="all hr prod">
+        <h2>🛡️ 3.7. Матрица ОТиТБ и Допусков 2026 (Автосканирование и Уведомления)</h2>
+        <p><b>Листы:</b> <code>0_Персонал</code> (сводка допусков <code>A</code>–<code>K</code>), <code>9_Сводный_Светофор</code> (только просмотр — просрочки для руководства и дашборда Производства), профильные листы (<code>1_ОТ_и_ТБ</code>, <code>2_Медосмотры</code>, <code>3_Допуск_на_высоту</code>, <code>3_1_Люлька</code>, <code>4_Электробезопасность</code>, <code>5_ПТМ</code>, <code>6_Промбезопасность</code>, <code>6_НАКС</code>, <code>7_Квалификация</code>, <code>7_Газ</code>, <code>8_Водители</code>, <code>8_Архив_Вахта</code>), <code>⚙️_Настройки_ОТиТБ</code> (защищён от ручного редактирования).</p>
+        <h3>Порядок работы и автозаполнение</h3>
+        <ol>
+          <li>Инженер ОТиТБ загружает сканы удостоверений/медосмотров в обезличенную папку сотрудника на Google Диске (ссылка в <code>Реестре сотрудников</code>, столбец <code>H</code>).</li>
+          <li><b>Все профильные листы, ссылки на сканы и даты окончания допусков заполняются и обновляются АВТОМАТИЧЕСКИ</b> (ручной ввод на этих листах не требуется) — по расписанию <b>2 раза в день (06:00 и 15:00)</b> или вручную кнопкой <b><code>🔗 1. Обновить Матрицу ОТиТБ и Светофор</code></b> (для одной строки — <code>🔗 2. Обновить текущую строку сотрудника</code>).</li>
+          <li>Для выезда сотрудника АУП на объект используется кнопка <b><code>👷 3. Добавить сотрудника АУП (выезд в поле) по PIN...</code></b>.</li>
+        </ol>
+        <h3>Уведомления о приближении и окончании сроков допусков</h3>
+        <p>Настраиваются в меню <b><code>🛡️ ОТиТБ и Допуски → 📬 4. Настройка уведомлений ОТиТБ (по PIN)...</code></b> (сохраняются только по 5-значному PIN Руководителя):</p>
+        <ul>
+          <li><b>Кому отправляется:</b> на список email-адресов через запятую (инженер ОТиТБ, ГИП, руководитель).</li>
+          <li><b>За сколько дней предупреждает:</b> настраиваемый порог (по умолчанию <b>за 14 дней</b>, можно задать от 1 до 180 дней) + все уже просроченные удостоверения.</li>
+          <li><b>Как часто отправляется:</b> <b>1 раз в день</b> или <b>2 раза в день</b> (в 06:00 и 15:00), с переключателем включения/выключения (<code>ДА / НЕТ</code>).</li>
+        </ul>
+      </section>
+
+      <!-- РАЗДЕЛ 3.5Г -->
+      <section id="sec-3-5d" class="section" data-roles="all director supply prod bfu">
+        <h2>📨 3.8. Корреспонденция, поручения и 4 Реестра отделов</h2>
+        <p><b>Листы Корреспонденции:</b> <code>1_Входящая_Корреспонденция</code> (со <b>строки <code>4</code></b>, колонки <code>A</code>–<code>L</code>), <b><code>🔍 Поиск_и_Фильтр</code></b> (лист с фильтрами по объекту, отделу, дате и статусу — только просмотр), <code>2_Исходящая_Корреспонденция</code> (автозапись исходящих КП из АРМ), <code>3_Архив_Исполненных</code>.</p>
+        <ol>
+          <li><b>Регистрация входящих:</b> меню <code>🤖 Агент-Сортировщик → 📧 Запустить сканирование почты сейчас</code> или ручной ввод поручения в <code>1_Входящая_Корреспонденция</code> (обязательно указать <code>D</code> Код объекта, <code>E</code> Контур/Отдел, <code>H</code> Суть поручения, <code>I</code> Срок SLA).</li>
+          <li><b>Раздача по отделам:</b> нажмите <b><code>🔄 Синхронизировать реестры отделов</code></b> — поручения скопируются в 4 таблицы отделов (ПТО, Снабжение, Финансы, Производство) и появятся на Веб-Дашбордах.</li>
+          <li><b>Исполнение:</b> в таблице своего отдела (со <b>строки <code>3</code></b>) выделите строку и нажмите <b><code>✅ Отметить исполнение (ввод PIN)</code></b> → статус в <code>J</code> сменится на <code>🟢 Исполнено (ФИО, дата)</code> и поставится галочка в <code>K</code>.</li>
+        </ol>
+      </section>
+
+      <!-- РАЗДЕЛ 4: ТРИГГЕРЫ И ЯРЛЫКИ -->
+      <section id="sec-triggers" class="section" data-roles="all director supply prod bfu hr">
+        <h2>⏰ 4. Автоматические триггеры и ярлыки Диспетчерского пульта</h2>
+        <table>
+          <thead><tr><th>Контур / Модуль</th><th>Расписание триггера</th><th>Что выполняется автоматически</th></tr></thead>
+          <tbody>
+            <tr><td><b>Табель СМР 2026</b></td><td>Ежедневно (время задаётся в меню <code>⏰ Настроить ежедневный авто-триггер...</code>)</td><td>Автосинхронизация часов Табеля с файлом <code>Расчеты с персоналом</code>. Проверка — <code>🔍 Проверить статус триггеров</code>.</td></tr>
+            <tr><td><b>Матрица ОТиТБ и Допусков</b></td><td><b>2 раза в день: 06:00 и 15:00</b></td><td>Сканирование папок сотрудников, обновление ссылок и дат, пересчёт <code>9_Сводный_Светофор</code> и email-рассылка предупреждений о сроках.</td></tr>
+            <tr><td><b>Веб-Дашборды (Диспетчерский пульт)</b></td><td><b>Ночью (04:00 / 07:00) + каждые 2 часа</b> (и по кнопке <code>🔄 Обновить</code>)</td><td>Сбор свежих данных из всех таблиц и обновление 4 экранов Диспетчерского пульта.</td></tr>
+          </tbody>
+        </table>
+        <h3>Ярлык Диспетчерского пульта на смартфон и ПК</h3>
+        <p>Каждый клиент получает защищённые персональные ссылки с ключом <code>&amp;k=...</code> (при переключении 4 вкладок доступ сохраняется автоматически):</p>
+        <ul>
+          <li><b>iPhone (Safari):</b> откройте ссылку → «Поделиться» → <b>«На экран „Домой“»</b>.</li>
+          <li><b>Android (Chrome):</b> меню <b>⋮</b> → <b>«Добавить на главный экран»</b>.</li>
+          <li><b>ПК (Chrome / Edge):</b> меню <b>⋮ → Сохранить и поделиться → Создать ярлык</b>.</li>
+        </ul>
+      </section>
+
+      <!-- ПОДДЕРЖКА -->
+      <section id="sec-support" class="section" data-roles="all director supply prod bfu hr">
+        <h2>🆘 5. ИИ-помощник пользователя и Техподдержка</h2>
+        <p>В любой Google-таблице (меню <code>🆘 Техподдержка / Сообщить о проблеме</code>) и на любом Веб-Дашборде (кнопки <code>📖 Гайд</code> и <code>🆘 Поддержка</code> в правом нижнем углу) доступны:</p>
+        <ul>
+          <li><b>🤖 ИИ-помощник (Gemini 3.5 Flash):</b> отвечает на вопросы по работе с таблицами и анализирует прикреплённые скриншоты/фото за 3–5 секунд.</li>
+          <li><b>🔧 Починить формулы листа:</b> безопасное автовосстановление защищённых формул (<code>1_Остатки_и_Резервы</code>, <code>0_Дашборд_Объекта</code>, <code>3_Сводная_Маржинальность</code>) без потери данных.</li>
+          <li><b>👨‍💻 Передать специалисту:</b> мгновенная отправка вопроса, истории чата, скриншота и прямой ссылки на таблицу инженеру поддержки.</li>
+        </ul>
       </section>
     </main>
   </div>
 
   <script>
     let currentRole = 'all';
-
-    // Сохраняем ?client=...&k=... для кнопки «Вернуться к Дашборду»
     (function preserveClientQuery() {
       const qs = window.location.search;
       if (qs) {
@@ -707,14 +584,12 @@
         if (btn) btn.href = './' + qs;
       }
     })();
-
     function setRoleFilter(role, el) {
       currentRole = role;
       document.querySelectorAll('.role-pill').forEach(b => b.classList.remove('active'));
       if (el) el.classList.add('active');
       filterGuide();
     }
-
     function filterGuide() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       document.querySelectorAll('main .section').forEach(sec => {
