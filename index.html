@@ -5375,6 +5375,22 @@
   </div>
 
   <script>
+    // Мгновенный брендинг под ?client=CODE ещё ДО ответа Экспортёра (клиент ни секунды не видит «Кью Центр»)
+    (function applyEarlyClientBranding() {
+      const qs = new URLSearchParams(window.location.search);
+      const cTag = (qs.get('client') || 'Q-CENTER').trim().toUpperCase();
+      if (!cTag || cTag === 'Q-CENTER') return;
+      document.title = cTag + ' • Ситуационный Центр 2026';
+      const orgTitleEl = document.getElementById('activeOrgTitle');
+      if (orgTitleEl) orgTitleEl.textContent = '🏢 ' + cTag;
+      const orgBadgeEl = document.getElementById('activeOrgBadge');
+      if (orgBadgeEl) orgBadgeEl.textContent = cTag.slice(0, 2);
+      const dropMenu = document.getElementById('orgDropdownMenu');
+      if (dropMenu) dropMenu.innerHTML = '<div class="px-2.5 py-2 text-xs text-slate-300 font-semibold">Контур клиента: ' + cTag + '</div>';
+      const supTitleEl = document.querySelector('#qcSupportModal h3');
+      if (supTitleEl) supTitleEl.innerHTML = '<span>🆘</span> Техподдержка платформы ' + cTag;
+    })();
+
     const QC_SUPPORT_CORE_URL = "https://script.google.com/macros/s/AKfycbycFPs88ULSm0RSeGarjyonk-viocbIg03T6wxDdS_nae1W_vm-W4tN3yIXMqlS1zbQ/exec";
     function openQcSupportModal() {
       const m = document.getElementById("qcSupportModal");
