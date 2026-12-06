@@ -5346,36 +5346,42 @@
   </div>
 
   <div id="qcSupportModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-5 text-slate-100">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-sm font-bold flex items-center gap-2"><span>🆘</span> Техподдержка платформы Q-CENTER</h3>
-        <button onclick="closeQcSupportModal()" class="text-slate-400 hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-5 text-slate-100">
+      <div class="flex items-center justify-between mb-2.5">
+        <h3 class="text-sm font-bold flex items-center gap-2"><span>🆘</span> ИИ-Помощник и Техподдержка</h3>
+        <div class="flex items-center gap-2">
+          <a href="./guide.html" target="_blank" onclick="this.href='./guide.html'+window.location.search;"
+            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-800 text-cyan-300 border border-cyan-700/70 text-[11px] font-bold no-underline">📖 Гайд ↗</a>
+          <button onclick="closeQcSupportModal()" class="text-slate-400 hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+        </div>
       </div>
-      <div class="text-[11px] text-slate-400 bg-slate-800/80 border border-slate-700/70 rounded-lg px-3 py-2 mb-3">
-        Раздел и ссылка прикрепятся автоматически. Обращение сразу поступит разработчику.
+      <div id="qcSupChatBox" class="h-44 overflow-y-auto rounded-xl bg-slate-950 border border-slate-800 p-3 mb-2.5 space-y-2 text-xs leading-relaxed">
+        <div class="p-2.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200">
+          🤖 <b>ИИ-помощник платформы (Gemini 3.5 Flash)</b><br/>
+          Задайте вопрос по работе с таблицами или дашбордом — отвечу за пару секунд! Если нужен живой специалист, прикрепите скриншот и нажмите «👨‍💻 Передать специалисту».
+        </div>
       </div>
-      <label class="block text-xs font-semibold text-slate-300 mb-1">Тип обращения</label>
-      <select id="qcSupType" class="w-full rounded-lg bg-slate-800 border border-slate-600 px-3 py-2 text-xs text-white mb-2.5">
-        <option value="🐛 Ошибка / сбой">🐛 Ошибка / сбой на дашборде</option>
-        <option value="❓ Вопрос по данным">❓ Вопрос по цифрам / данным</option>
-        <option value="💡 Предложение">💡 Предложение / доработка</option>
-        <option value="🔑 Доступы / PIN">🔑 Доступы / PIN-код</option>
-      </select>
-      <label class="block text-xs font-semibold text-slate-300 mb-1">Ваше имя / контакт</label>
-      <input id="qcSupAuthor" type="text" placeholder="ФИО, email или Telegram/телефон"
-        class="w-full rounded-lg bg-slate-800 border border-slate-600 px-3 py-2 text-xs text-white mb-2.5" />
-      <label class="block text-xs font-semibold text-slate-300 mb-1">Описание проблемы или вопроса *</label>
-      <textarea id="qcSupDesc" rows="4" placeholder="Опишите, что произошло или что нужно поправить..."
-        class="w-full rounded-lg bg-slate-800 border border-slate-600 px-3 py-2 text-xs text-white mb-2.5 resize-y"></textarea>
+      <input id="qcSupAuthor" type="text" placeholder="Ваш контакт (ФИО, email или Telegram/телефон)"
+        class="w-full rounded-lg bg-slate-800 border border-slate-600 px-3 py-1.5 text-xs text-white mb-2" />
+      <textarea id="qcSupDesc" rows="3" placeholder="Напишите вопрос или опишите проблему..."
+        class="w-full rounded-lg bg-slate-800 border border-slate-600 px-3 py-2 text-xs text-white mb-2 resize-y"></textarea>
+      <div class="flex items-center gap-2 mb-2.5 text-[11px] text-slate-400">
+        <label class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-dashed border-slate-500 text-slate-200 cursor-pointer">
+          📎 Прикрепить скриншот / фото
+          <input id="qcSupFile" type="file" accept="image/*" class="hidden" onchange="handleQcSupImage(this)" />
+        </label>
+        <img id="qcSupImgPrev" alt="preview" class="hidden h-9 rounded border border-slate-600" />
+        <span id="qcSupImgName">Файл не выбран</span>
+      </div>
       <div id="qcSupStatus" class="hidden text-xs rounded-lg px-3 py-2 mb-2.5"></div>
       <div class="flex gap-2">
+        <button id="qcSupAiBtn" onclick="askQcSupportAi()"
+          class="flex-1 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer transition">
+          🤖 Спросить ИИ
+        </button>
         <button id="qcSupSendBtn" onclick="submitQcSupportTicket()"
           class="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer transition">
-          📨 Отправить обращение
-        </button>
-        <button onclick="closeQcSupportModal()"
-          class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer transition">
-          Отмена
+          👨‍💻 Передать специалисту
         </button>
       </div>
     </div>
@@ -5395,10 +5401,13 @@
       const dropMenu = document.getElementById('orgDropdownMenu');
       if (dropMenu) dropMenu.innerHTML = '<div class="px-2.5 py-2 text-xs text-slate-300 font-semibold">Контур клиента: ' + cTag + '</div>';
       const supTitleEl = document.querySelector('#qcSupportModal h3');
-      if (supTitleEl) supTitleEl.innerHTML = '<span>🆘</span> Техподдержка платформы ' + cTag;
+      if (supTitleEl) supTitleEl.innerHTML = '<span>🆘</span> ИИ-Помощник и Поддержка ' + cTag;
     })();
 
     const QC_SUPPORT_CORE_URL = "https://script.google.com/macros/s/AKfycbycFPs88ULSm0RSeGarjyonk-viocbIg03T6wxDdS_nae1W_vm-W4tN3yIXMqlS1zbQ/exec";
+    let qcSupImgB64 = "";
+    const qcSupChatLog = [];
+
     function openQcSupportModal() {
       const m = document.getElementById("qcSupportModal");
       const st = document.getElementById("qcSupStatus");
@@ -5409,19 +5418,107 @@
       const m = document.getElementById("qcSupportModal");
       if (m) m.classList.add("hidden");
     }
-    async function submitQcSupportTicket() {
-      const desc = (document.getElementById("qcSupDesc").value || "").trim();
-      const author = (document.getElementById("qcSupAuthor").value || "").trim();
-      const issueType = document.getElementById("qcSupType").value || "🐛 Ошибка / сбой";
+    function appendQcSupMsg(text, isUser) {
+      const box = document.getElementById("qcSupChatBox");
+      if (!box) return;
+      const d = document.createElement("div");
+      d.className = isUser
+        ? "p-2.5 rounded-lg bg-blue-700 text-white ml-8 whitespace-pre-wrap"
+        : "p-2.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 whitespace-pre-wrap";
+      d.textContent = text;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+    function handleQcSupImage(inp) {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const im = new Image();
+        im.onload = function() {
+          const maxW = 1024;
+          let w = im.width, h = im.height;
+          if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(im, 0, 0, w, h);
+          const dataUrl = c.toDataURL("image/jpeg", 0.78);
+          qcSupImgB64 = dataUrl.split(",")[1] || "";
+          const prev = document.getElementById("qcSupImgPrev");
+          if (prev) { prev.src = dataUrl; prev.classList.remove("hidden"); }
+          const nm = document.getElementById("qcSupImgName");
+          if (nm) nm.textContent = "✅ " + f.name + " (сжато)";
+        };
+        im.src = ev.target.result;
+      };
+      reader.readAsDataURL(f);
+    }
+    function askQcSupportAi() {
+      const q = (document.getElementById("qcSupDesc").value || "").trim();
       const st = document.getElementById("qcSupStatus");
-      const btn = document.getElementById("qcSupSendBtn");
-      if (!desc) {
-        st.textContent = "Пожалуйста, опишите проблему или вопрос.";
+      const btnAi = document.getElementById("qcSupAiBtn");
+      if (!q) {
+        st.textContent = "Введите текстовый вопрос для ИИ-помощника.";
         st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-red-950 text-red-200 border border-red-800";
         return;
       }
+      btnAi.disabled = true;
+      appendQcSupMsg("Вы: " + q, true);
+      qcSupChatLog.push("Пользователь: " + q);
+      st.textContent = "⏳ ИИ-помощник (Gemini 3.5 Flash) готовит ответ...";
+      st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-blue-950 text-blue-200 border border-blue-800";
+
+      const qs = new URLSearchParams(window.location.search);
+      const clientParam = (qs.get("client") || "Q-CENTER").trim().toUpperCase();
+      const dashParam = qs.get("dashboard") || "executive";
+      const cbName = "qcAiCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      const script = document.createElement("script");
+      const timer = setTimeout(() => {
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+        btnAi.disabled = false;
+        st.textContent = "⚠️ ИИ не ответил вовремя. Нажмите «👨‍💻 Передать специалисту».";
+        st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-amber-950 text-amber-200 border border-amber-800";
+      }, 30000);
+
+      window[cbName] = function(res) {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+        btnAi.disabled = false;
+        if (res && res.ok && res.answer) {
+          appendQcSupMsg("🤖 ИИ: " + res.answer, false);
+          qcSupChatLog.push("ИИ: " + res.answer);
+          st.textContent = "✅ Ответ получен. Если нужна помощь человека — нажмите «👨‍💻 Передать специалисту».";
+          st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-emerald-950 text-emerald-200 border border-emerald-800";
+        } else {
+          st.textContent = (res && res.error) || "Не удалось получить ответ ИИ.";
+          st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-red-950 text-red-200 border border-red-800";
+        }
+      };
+      script.src = QC_SUPPORT_CORE_URL +
+        "?action=SUPPORT_AI_CHAT&client=" + encodeURIComponent(clientParam) +
+        "&ctx=" + encodeURIComponent("dashboard=" + dashParam) +
+        "&q=" + encodeURIComponent(q.slice(0, 900)) +
+        "&callback=" + cbName;
+      document.head.appendChild(script);
+    }
+    async function submitQcSupportTicket() {
+      const desc = (document.getElementById("qcSupDesc").value || "").trim();
+      const author = (document.getElementById("qcSupAuthor").value || "").trim();
+      const st = document.getElementById("qcSupStatus");
+      const btn = document.getElementById("qcSupSendBtn");
+      const fullDesc = desc || (qcSupChatLog.length ? qcSupChatLog.join("\n") : "");
+      if (!fullDesc && !qcSupImgB64) {
+        st.textContent = "Пожалуйста, опишите проблему или прикрепите скриншот.";
+        st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-red-950 text-red-200 border border-red-800";
+        return;
+      }
+      const payloadDesc = (qcSupChatLog.length && desc)
+        ? (desc + "\n\n--- История с ИИ ---\n" + qcSupChatLog.slice(-4).join("\n"))
+        : fullDesc;
       btn.disabled = true;
-      st.textContent = "⏳ Отправка обращения в службу поддержки...";
+      st.textContent = "⏳ Отправка обращения" + (qcSupImgB64 ? " и скриншота" : "") + " специалисту...";
       st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-blue-950 text-blue-200 border border-blue-800";
       try {
         const qs = new URLSearchParams(window.location.search);
@@ -5438,17 +5535,19 @@
             sheetName: "dashboard=" + dashParam,
             userEmail: author || "Веб-пользователь",
             params: {
-              issueType: issueType,
+              issueType: "💬 Чат / Запрос специалисту (Дашборд)",
               author: author || "Веб-пользователь",
-              description: desc,
+              description: payloadDesc,
+              imageBase64: qcSupImgB64,
               source: "dashboard=" + dashParam,
               pageUrl: window.location.href
             }
           })
         });
-        st.textContent = "✅ Обращение отправлено! Разработчик уже получил уведомление.";
+        st.textContent = "✅ Обращение" + (qcSupImgB64 ? " со скриншотом" : "") + " отправлено специалисту!";
         st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-emerald-950 text-emerald-200 border border-emerald-800";
         document.getElementById("qcSupDesc").value = "";
+        qcSupImgB64 = "";
         setTimeout(() => { closeQcSupportModal(); btn.disabled = false; }, 1800);
       } catch (err) {
         st.textContent = "Ошибка отправки: " + err.message;
