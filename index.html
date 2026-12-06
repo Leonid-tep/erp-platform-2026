@@ -5332,11 +5332,18 @@
 
   </script>
 
-  <!-- 🆘 ПЛАВАЮЩАЯ КНОПКА И МОДАЛКА ТЕХПОДДЕРЖКИ ПЛАТФОРМЫ (ДЛЯ ВСЕХ ДАШБОРДОВ) -->
-  <button id="qcSupportFab" onclick="openQcSupportModal()" title="Написать в техподдержку платформы"
-    class="fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-full bg-slate-900/95 hover:bg-blue-700 text-slate-100 border border-slate-600/80 hover:border-blue-400 shadow-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition backdrop-blur">
-    <span>🆘</span><span>Поддержка</span>
-  </button>
+  <!-- 🆘 ПЛАВАЮЩИЕ КНОПКИ: ГАЙД И ТЕХПОДДЕРЖКА ПЛАТФОРМЫ (ДЛЯ ВСЕХ ДАШБОРДОВ) -->
+  <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2">
+    <a id="qcGuideFab" href="./guide.html" target="_blank" title="Открыть подробное руководство пользователя"
+      onclick="this.href='./guide.html' + window.location.search;"
+      class="px-3.5 py-2 rounded-full bg-slate-900/95 hover:bg-cyan-700 text-slate-100 border border-slate-600/80 hover:border-cyan-400 shadow-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition backdrop-blur no-underline">
+      <span>📖</span><span>Гайд</span>
+    </a>
+    <button id="qcSupportFab" onclick="openQcSupportModal()" title="Написать в техподдержку платформы"
+      class="px-3.5 py-2 rounded-full bg-slate-900/95 hover:bg-blue-700 text-slate-100 border border-slate-600/80 hover:border-blue-400 shadow-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition backdrop-blur">
+      <span>🆘</span><span>Поддержка</span>
+    </button>
+  </div>
 
   <div id="qcSupportModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-5 text-slate-100">
