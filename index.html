@@ -3453,8 +3453,12 @@
           const inTransitItems = Number(o.inTransitItems) || 0;
           const m29Items = Number(o.m29Items) || 0;
           const ks2Items = Number(o.ks2Items) || 0;
-          const deficitItems = Number(o.deficitItems) || (totalItems > 0 ? Math.max(0, totalItems - stockItems - inTransitItems) : 0);
-          const compPercent = Number(o.compPercent) || (totalItems > 0 ? Math.round(((stockItems + inTransitItems) / totalItems) * 100) : 0);
+          const deficitItems = (o.deficitItems !== undefined && o.deficitItems !== null)
+            ? (Number(o.deficitItems) || 0)
+            : 0;
+          const compPercent = (totalItems > 0 && deficitItems === 0)
+            ? 100
+            : ((o.readiness !== undefined && o.readiness !== null) ? (Number(o.readiness) || 0) : (Number(o.compPercent) || 0));
           
           let compStatus = "⚪ Спецификация не загружена";
           let compTag = "0 поз.";
