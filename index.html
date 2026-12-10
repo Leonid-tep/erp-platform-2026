@@ -3058,9 +3058,10 @@
         const ks2Items = objects.reduce((a, o) => a + (Number(o.ks2Items) || 0), 0);
         const defItems = objects.reduce((a, o) => a + (Number(o.deficitItems) || 0), 0);
         const defSum = objects.reduce((a, o) => a + (Number(o.deficitSum) || 0), 0);
-        const whTotal = Number(kpi.totalWarehousePositions) || stockList.length || 0;
-        const whFree = Number(kpi.freeStockPositions) || stockList.filter(i => (Number(i.freeStock) || 0) > 0).length || 0;
-        const whRes = Number(kpi.reservedStockPositions) || stockList.filter(i => (Number(i.inReserve) || 0) > 0).length || 0;
+        const inStockList = stockList.filter(i => (Number(i.factStock) || 0) > 0 || (Number(i.inReserve) || 0) > 0 || (Number(i.freeStock) || 0) > 0);
+        const whTotal = stockList.length > 0 ? inStockList.length : (Number(kpi.totalWarehousePositions) || 0);
+        const whFree = Number(kpi.freeStockPositions) || inStockList.filter(i => (Number(i.freeStock) || 0) > 0).length || 0;
+        const whRes = Number(kpi.reservedStockPositions) || inStockList.filter(i => (Number(i.inReserve) || 0) > 0).length || 0;
         const whStockSum = Number(kpi.warehouseStockSum) || 0;
         const movCount = (sc.warehouseMovements || []).length + (sc.armOperationsLog || []).length;
 
@@ -3199,17 +3200,26 @@
       }
 
       // 3. Таблица Сводного склада ТМЦ и резервов (1_Остатки_и_Резервы + 0_Справочник_объектов)
+      // По умолчанию скрываем позиции с нулевым остатком (уже полностью выданные в монтаж по М-29); через поиск видны все
       const stockTbody = document.getElementById('supplyWarehouseStockTbody');
       const searchQ = ((document.getElementById('supplyStockSearchInput') || {}).value || '').trim().toLowerCase();
       if (stockTbody) {
+        const zeroStockCount = stockList.filter(it => (Number(it.factStock) || 0) <= 0 && (Number(it.inReserve) || 0) <= 0 && (Number(it.freeStock) || 0) <= 0).length;
         const filteredStock = stockList.filter(it => {
-          if (!searchQ) return true;
+          const hasQty = (Number(it.factStock) || 0) > 0 || (Number(it.inReserve) || 0) > 0 || (Number(it.freeStock) || 0) > 0;
+          if (!searchQ) return hasQty;
           return (it.code || '').toLowerCase().includes(searchQ) ||
                  (it.name || '').toLowerCase().includes(searchQ) ||
                  (it.category || '').toLowerCase().includes(searchQ) ||
                  (it.objTag || '').toLowerCase().includes(searchQ) ||
                  (it.statusText || '').toLowerCase().includes(searchQ);
         });
+        const whFootEl = document.getElementById('supplyWarehouseFooterStat');
+        if (whFootEl) {
+          whFootEl.textContent = zeroStockCount > 0
+            ? `В наличии на складе: ${stockList.length - zeroStockCount} поз. (скрыто с нулевым остатком: ${zeroStockCount} поз., доступны через поиск)`
+            : `В наличии на складе: ${stockList.length} поз. • Синхронизировано с 1_Остатки_и_Резервы`;
+        }
 
         if (filteredStock.length > 0) {
           stockTbody.innerHTML = filteredStock.map(it => {
