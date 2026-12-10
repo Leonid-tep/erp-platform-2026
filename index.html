@@ -344,13 +344,13 @@
           </select>
         </div>
 
-        <!-- Фильтр Периода (только для Главной сводки Руководителя) -->
-        <div id="periodFilterWrap" class="hidden flex items-center bg-brand-card border border-brand-border rounded-xl px-3 py-1.5 text-xs">
+        <!-- Глобальный фильтр Периода (Год / Квартал / Текущий месяц — для всех 4 контуров) -->
+        <div id="periodFilterWrap" class="flex items-center bg-brand-card border border-brand-border rounded-xl px-3 py-1.5 text-xs">
           <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-400 mr-2"></i>
-          <span class="text-slate-400 mr-1.5">Период анализа:</span>
+          <span class="text-slate-400 mr-1.5">Период:</span>
           <select id="periodFilterSelect" onchange="onFilterChange()" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
-            <option value="current" class="bg-slate-900 text-white" selected>Текущий месяц 2026</option>
-            <option value="y2026" class="bg-slate-900 text-white">2026 Год (Всего)</option>
+            <option value="y2026" class="bg-slate-900 text-white" selected>2026 Год (Всего)</option>
+            <option value="current" id="periodCurrentMonthOption" class="bg-slate-900 text-white">Текущий месяц 2026</option>
             <option value="q1_2026" class="bg-slate-900 text-white">I Квартал 2026</option>
             <option value="q2_2026" class="bg-slate-900 text-white">II Квартал 2026</option>
             <option value="q3_2026" class="bg-slate-900 text-white">III Квартал 2026</option>
@@ -379,7 +379,10 @@
         <div class="glass-panel p-5 rounded-2xl border border-brand-border hover:border-cyan-500/50 transition relative overflow-hidden flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-slate-400 text-xs">
-              <span class="font-semibold text-slate-300" id="kpi1-title">Выручка КС-2 и Маржа (БДР)</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-semibold text-slate-300" id="kpi1-title">Выручка КС-2 и Маржа (БДР)</span>
+                <span class="js-period-flow-badge px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 text-[9.5px] font-semibold">📅 2026 год</span>
+              </div>
               <div class="p-2 rounded-xl bg-cyan-950/50 text-cyan-400 border border-cyan-800/50">
                 <i data-lucide="trending-up" class="w-4 h-4"></i>
               </div>
@@ -402,7 +405,10 @@
         <div class="glass-panel p-5 rounded-2xl border border-emerald-500/40 hover:border-emerald-400 transition relative overflow-hidden flex flex-col justify-between bg-gradient-to-b from-emerald-950/15 to-transparent">
           <div>
             <div class="flex items-center justify-between text-slate-300 text-xs">
-              <span class="font-bold text-emerald-300 uppercase tracking-wider">БДДС: Денежный поток</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-bold text-emerald-300 uppercase tracking-wider">БДДС: Денежный поток</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-slate-700 text-[9.5px] font-semibold">📌 На сегодня</span>
+              </div>
               <div class="p-1.5 rounded-xl bg-emerald-950/60 text-emerald-400 border border-emerald-800/50">
                 <i data-lucide="landmark" class="w-4 h-4"></i>
               </div>
@@ -451,7 +457,10 @@
         <div class="glass-panel p-5 rounded-2xl border border-brand-border hover:border-amber-500/50 transition relative overflow-hidden flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-slate-400 text-xs">
-              <span class="font-semibold text-slate-300">СМР и Комплектация ТМЦ</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-semibold text-slate-300">СМР и Комплектация ТМЦ</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-slate-700 text-[9.5px] font-semibold">📌 На сегодня</span>
+              </div>
               <div class="p-2 rounded-xl bg-amber-950/50 text-amber-400 border border-amber-800/50">
                 <i data-lucide="activity" class="w-4 h-4"></i>
               </div>
@@ -477,7 +486,10 @@
         <div class="glass-panel p-5 rounded-2xl border border-brand-border hover:border-purple-500/50 transition relative overflow-hidden flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-slate-400 text-xs">
-              <span class="font-semibold text-slate-300">ФОТ (Начислено / Выплачено)</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-semibold text-slate-300">ФОТ (Начислено / Выплачено)</span>
+                <span class="js-period-flow-badge px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 text-[9.5px] font-semibold">📅 2026 год</span>
+              </div>
               <div class="p-2 rounded-xl bg-purple-950/50 text-purple-400 border border-purple-800/50">
                 <i data-lucide="users" class="w-4 h-4"></i>
               </div>
@@ -656,8 +668,9 @@
               <i data-lucide="clock" class="w-5 h-5"></i>
             </div>
             <div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <h3 class="text-sm font-bold uppercase tracking-wider text-white">Использование трудовых ресурсов и баланс времени</h3>
+                <span class="js-period-flow-badge px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 text-[10px] font-semibold">📅 2026 год</span>
                 <span id="labor-kpd-badge" class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/50 text-[10px] font-mono-num font-semibold">КПД БРИГАД: 0.0%</span>
               </div>
               <p class="text-xs text-slate-400 mt-0.5">Сводка по данным Табеля Производства и АРМ Начисления: распределение часов между объектами СМР, Базой и неявками</p>
@@ -754,8 +767,8 @@
               </h3>
               <p class="text-xs text-slate-400 mt-0.5">Помесячное сопоставление предъявленных актов КС-2, себестоимости (ТМЦ + начисленный ФОТ) и прибыли</p>
             </div>
-            <span class="text-xs px-2.5 py-1 rounded-lg bg-brand-card text-cyan-300 border border-brand-border font-mono-num">
-              Янв – Окт 2026
+            <span id="bdrChartPeriodBadge" class="text-xs px-2.5 py-1 rounded-lg bg-brand-card text-cyan-300 border border-brand-border font-mono-num">
+              Янв – Дек 2026
             </span>
           </div>
           <div class="h-64">
@@ -803,9 +816,10 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-base font-semibold text-white flex items-center gap-2">
+                <h3 class="text-base font-semibold text-white flex flex-wrap items-center gap-2">
                   <i data-lucide="building" class="w-4 h-4 text-cyan-400"></i>
                   Объекты в производстве (Реестр работ + БДР)
+                  <span class="js-period-flow-badge px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 text-[10px] font-semibold">📅 2026 год</span>
                 </h3>
                 <p class="text-xs text-slate-400 mt-0.5">Сквозной контроль выполнения, себестоимости и маржинальности по каждому проекту</p>
               </div>
@@ -823,9 +837,10 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-base font-semibold text-white flex items-center gap-2">
+                <h3 class="text-base font-semibold text-white flex flex-wrap items-center gap-2">
                   <i data-lucide="shield-alert" class="w-4 h-4 text-rose-400"></i>
                   Штат, Начисления ФОТ и Допуски (ОТиТБ)
+                  <span class="js-period-flow-badge px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 text-[10px] font-semibold">📅 2026 год</span>
                 </h3>
                 <p class="text-xs text-slate-400 mt-0.5">Сводка из контура Производства (допуски) и контура БФУ (начисления)</p>
               </div>
@@ -2253,17 +2268,144 @@
     }
 
     
-    function renderExecutiveObjectCards(objects) {
+    const PERIOD_MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    const PERIOD_MONTHS_SHORT = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+
+    function getActivePeriodContext(data) {
+      const sel = document.getElementById('periodFilterSelect');
+      const key = (sel && sel.value) || 'y2026';
+      const curM = (data && data.syncMeta && Number.isInteger(data.syncMeta.curMonthIdx))
+        ? data.syncMeta.curMonthIdx
+        : new Date().getMonth();
+      const curMonthOpt = document.getElementById('periodCurrentMonthOption');
+      if (curMonthOpt) {
+        curMonthOpt.text = `Текущий месяц (${PERIOD_MONTHS_RU[curM]} 2026)`;
+      }
+
+      if (key === 'current') {
+        return {
+          key,
+          months: [curM],
+          isFullYear: false,
+          shortLabel: `${PERIOD_MONTHS_RU[curM]} 2026`,
+          chartRangeLabel: `${PERIOD_MONTHS_SHORT[curM]} 2026`
+        };
+      }
+      if (key === 'q1_2026') return { key, months: [0, 1, 2], isFullYear: false, shortLabel: 'I кв. 2026', chartRangeLabel: 'Янв – Мар 2026' };
+      if (key === 'q2_2026') return { key, months: [3, 4, 5], isFullYear: false, shortLabel: 'II кв. 2026', chartRangeLabel: 'Апр – Июн 2026' };
+      if (key === 'q3_2026') return { key, months: [6, 7, 8], isFullYear: false, shortLabel: 'III кв. 2026', chartRangeLabel: 'Июл – Сен 2026' };
+      if (key === 'q4_2026') return { key, months: [9, 10, 11], isFullYear: false, shortLabel: 'IV кв. 2026', chartRangeLabel: 'Окт – Дек 2026' };
+      return {
+        key: 'y2026',
+        months: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        isFullYear: true,
+        shortLabel: '2026 год',
+        chartRangeLabel: 'Янв – Дек 2026'
+      };
+    }
+
+    function sumPeriodArr_(arr, months, fallbackFullYear, isFullYear) {
+      if (Array.isArray(arr) && arr.length === 12) {
+        let s = 0;
+        for (let i = 0; i < months.length; i++) s += (Number(arr[months[i]]) || 0);
+        return Math.round(s * 100) / 100;
+      }
+      return isFullYear ? (Number(fallbackFullYear) || 0) : 0;
+    }
+
+    function sliceObjectByPeriod(o, pCtx) {
+      const contract = Number(o.contractSum) || 0;
+      const mh = o.monthlyHistory || {};
+      const hasMhFact = Array.isArray(mh.factSmr) && Array.isArray(mh.factTmc) &&
+        (mh.factSmr.some(v => Number(v) > 0) || mh.factTmc.some(v => Number(v) > 0));
+      let factKs2 = 0;
+      if (hasMhFact) {
+        factKs2 = sumPeriodArr_(mh.factSmr, pCtx.months, 0, pCtx.isFullYear) + sumPeriodArr_(mh.factTmc, pCtx.months, 0, pCtx.isFullYear);
+      } else if (pCtx.isFullYear) {
+        factKs2 = Number(o.factKs2Sum) || Number(o.ks2FactSum) || 0;
+      } else if (pCtx.key === 'current') {
+        factKs2 = Number(o.monthKs2Sum) || 0;
+      }
+
+      const bm = o.bdrMonthly || null;
+      const bdrFot = bm ? sumPeriodArr_(bm.fot, pCtx.months, o.bdrFotFact, pCtx.isFullYear) : (pCtx.isFullYear ? (Number(o.bdrFotFact) || 0) : 0);
+      const bdrTmc = bm ? sumPeriodArr_(bm.tmc, pCtx.months, o.tmcFactCost, pCtx.isFullYear) : (pCtx.isFullYear ? (Number(o.tmcFactCost) || 0) : 0);
+      const bdrAup = bm ? sumPeriodArr_(bm.aup, pCtx.months, o.bdrAupFact, pCtx.isFullYear) : (pCtx.isFullYear ? (Number(o.bdrAupFact) || 0) : 0);
+      const bdrCosts = bm && Array.isArray(bm.total)
+        ? sumPeriodArr_(bm.total, pCtx.months, o.bdrCosts, pCtx.isFullYear)
+        : (pCtx.isFullYear ? (Number(o.bdrCosts) || (bdrFot + bdrTmc + bdrAup)) : (bdrFot + bdrTmc + bdrAup));
+
+      const fotFact = Array.isArray(o.fotFactMonthly)
+        ? sumPeriodArr_(o.fotFactMonthly, pCtx.months, o.fotFact, pCtx.isFullYear)
+        : (pCtx.isFullYear ? (Number(o.fotFact) || 0) : bdrFot);
+
+      const margin = Math.round((factKs2 - bdrCosts) * 100) / 100;
+      return { contract, factKs2, bdrFot, bdrTmc, bdrAup, bdrCosts, fotFact, margin };
+    }
+
+    function slicePayrollByPeriod(data, pCtx) {
+      const pc = (data && data.productionContour) || {};
+      const yt = pc.yearTotals || {};
+      const pm = pc.payrollMonthly || null;
+      if (pm && Array.isArray(pm.prodAccrued)) {
+        const prodAccrued = sumPeriodArr_(pm.prodAccrued, pCtx.months, yt.prodAccrued, pCtx.isFullYear);
+        const aupAccrued = sumPeriodArr_(pm.aupAccrued, pCtx.months, yt.aupAccrued, pCtx.isFullYear);
+        const baseFot = sumPeriodArr_(pm.baseFot, pCtx.months, yt.baseFot, pCtx.isFullYear);
+        const prodPaid = sumPeriodArr_(pm.prodPaid, pCtx.months, yt.prodPaid, pCtx.isFullYear);
+        const aupPaid = sumPeriodArr_(pm.aupPaid, pCtx.months, yt.aupPaid, pCtx.isFullYear);
+        const combatHours = Math.round(sumPeriodArr_(pm.combatHours, pCtx.months, yt.combatHours, pCtx.isFullYear) * 10) / 10;
+        const baseHours = Math.round(sumPeriodArr_(pm.baseHours, pCtx.months, yt.baseHours, pCtx.isFullYear) * 10) / 10;
+        const totalAccrued = Math.round((prodAccrued + aupAccrued) * 100) / 100;
+        const totalPaid = Math.round((prodPaid + aupPaid) * 100) / 100;
+        const totalBalance = Math.max(0, Math.round((totalAccrued - totalPaid) * 100) / 100);
+        const totalHours = Math.round((combatHours + baseHours) * 10) / 10;
+        return { prodAccrued, aupAccrued, baseFot, prodPaid, aupPaid, totalAccrued, totalPaid, totalBalance, combatHours, baseHours, totalHours, hasMonthly: true };
+      }
+      const totalAccrued = Number(yt.totalAccrued) || 0;
+      const totalPaid = Number(yt.totalPaid) || 0;
+      const combatHours = Number(yt.combatHours) || 0;
+      const baseHours = Number(yt.baseHours) || 0;
+      return {
+        prodAccrued: Number(yt.prodAccrued) || totalAccrued,
+        aupAccrued: Number(yt.aupAccrued) || 0,
+        baseFot: Number(yt.baseFot) || 0,
+        prodPaid: totalPaid,
+        aupPaid: 0,
+        totalAccrued,
+        totalPaid,
+        totalBalance: Number(yt.totalBalance) || Math.max(0, totalAccrued - totalPaid),
+        combatHours,
+        baseHours,
+        totalHours: Number(yt.totalHours) || (combatHours + baseHours),
+        hasMonthly: false
+      };
+    }
+
+    function updatePeriodBadgesUi(pCtx) {
+      document.querySelectorAll('.js-period-flow-badge').forEach(el => {
+        el.textContent = `📅 ${pCtx.shortLabel}`;
+      });
+      const chartBadge = document.getElementById('bdrChartPeriodBadge');
+      if (chartBadge) chartBadge.textContent = pCtx.chartRangeLabel;
+    }
+
+    function renderExecutiveObjectCards(objects, pCtx) {
       const container = document.getElementById('executiveObjectCardsContainer');
-      if (!container || !objects || objects.length === 0) return;
+      if (!container) return;
+      if (!objects || objects.length === 0) {
+        container.innerHTML = '<div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400">Нет объектов по выбранному фильтру.</div>';
+        return;
+      }
+      const ctx = pCtx || getActivePeriodContext(window._liveDashboardData);
 
       const cardsHtml = objects.map(liveObj => {
         const code = String(liveObj.code);
         const name = liveObj.name ? `[${code}] ${liveObj.name}` : `Объект [${code}]`;
-        const contract = Number(liveObj.contractSum) || 0;
-        const factKs2 = Number(liveObj.factKs2Sum) || Number(liveObj.ks2FactSum) || 0;
-        const costs = Number(liveObj.bdrCosts) || ((Number(liveObj.tmcFactCost) || 0) + (Number(liveObj.fotFact) || 0) + (Number(liveObj.bdrAupFact) || 0));
-        const margin = factKs2 - costs;
+        const sl = sliceObjectByPeriod(liveObj, ctx);
+        const contract = sl.contract;
+        const factKs2 = sl.factKs2;
+        const costs = sl.bdrCosts;
+        const margin = sl.margin;
         const marginPct = factKs2 > 0 ? ((margin / factKs2) * 100).toFixed(1) : '0.0';
         const progressPct = contract > 0 ? Math.min(100, Math.round((factKs2 / contract) * 100)) : 0;
 
@@ -2283,10 +2425,10 @@
               <div class="bg-cyan-500 h-2 rounded-full transition-all" style="width: ${progressPct}%"></div>
             </div>
             <div class="grid grid-cols-4 gap-2 mt-2.5 pt-2 border-t border-slate-800/80 text-[11px] font-mono-num">
-              <div><span class="text-slate-400 block text-[10px]">Договор</span><b class="text-white">${formatMln(contract)}</b></div>
-              <div><span class="text-slate-400 block text-[10px]">КС-2 (Факт)</span><b class="text-cyan-300">${formatRub(factKs2)}</b></div>
+              <div><span class="text-slate-400 block text-[10px]">Договор 📌</span><b class="text-white">${formatMln(contract)}</b></div>
+              <div><span class="text-slate-400 block text-[10px]">КС-2 (${ctx.shortLabel})</span><b class="text-cyan-300">${formatRub(factKs2)}</b></div>
               <div><span class="text-slate-400 block text-[10px]">Затраты БДР</span><b class="text-amber-300">${formatRub(costs)}</b></div>
-              <div><span class="text-slate-400 block text-[10px]">Прибыль</span><b class="text-emerald-400">${formatRub(margin)}</b></div>
+              <div><span class="text-slate-400 block text-[10px]">Прибыль</span><b class="${margin >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${formatRub(margin)}</b></div>
             </div>
             <div class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-slate-800/60 text-[10px]">
               <button onclick="openRealUrl('${liveObj.armUrl || ''}', 'АРМ Снабжения [${code}]')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer">📦 АРМ ↗</button>
@@ -2306,21 +2448,35 @@
       if (!data) return;
 
       window._liveDashboardData = data;
+      const pCtx = getActivePeriodContext(data);
+      updatePeriodBadgesUi(pCtx);
 
-      // 0. Динамический расчет сводных показателей Руководителя из Google Таблиц
-      const objectsList = data.objects || [];
+      // 0. Динамический расчет сводных показателей Руководителя с учётом фильтра Объекта и Периода
+      const allObjectsList = data.objects || [];
+      const selectedObjFilterExec = (document.getElementById('objectFilterSelect') || {}).value || 'all';
+      const objectsList = (selectedObjFilterExec === 'all' || triggerLabel !== 'filter' && !allObjectsList.some(o => String(o.code) === String(selectedObjFilterExec)))
+        ? allObjectsList
+        : allObjectsList.filter(o => String(o.code) === String(selectedObjFilterExec));
+
       let totalPortfolioSum = 0;
       let totalFactKs2 = 0;
       let totalBdrCosts = 0;
+      let totalBdrFot = 0;
+      let totalBdrTmc = 0;
+      let totalBdrAup = 0;
       let totalMargin = 0;
 
       if (objectsList.length > 0) {
         objectsList.forEach(o => {
-          totalPortfolioSum += Number(o.contractSum) || 0;
-          totalFactKs2 += Number(o.factKs2Sum) || Number(o.ks2FactSum) || 0;
-          totalBdrCosts += Number(o.bdrCosts) || ((Number(o.tmcFactCost) || 0) + (Number(o.fotFact) || 0) + (Number(o.bdrAupFact) || 0));
+          const sl = sliceObjectByPeriod(o, pCtx);
+          totalPortfolioSum += sl.contract;
+          totalFactKs2 += sl.factKs2;
+          totalBdrFot += sl.bdrFot;
+          totalBdrTmc += sl.bdrTmc;
+          totalBdrAup += sl.bdrAup;
+          totalBdrCosts += sl.bdrCosts;
         });
-        totalMargin = totalFactKs2 - totalBdrCosts;
+        totalMargin = Math.round((totalFactKs2 - totalBdrCosts) * 100) / 100;
       }
 
       const marginPct = totalFactKs2 > 0 ? ((totalMargin / totalFactKs2) * 100).toFixed(1) : '0.0';
@@ -2394,7 +2550,8 @@
       }
 
       // Динамический рендеринг карточек объектов в Ряду 5 (Реестр работ + БДР)
-      renderExecutiveObjectCards(objectsList);
+      renderExecutiveObjectCards(objectsList, pCtx);
+      try { updateSummaryDynamicsChart(objectsList, pCtx); } catch (eChExec) {}
       const comp = data.company || {};
       const kpi = data.kpi || {};
       const objects = data.objects || [];
@@ -2411,9 +2568,9 @@
         if (o.code && o.deliveryFolderUrl) REAL_URLS['deliv' + o.code + 'Url'] = o.deliveryFolderUrl;
       });
 
-      // Автоматически обновляем фильтр объектов и выпадающее меню «1. Контур Снабжения» при появлении новых объектов
+      // Автоматически обновляем фильтр объектов (не перерисовываем сам select во время ручного переключения)
       const objSelect = document.getElementById('objectFilterSelect');
-      if (objSelect && objects.length > 0) {
+      if (objSelect && objects.length > 0 && triggerLabel !== 'filter') {
         const prevVal = objSelect.value || 'all';
         objSelect.innerHTML = `<option value="all" class="bg-slate-900 text-white">Все объекты (${objects.length})</option>` +
           objects.map(o => `<option value="${o.code}" class="bg-slate-900 text-white">[${o.code}] ${o.name}</option>`).join('');
@@ -2499,9 +2656,9 @@
       }
 
       
-      // 2.1. Живое обновление KPI 4 (ФОТ) на экране Руководителя из АРМ Начислений
+      // 2.1. Живое обновление KPI 4 (ФОТ) на экране Руководителя за выбранный период
       const pc = data.productionContour || {};
-      const yt = pc.yearTotals || {};
+      const pPay = slicePayrollByPeriod(data, pCtx);
       const staffInfo = pc.staffRegistry || {};
       const k4Val = document.getElementById('kpi4-val');
       const k4Sub = document.getElementById('kpi4-sub');
@@ -2509,9 +2666,9 @@
       const k4Cat = document.getElementById('kpi4-cat-split');
       const k4Staff = document.getElementById('kpi4-staff-count');
 
-      const accruedTot = Number(yt.totalAccrued) || 0;
-      const paidTot = Number(yt.totalPaid) || 0;
-      const balTot = Number(yt.totalBalance) || Math.max(0, accruedTot - paidTot);
+      const accruedTot = pPay.totalAccrued;
+      const paidTot = pPay.totalPaid;
+      const balTot = pPay.totalBalance;
 
       if (k4Val) k4Val.innerText = formatRub(accruedTot);
       if (k4Sub) k4Sub.innerText = 'Выпл.: ' + formatRub(paidTot);
@@ -2525,19 +2682,17 @@
         }
       }
       if (k4Staff) {
-        const totStaff = staffInfo.totalStaffCount || 12;
-        k4Staff.innerText = 'Штат: ' + totStaff + ' чел.';
+        const totStaff = staffInfo.totalStaffCount || 0;
+        k4Staff.innerText = 'Штат: ' + totStaff + ' чел. 📌';
       }
       if (k4Cat) {
-        const prodCount = staffInfo.prodStaffCount || 10;
-        const aupCount = staffInfo.aupStaffCount || 2;
-        k4Cat.innerText = 'СМР: ' + prodCount + ' чел. • АУП: ' + aupCount + ' чел.';
+        k4Cat.innerText = `СМР: ${formatRub(pPay.prodAccrued)} • АУП: ${formatRub(pPay.aupAccrued)}`;
       }
 
-      // 2.2. Живое обновление Ряда 3 («Использование трудовых ресурсов и баланс времени») из Табеля и АРМ Начисления
-      const combatH = Number(yt.combatHours) || 0;
-      const baseH = Number(yt.baseHours) || 0;
-      const totH = Number(yt.totalHours) || (combatH + baseH);
+      // 2.2. Живое обновление Ряда 3 («Использование трудовых ресурсов и баланс времени») за выбранный период
+      const combatH = pPay.combatHours;
+      const baseH = pPay.baseHours;
+      const totH = pPay.totalHours || (combatH + baseH);
       const smrPctLabor = totH > 0 ? ((combatH / totH) * 100).toFixed(1) : '0.0';
       const basePctLabor = totH > 0 ? ((baseH / totH) * 100).toFixed(1) : '0.0';
 
@@ -2563,11 +2718,11 @@
       if (elBarBase) elBarBase.style.width = `${basePctLabor}%`;
       if (elSmrH) elSmrH.innerText = `${combatH} ч.`;
       if (elSmrDays) elSmrDays.innerText = `(${Math.round(combatH / 8)} чел.-дн.)`;
-      if (elSmrHc) elSmrHc.innerText = `${staffInfo.prodStaffCount || 10} чел.`;
-      if (elSmrFot) elSmrFot.innerText = formatRub(Number(yt.prodAccrued) || accruedTot);
+      if (elSmrHc) elSmrHc.innerText = `${staffInfo.prodStaffCount || 0} чел.`;
+      if (elSmrFot) elSmrFot.innerText = formatRub(Math.max(0, pPay.prodAccrued - pPay.baseFot));
       if (elBaseH) elBaseH.innerText = `${baseH} ч.`;
       if (elBaseDays) elBaseDays.innerText = `(${Math.round(baseH / 8)} чел.-дн.)`;
-      if (elBaseFot) elBaseFot.innerText = formatRub(Number(yt.baseFot) || 0);
+      if (elBaseFot) elBaseFot.innerText = formatRub(pPay.baseFot);
 
       // 3. Обновляем модули и ИИ-сводку Контура №1 (Снабжение) реальными данными из Google Таблиц
       
@@ -2592,21 +2747,27 @@
               const kFio = String(p.fio || '').trim().toLowerCase();
               const kTn = String(p.tabNo || '').replace(/[^\d]/g, '');
               const ot = otitbByKey[kFio] || (kTn ? otitbByKey[kTn] : null);
+              const empHrs = Array.isArray(p.hoursMonthly)
+                ? Math.round(sumPeriodArr_(p.hoursMonthly, pCtx.months, p.hours, pCtx.isFullYear) * 10) / 10
+                : (Number(p.hours) || 0);
+              const empAcc = Array.isArray(p.accruedMonthly)
+                ? sumPeriodArr_(p.accruedMonthly, pCtx.months, p.accrued, pCtx.isFullYear)
+                : (Number(p.accrued) || 0);
               return {
                 fio: p.fio,
                 role: p.role || (p.category === 'АУП' ? 'АУП' : 'Производство'),
                 tabNo: p.tabNo || p.category,
                 category: p.category || 'СМР',
-                hours: Number(p.hours) || 0,
-                accrued: Number(p.accrued) || 0,
-                month: p.month || pcExec.activePayrollMonth || '',
+                hours: empHrs,
+                accrued: empAcc,
+                month: pCtx.shortLabel,
                 overallStatus: ot ? ot.overallStatus : (p.category === 'АУП' ? 'aup' : 'ok'),
                 otitbUrl: (ot && ot.otitbUrl) || 'payrollUrl'
               };
             })
           : otitbEmps.map(e => ({
               fio: e.fio, role: e.role || 'Производство', tabNo: e.tabNo || 'СМР', category: 'СМР',
-              hours: 0, accrued: 0, month: '', overallStatus: e.overallStatus || 'ok', otitbUrl: e.otitbUrl || 'otitbMatrixUrl'
+              hours: 0, accrued: 0, month: pCtx.shortLabel, overallStatus: e.overallStatus || 'ok', otitbUrl: e.otitbUrl || 'otitbMatrixUrl'
             }));
 
         if (mergedRows.length > 0) {
@@ -2639,43 +2800,37 @@
       }
       const execAiOut = document.getElementById('execAiOutput');
       if (execAiOut) {
-        const objListStr = objects.map(o => `[${o.code}] ${o.name}`).join(', ') || 'нет активных объектов';
-        const m29CostTotal = Number(kpi.issuedM29Sum) || objects.reduce((s, o) => s + (Number(o.tmcFactCost) || 0), 0);
-        const fotFactTotal = Number(kpi.totalFotFact) || (pcExec.yearTotals && pcExec.yearTotals.accruedFotRub) || 0;
-        execAiOut.innerHTML = `<b class="text-cyan-400">👑 Сводка Руководителя (${syncTime || 'онлайн'}):</b> В работе объектов: <b>${objects.length}</b> (${objListStr}). Портфель договоров: <b>${formatMln(kpi.totalContractPortfolio || 0)}</b>, КС-2: <b>${formatRub(kpi.totalFactKs2 || 0)}</b>. Списано ТМЦ в монтаж (БДР ст. 2.2): <b>${formatRub(m29CostTotal)}</b>, остаток на складе: <b>${kpi.totalWarehousePositions || 0} поз.</b> (${formatRub(kpi.warehouseStockSum || 0)}). Начисленный ФОТ: <b>${formatRub(fotFactTotal)}</b>. Допуски ОТиТБ: проверено <b>${otitbExec.totalChecked || 0}</b>, просрочено <b>${otitbExec.expiredCount || 0}</b>.`;
+        const objListStr = objectsList.map(o => `[${o.code}] ${o.name}`).join(', ') || 'нет активных объектов';
+        execAiOut.innerHTML = `<b class="text-cyan-400">👑 Сводка Руководителя (${pCtx.shortLabel} • ${syncTime || 'онлайн'}):</b> В работе объектов: <b>${objectsList.length}</b> (${objListStr}). Портфель договоров 📌: <b>${formatMln(totalPortfolioSum)}</b>. За период <b>${pCtx.shortLabel}</b>: выручка КС-2 <b>${formatRub(totalFactKs2)}</b>, затраты БДР <b>${formatRub(totalBdrCosts)}</b> (ФОТ: ${formatRub(totalBdrFot)}, М-29: ${formatRub(totalBdrTmc)}, АУП+База: ${formatRub(totalBdrAup)}), начислено ФОТ <b>${formatRub(pPay.totalAccrued)}</b>. На складе на сегодня 📌: <b>${kpi.totalWarehousePositions || 0} поз.</b> (${formatRub(kpi.warehouseStockSum || 0)}). ОТиТБ 📌: проверено <b>${otitbExec.totalChecked || 0}</b>, просрочено <b>${otitbExec.expiredCount || 0}</b>.`;
       }
 
-      // Динамическое обновление модулей БФУ из реальных БДР и АРМ Начислений
+      // Динамическое обновление модулей БФУ из реальных БДР и АРМ Начислений за выбранный период
       if (FUNC_CONTOURS.bfu) {
-        const pc = data.productionContour || {};
-        const yt = pc.yearTotals || {};
         const staffReg = pc.staffRegistry || {};
-        const objTags = objects.map(o => `[${o.code}]`).join(', ') || 'активные объекты';
-        const totalM29Bdr = Number(kpi.issuedM29Sum) || objects.reduce((s, o) => s + (Number(o.tmcFactCost) || 0), 0);
-        const totalFotAccrued = Number(kpi.totalFotFact) || Number(yt.accruedFotRub) || Number(yt.totalAccrued) || 0;
-        const firstBdrUrl = (objects[0] && objects[0].bdrUrl) || 'finRegUrl';
+        const objTags = objectsList.map(o => `[${o.code}]`).join(', ') || 'активные объекты';
+        const firstBdrUrl = (objectsList[0] && objectsList[0].bdrUrl) || (objects[0] && objects[0].bdrUrl) || 'finRegUrl';
         FUNC_CONTOURS.bfu.tasks = [];
         FUNC_CONTOURS.bfu.modules = [
           {
             title: `📊 1. Сводный и объектовые БДР (${objTags})`,
-            desc: 'Выручка КС-2 (без НДС), прямые затраты ТМЦ по актам М-29 (ст. 2.2), ФОТ и чистая маржа объектов.',
-            stat: `Выручка КС-2: ${formatRub(kpi.totalFactKs2 || 0)} • Затраты ТМЦ (М-29): ${formatRub(totalM29Bdr)}`,
+            desc: 'Выручка КС-2 (без НДС), прямые затраты ТМЦ по актам М-29 (ст. 2.2), ФОТ (ст. 2.1), АУП+База (ст. 2.3) и маржа.',
+            stat: `📅 ${pCtx.shortLabel} • КС-2: ${formatRub(totalFactKs2)} • Затраты БДР: ${formatRub(totalBdrCosts)} (М-29: ${formatRub(totalBdrTmc)})`,
             urlKey: firstBdrUrl
           },
           {
             title: '💳 2. Финансовый регистр закупок (УПД) и БДДС',
             desc: 'Реестр себестоимости закупок по накладным УПД, контроль оплат поставщикам и движения ДС.',
-            stat: `Остаток ТМЦ на складе: ${formatRub(kpi.warehouseStockSum || 0)} (${kpi.totalWarehousePositions || 0} поз.)`,
+            stat: `📌 На сегодня • Остаток ТМЦ на складе: ${formatRub(kpi.warehouseStockSum || 0)} (${kpi.totalWarehousePositions || 0} поз.)`,
             urlKey: 'finRegUrl'
           },
           {
             title: '👥 3. Расчеты с персоналом 2026 (ФОТ Производство и АУП)',
             desc: 'Начисление ФОТ по данным Табеля, ведомости выплат и передача затрат в БДР.',
-            stat: `Начислено ФОТ: ${formatRub(totalFotAccrued)} • Штат: ${staffReg.totalStaffCount || 0} чел.`,
+            stat: `📅 ${pCtx.shortLabel} • Начислено ФОТ: ${formatRub(pPay.totalAccrued)} (СМР: ${formatRub(pPay.prodAccrued)} + АУП: ${formatRub(pPay.aupAccrued)}) • Штат 📌: ${staffReg.totalStaffCount || 0} чел.`,
             urlKey: 'payrollUrl'
           }
         ];
-        FUNC_CONTOURS.bfu.aiPrompt = `<b>🤖 Живая сводка БФУ (${syncTime || 'онлайн'}):</b> Активные объекты: <b>${objTags}</b>. Затраты ТМЦ в БДР (ст. 2.2, по выдачам М-29): <b>${formatRub(totalM29Bdr)}</b>, складской остаток: <b>${formatRub(kpi.warehouseStockSum || 0)}</b>. Начисленный ФОТ: <b>${formatRub(totalFotAccrued)}</b>. Выручка КС-2: <b>${formatRub(kpi.totalFactKs2 || 0)}</b>.`;
+        FUNC_CONTOURS.bfu.aiPrompt = `<b>🤖 Живая сводка БФУ (${pCtx.shortLabel} • ${syncTime || 'онлайн'}):</b> Объекты: <b>${objTags}</b>. За период <b>${pCtx.shortLabel}</b>: выручка КС-2 <b>${formatRub(totalFactKs2)}</b>, затраты БДР <b>${formatRub(totalBdrCosts)}</b> (ФОТ 2.1: ${formatRub(totalBdrFot)}, ТМЦ М-29 2.2: ${formatRub(totalBdrTmc)}, АУП+База 2.3: ${formatRub(totalBdrAup)}), начисленный ФОТ (Производство + АУП): <b>${formatRub(pPay.totalAccrued)}</b>. Складской остаток на сегодня 📌: <b>${formatRub(kpi.warehouseStockSum || 0)}</b>.`;
       }
 
       if (FUNC_CONTOURS.supply) {
@@ -3069,6 +3224,23 @@
       const objects = selectedObjFilter === 'all'
         ? allObjects
         : allObjects.filter(o => String(o.code) === String(selectedObjFilter));
+      const pCtx = getActivePeriodContext(data);
+      const parseMovMonthIdx = (m) => {
+        if (m && Number.isInteger(m.monthIdx) && m.monthIdx >= 0 && m.monthIdx <= 11) return m.monthIdx;
+        const t = String((m && (m.time || m.timestamp || m.date)) || '');
+        const rx = t.match(/\b\d{1,2}\.(\d{1,2})\.\d{2,4}\b/);
+        return rx ? (parseInt(rx[1], 10) - 1) : -1;
+      };
+      const periodMovements = (sc.warehouseMovements || []).filter(m => {
+        if (pCtx.isFullYear) return true;
+        const mi = parseMovMonthIdx(m);
+        return mi === -1 ? false : pCtx.months.includes(mi);
+      });
+      const periodArmOps = (sc.armOperationsLog || []).filter(a => {
+        if (pCtx.isFullYear) return true;
+        const mi = parseMovMonthIdx(a);
+        return mi === -1 ? false : pCtx.months.includes(mi);
+      });
 
       const metaLabel = document.getElementById('supplySyncMetaLabel');
       if (metaLabel) {
@@ -3088,7 +3260,7 @@
         const needItems = objects.reduce((a, o) => a + (Number(o.totalItems) || 0), 0);
         const needSum = objects.reduce((a, o) => a + (Number(o.needSum) || 0), 0);
         const m29Items = objects.reduce((a, o) => a + (Number(o.m29Items) || 0), 0);
-        const m29Sum = objects.reduce((a, o) => a + (Number(o.issuedM29Sum) || Number(o.tmcFactCost) || 0), 0) || Number(kpi.issuedM29Sum) || 0;
+        const m29Sum = objects.reduce((a, o) => a + sliceObjectByPeriod(o, pCtx).bdrTmc, 0);
         const ks2Items = objects.reduce((a, o) => a + (Number(o.ks2Items) || 0), 0);
         const defItems = objects.reduce((a, o) => a + (Number(o.deficitItems) || 0), 0);
         const defSum = objects.reduce((a, o) => a + (Number(o.deficitSum) || 0), 0);
@@ -3097,11 +3269,12 @@
         const whFree = Number(kpi.freeStockPositions) || inStockList.filter(i => (Number(i.freeStock) || 0) > 0).length || 0;
         const whRes = Number(kpi.reservedStockPositions) || inStockList.filter(i => (Number(i.inReserve) || 0) > 0).length || 0;
         const whStockSum = Number(kpi.warehouseStockSum) || 0;
-        const movCount = (sc.warehouseMovements || []).length + (sc.armOperationsLog || []).length;
+        const movCount = periodMovements.length + periodArmOps.length;
 
         const cards = [
           {
             title: '1. Спецификация (План)',
+            scope: '📌 На сегодня',
             val: `${needItems} поз.`,
             sub: needSum > 0 ? formatRub(needSum) : ((kpi.totalContractPortfolio || 0) > 0 ? `Портфель: ${formatMln(kpi.totalContractPortfolio)}` : `Объектов в работе: ${objects.length}`),
             badge: `${objects.length} АРМ подключено`,
@@ -3109,6 +3282,7 @@
           },
           {
             title: '2. Сводный склад ТМЦ',
+            scope: '📌 На сегодня',
             val: `${whTotal} поз.`,
             sub: `Своб.: ${whFree} • Резерв: ${whRes}`,
             badge: whStockSum > 0 ? `Остаток: ${formatRub(whStockSum)}` : `Обеспеч.: ${kpi.stockCoverPercent ?? 100}%`,
@@ -3116,20 +3290,23 @@
           },
           {
             title: '3. Движение ТМЦ (Радар)',
+            scope: `📅 ${pCtx.shortLabel}`,
             val: `${movCount} опер.`,
-            sub: `Склад: ${(sc.warehouseMovements || []).length} • АРМы: ${(sc.armOperationsLog || []).length}`,
+            sub: `Склад: ${periodMovements.length} • АРМы: ${periodArmOps.length}`,
             badge: '2_Журнал_движения_ТМЦ',
             color: 'emerald'
           },
           {
             title: '4. Выдано в монтаж М-29',
+            scope: `📅 ${pCtx.shortLabel}`,
             val: `${m29Items} поз.`,
-            sub: m29Sum > 0 ? `В БДР: ${formatRub(m29Sum)}` : (sc.m29SelectedObject ? `Черновик: ${sc.m29SelectedObject}` : 'Лист 6_Выдача_М29'),
+            sub: m29Sum > 0 ? `В БДР: ${formatRub(m29Sum)}` : (pCtx.isFullYear ? (sc.m29SelectedObject ? `Черновик: ${sc.m29SelectedObject}` : 'Лист 6_Выдача_М29') : `В БДР за период: 0 ₽`),
             badge: m29Sum > 0 ? 'Сверено с БДР (ст. 2.2)' : (sc.m29Status || 'Готов к формированию'),
             color: 'amber'
           },
           {
             title: '5. Закрыто в КС-2',
+            scope: '📌 Весь договор',
             val: `${kpi.closedKs2Percent ?? 0}%`,
             sub: `Позиций в КС-2: ${ks2Items}`,
             badge: 'Сверка М-29 ↔ КС-2',
@@ -3137,6 +3314,7 @@
           },
           {
             title: '6. Дефицит к закупке',
+            scope: '📌 На сегодня',
             val: `${defItems} поз.`,
             sub: defSum > 0 ? `На сумму: ${formatRub(defSum)}` : 'Критических разрывов нет',
             badge: defItems > 0 ? '🔴 Требует заказа' : '🟢 Дефицита нет',
@@ -3147,7 +3325,10 @@
         kpiGrid.innerHTML = cards.map(c => `
           <div class="glass-panel p-4 rounded-2xl border border-brand-border hover:border-${c.color}-500/50 transition flex flex-col justify-between">
             <div>
-              <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">${c.title}</div>
+              <div class="flex items-center justify-between gap-1">
+                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">${c.title}</div>
+                <span class="text-[9px] px-1.5 py-0.5 rounded ${c.scope.startsWith('📅') ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-700/50' : 'bg-slate-800/90 text-slate-300 border border-slate-700'} font-semibold whitespace-nowrap">${c.scope}</span>
+              </div>
               <div class="text-xl font-extrabold font-mono-num text-white mt-1.5">${c.val}</div>
               <div class="text-[11px] text-slate-300 mt-1 font-mono-num">${c.sub}</div>
             </div>
@@ -3307,7 +3488,7 @@
       const movTbody = document.getElementById('supplyMovementsAndInvoicesTbody');
       if (movTbody) {
         const combinedRows = [];
-        (sc.warehouseMovements || []).forEach(m => {
+        periodMovements.forEach(m => {
           combinedRows.push({
             doc: `${m.type} • ${m.id}`,
             sub: `${m.time} • ${m.contractor || 'Склад'}`,
@@ -3317,7 +3498,7 @@
             url: m.fileUrl || REAL_URLS.warehouseUrl
           });
         });
-        (sc.armOperationsLog || []).forEach(a => {
+        periodArmOps.forEach(a => {
           combinedRows.push({
             doc: `[${a.objectCode}] ${a.operation}`,
             sub: `${a.timestamp} • ${a.author}`,
@@ -3457,6 +3638,23 @@
       const objects = selectedObjFilter === 'all'
         ? allObjects
         : allObjects.filter(o => String(o.code) === String(selectedObjFilter));
+      const pCtx = getActivePeriodContext(data);
+      const parseMovMonthIdx = (m) => {
+        if (m && Number.isInteger(m.monthIdx) && m.monthIdx >= 0 && m.monthIdx <= 11) return m.monthIdx;
+        const t = String((m && (m.time || m.timestamp || m.date)) || '');
+        const rx = t.match(/\b\d{1,2}\.(\d{1,2})\.\d{2,4}\b/);
+        return rx ? (parseInt(rx[1], 10) - 1) : -1;
+      };
+      const periodMovements = (sc.warehouseMovements || []).filter(m => {
+        if (pCtx.isFullYear) return true;
+        const mi = parseMovMonthIdx(m);
+        return mi === -1 ? false : pCtx.months.includes(mi);
+      });
+      const periodArmOps = (sc.armOperationsLog || []).filter(a => {
+        if (pCtx.isFullYear) return true;
+        const mi = parseMovMonthIdx(a);
+        return mi === -1 ? false : pCtx.months.includes(mi);
+      });
 
       const metaLabel = document.getElementById('prodSyncMetaLabel');
       if (metaLabel) {
@@ -3481,15 +3679,17 @@
         const countBadge = document.getElementById("activeObjectsCountBadge");
         if (countBadge) countBadge.innerText = displayObjects.length;
 
+        const pCtxProd = getActivePeriodContext(data);
         const cardsData = displayObjects.map(o => {
           const codeStr = String(o.code);
-          // Все цифры берутся СТРОГО из входящего объекта синхронизации (без дефолтных подстановок)
-          const contractSum = Number(o.contractSum) || 0;
+          const sl = sliceObjectByPeriod(o, pCtxProd);
+          // Договор всегда полный (📌), КС-2 и ФОТ факт — за выбранный период (📅)
+          const contractSum = sl.contract;
           const smrSum = Number(o.smrSum) || 0;
           const tmcSum = Number(o.tmcSum) || 0;
-          const factKs2 = Number(o.factKs2Sum) || Number(o.factKs2) || 0;
+          const factKs2 = sl.factKs2;
           const factPct = contractSum > 0 ? ((factKs2 / contractSum) * 100).toFixed(1) + "%" : "0.0%";
-          const remSum = Math.max(0, contractSum - factKs2);
+          const remSum = Math.max(0, contractSum - (Number(o.factKs2Sum) || Number(o.factKs2) || 0));
 
           // Реальные ТМЦ данные из АРМ Снабжения (лист 1_Сквозная_комплектация_и_КС2)
           const totalItems = Number(o.totalItems) || 0;
@@ -3516,8 +3716,8 @@
 
           // 1. ФОТ ПЛАН: строго из БДР объекта (Строка 2.1, Ячейка B9)
           const planFot = Number(o.fotPlan) || 0;
-          // 2. ФОТ ФАКТ: строго из таблицы «Расчеты с персоналом», лист «Сводный ФОТ по объектам»
-          const factFot = Number(o.fotFact) || 0;
+          // 2. ФОТ ФАКТ: за выбранный период из таблицы «Расчеты с персоналом»
+          const factFot = sl.fotFact;
 
           // Защищённая ссылка на папки объекта через PIN-шлюз Web App
           const pinGateBase = "https://script.google.com/macros/s/AKfycbxHUkaMpHu1mipjoEZQpbRfo9C1L4SCkRPi0C1C3-R3yvVxUwCrnDCSDKd6FGmHVvU/exec";
@@ -3694,7 +3894,8 @@
 
       // 2. Таблица №1: Реестр работ и объектов 2026 (все данные по объектам) + Производственный план СМР
       const reestrTbody = document.getElementById('productionReestrAndPlanTbody');
-      try { updateSummaryDynamicsChart(objects); } catch (eCh) {}
+      const pCtxProdTbl = getActivePeriodContext(data);
+      try { updateSummaryDynamicsChart(objects, pCtxProdTbl); } catch (eCh) {}
       if (reestrTbody) {
         const planByCode = {};
         planRows.forEach(pr => {
@@ -3703,11 +3904,12 @@
 
         reestrTbody.innerHTML = objects.map(o => {
           const pr = planByCode[String(o.code)] || {};
+          const sl = sliceObjectByPeriod(o, pCtxProdTbl);
           const unitLabel = o.code === '100' ? 'Участок 1' : (o.code === '110' ? 'Участок 2' : (o.code === '120' ? 'Участок 3' : 'Участок 1 / 2 / 3'));
           const contractVal = Number(o.contractSum) || Number(pr.contractSum) || 0;
           const smrPlan = Number(o.smrSum) || Number(pr.smrPlan) || 0;
           const tmcPlan = Number(o.tmcSum) || Number(pr.tmcPlan) || 0;
-          const factTotalVal = Number(o.factKs2Sum) || Number(pr.factTotal) || 0;
+          const factTotalVal = sl.factKs2;
           const monthFactVal = Number(o.monthKs2Sum) || Number(pr.monthFact) || 0;
           const pctDone = contractVal > 0 ? Math.min(100, Math.round((factTotalVal / contractVal) * 100)) : (factTotalVal > 0 ? 100 : 0);
           const statusLabel = (o.registryStatus && !String(o.registryStatus).includes('http'))
@@ -3991,14 +4193,9 @@
     };
 
     function switchDashboard(key) {
-      const targetDashKey = key;
       const periodWrap = document.getElementById('periodFilterWrap');
       if (periodWrap) {
-        if (targetDashKey === 'executive') {
-          periodWrap.classList.remove('hidden');
-        } else {
-          periodWrap.classList.add('hidden');
-        }
+        periodWrap.classList.remove('hidden');
       }
       closeAllDropdowns();
       window._activeDashboardKey = key;
@@ -4553,33 +4750,38 @@
       return { start: '01.01.2026', end: '31.12.2026', months, factSmr, factTmc, planSmr, planTmc };
     }
 
-    function updateSummaryDynamicsChart(objectsList) {
+    function updateSummaryDynamicsChart(objectsList, pCtxArg) {
       if (!window._bdrDynamicsChart || !Array.isArray(objectsList)) return;
+      const pCtx = pCtxArg || getActivePeriodContext(window._liveDashboardData);
       const factSmr = new Array(12).fill(0);
       const factTmc = new Array(12).fill(0);
       const planSmr = new Array(12).fill(0);
       const planTmc = new Array(12).fill(0);
+      const bdrCostsArr = new Array(12).fill(0);
       objectsList.forEach(o => {
         const tl = buildObjectTimeline_(o);
+        const bmTot = (o.bdrMonthly && Array.isArray(o.bdrMonthly.total) && o.bdrMonthly.total.length === 12) ? o.bdrMonthly.total : null;
         for (let i = 0; i < 12; i++) {
           factSmr[i] += tl.factSmr[i];
           factTmc[i] += tl.factTmc[i];
           planSmr[i] += tl.planSmr[i];
           planTmc[i] += tl.planTmc[i];
+          if (bmTot) bdrCostsArr[i] += (Number(bmTot[i]) || 0);
         }
       });
-      const factAll = factSmr.map((v, i) => Math.round((v + factTmc[i]) / 10000) / 100);
-      const planAll = planSmr.map((v, i) => Math.round((v + planTmc[i]) / 10000) / 100);
-      const toMln = arr => arr.map(v => Math.round(v / 10000) / 100);
+      const idxs = pCtx.months;
+      const pick = arr => idxs.map(i => Math.round((arr[i] || 0) / 10000) / 100);
+      const factAll = idxs.map(i => Math.round(((factSmr[i] || 0) + (factTmc[i] || 0)) / 10000) / 100);
+      const planAll = idxs.map(i => Math.round(((planSmr[i] || 0) + (planTmc[i] || 0)) / 10000) / 100);
+      const bdrAll = pick(bdrCostsArr);
+      const labels = idxs.map(i => PERIOD_MONTHS_SHORT[i]);
+      const isSingleMonth = idxs.length === 1;
 
-      window._bdrDynamicsChart.data.labels = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+      window._bdrDynamicsChart.data.labels = labels;
       window._bdrDynamicsChart.data.datasets = [
-        { type: 'line', label: 'Всего Факт (млн ₽)', data: factAll, borderColor: '#10B981', backgroundColor: 'rgba(16,185,129,0.12)', borderWidth: 2.8, tension: 0.3, pointRadius: 3 },
-        { type: 'line', label: 'Всего План (млн ₽)', data: planAll, borderColor: '#10B981', borderDash: [6, 4], borderWidth: 2, tension: 0.3, pointRadius: 2 },
-        { type: 'line', label: 'СМР Факт (млн ₽)', data: toMln(factSmr), borderColor: '#A855F7', borderWidth: 2.2, tension: 0.3, pointRadius: 2.5 },
-        { type: 'line', label: 'СМР План (млн ₽)', data: toMln(planSmr), borderColor: '#A855F7', borderDash: [6, 4], borderWidth: 1.8, tension: 0.3, pointRadius: 1.5 },
-        { type: 'line', label: 'ТМЦ Факт (млн ₽)', data: toMln(factTmc), borderColor: '#38BDF8', borderWidth: 2.2, tension: 0.3, pointRadius: 2.5 },
-        { type: 'line', label: 'ТМЦ План (млн ₽)', data: toMln(planTmc), borderColor: '#38BDF8', borderDash: [6, 4], borderWidth: 1.8, tension: 0.3, pointRadius: 1.5 }
+        { type: isSingleMonth ? 'bar' : 'line', label: 'Выручка КС-2 Факт (млн ₽)', data: factAll, borderColor: '#10B981', backgroundColor: 'rgba(16,185,129,0.35)', borderWidth: 2.8, tension: 0.3, pointRadius: 3.5, borderRadius: 6 },
+        { type: isSingleMonth ? 'bar' : 'line', label: 'План СМР+ТМЦ (млн ₽)', data: planAll, borderColor: '#38BDF8', backgroundColor: 'rgba(56,189,248,0.28)', borderDash: isSingleMonth ? [] : [6, 4], borderWidth: 2, tension: 0.3, pointRadius: 2.5, borderRadius: 6 },
+        { type: 'bar', label: 'Затраты БДР (млн ₽)', data: bdrAll, backgroundColor: 'rgba(245, 158, 11, 0.72)', borderColor: '#F59E0B', borderWidth: 1, borderRadius: 6 }
       ];
       window._bdrDynamicsChart.update();
     }
@@ -5022,10 +5224,15 @@
     }
 
     function onFilterChange() {
-      const obj = document.getElementById('objectFilterSelect').value;
-      const per = document.getElementById('periodFilterSelect').options[document.getElementById('periodFilterSelect').selectedIndex].text;
-      renderSupplyContourLive('filter');
-      renderProductionContourLive('filter');
+      const obj = (document.getElementById('objectFilterSelect') || {}).value || 'all';
+      const pSel = document.getElementById('periodFilterSelect');
+      const per = pSel ? pSel.options[pSel.selectedIndex].text : '2026 Год';
+      if (window._liveDashboardData) {
+        applyLiveDashboardPayload(window._liveDashboardData, 'filter');
+      } else {
+        renderSupplyContourLive('filter');
+        renderProductionContourLive('filter');
+      }
       showMockToast(`Срез обновлен: Объект [${obj === 'all' ? 'Все' : obj}] • ${per}`);
     }
 
@@ -5049,11 +5256,11 @@
       window._bdrDynamicsChart = new Chart(ctxBdr, {
         type: 'bar',
         data: {
-          labels: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт'],
+          labels: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
           datasets: [
-            { label: 'Выручка КС-2 (млн ₽)', data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], backgroundColor: 'rgba(14, 165, 233, 0.75)', borderRadius: 6 },
-            { label: 'Прямые затраты ТМЦ + ФОТ (млн ₽)', data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], backgroundColor: 'rgba(245, 158, 11, 0.7)', borderRadius: 6 },
-            { type: 'line', label: 'Валовая маржа БДР (млн ₽)', data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], borderColor: '#10B981', backgroundColor: 'rgba(16, 185, 129, 0.2)', borderWidth: 2.5, tension: 0.35, pointRadius: 3 }
+            { label: 'Выручка КС-2 (млн ₽)', data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], backgroundColor: 'rgba(14, 165, 233, 0.75)', borderRadius: 6 },
+            { label: 'Прямые затраты ТМЦ + ФОТ (млн ₽)', data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], backgroundColor: 'rgba(245, 158, 11, 0.7)', borderRadius: 6 },
+            { type: 'line', label: 'Валовая маржа БДР (млн ₽)', data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], borderColor: '#10B981', backgroundColor: 'rgba(16, 185, 129, 0.2)', borderWidth: 2.5, tension: 0.35, pointRadius: 3 }
           ]
         },
         options: {
