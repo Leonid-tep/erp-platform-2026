@@ -2302,7 +2302,7 @@
         FUNC_CONTOURS.production.modules = [
           {
             title: '📑 1. Реестр работ и объектов 2026 (ВСЕ ДАННЫЕ ПО ОБЪЕКТАМ)',
-            desc: 'Полный паспорт каждого объекта ([100] АПТ2, [110] АСКУЭМ, [120] КЦ дымоудаление, [102] 50-3154 ЭМ1): договоры, разделы СМР, выполнение КС-2 и переходы в 12 подпапок.',
+            desc: 'Полный паспорт каждого объекта из Реестра работ 2026: договоры, разделы СМР, выполнение КС-2 и переходы в подпапки.',
             stat: `${objects.length || 4} объекта • Договоры: ${totPortf} • КС-2: ${ks2Fact}`,
             urlKey: 'reestrUrl'
           },
@@ -3391,7 +3391,17 @@
         };
 
         if (wfRows.length > 0) {
-          tabelTbody.innerHTML = wfRows.map(w => {
+          const activeCodesLower = allObjects.map(o => String(o.code || '').trim().toLowerCase()).filter(Boolean);
+          const filteredWfRows = wfRows.filter(w => {
+            const isTotal = !!w.isTotal || (w.indicator || '').includes('ИТОГО');
+            if (isTotal) return true;
+            const indLow = String(w.indicator || '').trim().toLowerCase();
+            if (indLow === 'база' || indLow.includes('база')) return true;
+            const hasHours = ((w.all && Number(w.all.hours) > 0) || (w.month && Number(w.month.hours) > 0) || (w.day && Number(w.day.hours) > 0));
+            if (hasHours) return true;
+            return activeCodesLower.some(c => indLow.includes(c));
+          });
+          tabelTbody.innerHTML = filteredWfRows.map(w => {
             const isObj = !!w.isObject;
             const isTotal = !!w.isTotal || (w.indicator || '').includes('ИТОГО');
             const rowBg = isTotal ? 'bg-slate-800/40' : '';
