@@ -2387,7 +2387,7 @@
     }
 
     // Универсальный JSONP-загрузчик для обхода любых CORS и file:/// ограничений браузера
-    function fetchJsonp(url, timeoutMs = 90000) {
+    function fetchJsonp(url, timeoutMs = 90000, extraParams = {}) {
       return new Promise((resolve, reject) => {
         const callbackName = 'live_sync_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
         const script = document.createElement('script');
@@ -2396,7 +2396,7 @@
         const timer = setTimeout(() => {
           if (!isDone) {
             cleanup();
-            reject(new Error('JSONP timeout (35s)'));
+            reject(new Error('JSONP timeout'));
           }
         }, timeoutMs);
 
@@ -2417,8 +2417,12 @@
         const activeKey = (qsParams.get('k') || '').trim();
         const clientQuery = (activeClient && activeClient !== 'Q-CENTER') ? `&client=${encodeURIComponent(activeClient)}` : '';
         const keyQuery = activeKey ? `&k=${encodeURIComponent(activeKey)}` : '';
+        const extraQuery = Object.keys(extraParams || {})
+          .filter(k => extraParams[k] !== undefined && extraParams[k] !== null && extraParams[k] !== '')
+          .map(k => `&${encodeURIComponent(k)}=${encodeURIComponent(extraParams[k])}`)
+          .join('');
         const sep = url.includes('?') ? '&' : '?';
-        script.src = `${url}${sep}callback=${callbackName}${clientQuery}${keyQuery}&t=${Date.now()}`;
+        script.src = `${url}${sep}callback=${callbackName}${clientQuery}${keyQuery}${extraQuery}&t=${Date.now()}`;
         script.onerror = function(err) {
           cleanup();
           reject(err);
@@ -2474,10 +2478,14 @@
       const savedAppsScriptUrl = localStorage.getItem('qcenter_apps_script_url') || (window.REAL_URLS && window.REAL_URLS.liveAgentWebAppUrl) || '';
       let syncedData = null;
 
-      // На file:/// или для script.google.com сразу используем JSONP без ожидания заведомо падающих локальных fetch
+      // На file:/// или для script.google.com сразу используем JSONP:
+      // trigger=open → мгновенный серверный кэш (1–2 сек); trigger=manual → принудительный живой пересчёт (force=1)
       if (savedAppsScriptUrl && (window.location.protocol === 'file:' || savedAppsScriptUrl.includes('script.google.com'))) {
         try {
-          const jsonpFast = await fetchJsonp(savedAppsScriptUrl);
+          const reqOpts = (triggerType === 'manual' || triggerType === 'daily_0400')
+            ? { trigger: triggerType, force: '1' }
+            : { trigger: 'open' };
+          const jsonpFast = await fetchJsonp(savedAppsScriptUrl, 90000, reqOpts);
           if (jsonpFast && jsonpFast.ok === false && jsonpFast.error) {
             const topBadgeErr = document.getElementById('topUpdatedBadgeText');
             if (topBadgeErr) topBadgeErr.innerText = '⛔ ' + String(jsonpFast.error).slice(0, 60);
@@ -4665,12 +4673,10 @@
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
     }
 
-    document.addEventListener('DOMContentLoaded', async () => {
-      // 1. Мгновенная отрисовка кешированного среза (<50 мс)
-      await loadLiveDashboardData(false);
-      // 2. ТРИГГЕР №1: Автоматическая живая синхронизация при открытии дашборда
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Мгновенный запуск (локальный кэш <5 мс + тёплый серверный кэш 1–2 сек, без ожидания 404 live_supply_data.json)
       triggerLiveSync('open', false);
-      // 3. ТРИГГЕР №3: Планировщик ежедневной авто-синхронизации ночью в 04:00 утра (перед сменой)
+      // 2. ТРИГГЕР №3: Планировщик ежедневной авто-синхронизации ночью в 04:00 утра (перед сменой)
       scheduleDaily0400Sync();
 
             const ctxBdr = document.getElementById('bdrDynamicsChart').getContext('2d');
