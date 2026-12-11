@@ -2035,26 +2035,57 @@
         }
       }
 
-      // Обновляем KPI 2 (БДДС)
+      // Обновляем KPI 2 (БДДС — живая привязка к data.bddsContour с учётом выбранного периода)
+      const bdds = (data && data.bddsContour) || {};
       const bddsBal = document.getElementById('bdds-bal-fact');
       const bddsPlan = document.getElementById('bdds-bal-plan');
       const bddsPct = document.getElementById('bdds-bal-pct');
       const bddsIn = document.getElementById('bdds-in-fact');
+      const bddsInPlan = document.getElementById('bdds-in-plan');
       const bddsOut = document.getElementById('bdds-out-fact');
+      const bddsOutPlan = document.getElementById('bdds-out-plan');
       const bddsDz = document.getElementById('bdds-dz-fact');
       const bddsKz = document.getElementById('bdds-kz-fact');
       const bddsGap = document.getElementById('bdds-gap-status');
 
-      if (bddsBal) bddsBal.innerText = '0 ₽';
-      if (bddsPlan) bddsPlan.innerText = '0 ₽';
-      if (bddsPct) bddsPct.innerText = '0.0%';
-      if (bddsIn) bddsIn.innerText = '0.00 млн ₽';
-      if (bddsOut) bddsOut.innerText = '0.00 млн ₽';
-      if (bddsDz) bddsDz.innerText = '0.00 млн ₽';
-      if (bddsKz) bddsKz.innerText = '0.00 млн ₽';
-      if (bddsGap) {
-        bddsGap.innerText = 'Ожидание календаря БДДС';
-        bddsGap.className = 'text-slate-400 font-medium';
+      if (bdds.connected) {
+        const sumMonths = (arr) => Array.isArray(arr) ? pCtx.months.reduce((s, m) => s + (Number(arr[m]) || 0), 0) : 0;
+        const inF = sumMonths(bdds.inFactMonthly);
+        const inP = sumMonths(bdds.inPlanMonthly);
+        const outF = sumMonths(bdds.outFactMonthly);
+        const outP = sumMonths(bdds.outPlanMonthly);
+        const balF = Number(bdds.balanceFact) || 0;
+        const balP = Number(bdds.balancePlan) || 0;
+        const balPctVal = balP > 0 ? ((balF / balP) * 100).toFixed(1) : (balF > 0 ? '100.0' : '0.0');
+        if (bddsBal) bddsBal.innerText = formatRub(balF);
+        if (bddsPlan) bddsPlan.innerText = formatRub(balP);
+        if (bddsPct) bddsPct.innerText = `${balPctVal}%`;
+        if (bddsIn) bddsIn.innerText = formatMln(inF);
+        if (bddsInPlan) bddsInPlan.innerText = formatMln(inP);
+        if (bddsOut) bddsOut.innerText = formatMln(outF);
+        if (bddsOutPlan) bddsOutPlan.innerText = formatMln(outP);
+        if (bddsDz) bddsDz.innerText = formatMln(Number(bdds.dzFact) || 0);
+        if (bddsKz) bddsKz.innerText = formatMln(Number(bdds.kzFact) || 0);
+        if (bddsGap) {
+          bddsGap.innerText = bdds.gapStatus || '🟢 Ликвидность в норме';
+          bddsGap.className = String(bdds.gapStatus || '').includes('🚨')
+            ? 'text-rose-400 font-bold'
+            : (String(bdds.gapStatus || '').includes('⚠️') ? 'text-amber-300 font-semibold' : 'text-emerald-400 font-semibold');
+        }
+      } else {
+        if (bddsBal) bddsBal.innerText = '0 ₽';
+        if (bddsPlan) bddsPlan.innerText = '0 ₽';
+        if (bddsPct) bddsPct.innerText = '0.0%';
+        if (bddsIn) bddsIn.innerText = '0.00 млн ₽';
+        if (bddsInPlan) bddsInPlan.innerText = '0.00 млн ₽';
+        if (bddsOut) bddsOut.innerText = '0.00 млн ₽';
+        if (bddsOutPlan) bddsOutPlan.innerText = '0.00 млн ₽';
+        if (bddsDz) bddsDz.innerText = '0.00 млн ₽';
+        if (bddsKz) bddsKz.innerText = '0.00 млн ₽';
+        if (bddsGap) {
+          bddsGap.innerText = 'Ожидание календаря БДДС';
+          bddsGap.className = 'text-slate-400 font-medium';
+        }
       }
 
       // Обновляем KPI 3 (Готовность СМР)
@@ -2361,6 +2392,14 @@
             desc: 'Начисление ФОТ по данным Табеля, ведомости выплат и передача затрат в БДР.',
             stat: `📅 ${pCtx.shortLabel} • Начислено ФОТ: ${formatRub(pPay.totalAccrued)} (СМР: ${formatRub(pPay.prodAccrued)} + АУП: ${formatRub(pPay.aupAccrued)}) • Штат 📌: ${staffReg.totalStaffCount || 0} чел.`,
             urlKey: 'payrollUrl'
+          },
+          {
+            title: '💰 4. БДДС и Платёжный календарь 2026 (Налоги РФ + 1С)',
+            desc: 'Сводный БДДС (12 мес. План/Факт), налоговый конструктор (ОСНО/УСН, прогр. НДФЛ 13–22%, СФР МСП), Журнал «К Оплате» и выписка 1С.',
+            stat: bdds.connected
+              ? `📌 Остаток ДС: ${formatRub(bdds.balanceFact || 0)} • ${bdds.taxRegime || 'ОСНО'} (НДС ${bdds.vatRatePct || 22}%) • К оплате: ${bdds.pendingPaymentsCount || 0} сч. (${formatRub(bdds.pendingPaymentsSum || 0)}) • ${bdds.gapStatus || ''}`
+              : '⚙️ Подключите BDDS_ID в Паспорте комплекта для живой синхронизации',
+            urlKey: 'bddsUrl'
           }
         ];
         FUNC_CONTOURS.bfu.aiPrompt = `<b>🤖 Живая сводка БФУ (${pCtx.shortLabel} • ${syncTime || 'онлайн'}):</b> Объекты: <b>${objTags}</b>. За период <b>${pCtx.shortLabel}</b>: выручка КС-2 <b>${formatRub(totalFactKs2)}</b>, затраты БДР <b>${formatRub(totalBdrCosts)}</b> (ФОТ 2.1: ${formatRub(totalBdrFot)}, ТМЦ М-29 2.2: ${formatRub(totalBdrTmc)}, АУП+База 2.3: ${formatRub(totalBdrAup)}), начисленный ФОТ (Производство + АУП): <b>${formatRub(pPay.totalAccrued)}</b>. Складской остаток на сегодня 📌: <b>${formatRub(kpi.warehouseStockSum || 0)}</b>.`;
