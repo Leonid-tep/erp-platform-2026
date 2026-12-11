@@ -1380,6 +1380,49 @@
           </div>
         </div>
 
+        <!-- 4Б. ОПЕРАТИВНЫЙ ГРАФИК РАБОТ (ГАНТ) И РЕСУРСНЫЙ РАДАР (ПЕРСОНАЛ + АВТОВЫШКА) -->
+        <div id="prodBlock-schedule-resources" class="glass-panel p-5 rounded-2xl border border-cyan-500/35 dashboard-section">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-brand-border/60">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <i data-lucide="gantt-chart" class="w-5 h-5 text-cyan-400"></i>
+                <h3 class="text-base font-bold text-white">1Б. Оперативный график работ (Гант) и Ресурсный радар (Персонал + Автовышка)</h3>
+                <span class="px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-700/60 text-[10px] font-semibold">🤖 Агент 09_Core_Schedule_Resources</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Канонический график этапов договора, авто-сверка с Табелем (люди/ч) и АРМ (ТМЦ), контроль спецтехники (Автовышка) и аудит расхождений</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="scheduleScurveBadge" class="px-2.5 py-1 rounded-xl bg-slate-900 text-cyan-300 border border-slate-700 text-[11px] font-mono-num font-semibold">S-кривая: —</span>
+              <button onclick="openRealUrl('scheduleResourcesUrl', '📅 График работ и Ресурсный план 2026')" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs cursor-pointer transition shadow-md shadow-cyan-600/20">📅 Открыть График и Ресурсы ↗</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Левая часть (7 колонок): Визуальный Гант этапов договора -->
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-200 uppercase tracking-wider">Этапы договора (План vs Факт)</span>
+                <span id="scheduleStagesSummaryBadge" class="text-[11px] font-mono-num text-slate-400">⏳ Ожидание синхронизации...</span>
+              </div>
+              <div id="prodScheduleGanttList" class="space-y-2 max-h-[370px] overflow-y-auto pr-1">
+                <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">⏳ Загрузка этапов из таблицы «График работ и Ресурсный план 2026»...</div>
+              </div>
+              <div id="prodScheduleAuditBox" class="hidden p-3 rounded-xl bg-amber-950/30 border border-amber-700/50 text-[11px] text-amber-200"></div>
+            </div>
+
+            <!-- Правая часть (5 колонок): Радар дефицита ресурсов (Люди + Автовышка) -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-200 uppercase tracking-wider">Радар ресурсов и спецтехники (Автовышка)</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[10px]">📌 План vs Штат / Табель</span>
+              </div>
+              <div id="prodResourceDeficitList" class="space-y-2 max-h-[370px] overflow-y-auto pr-1">
+                <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">⏳ Загрузка свода ресурсов...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
           <!-- Блок D: Полевой Табель учета рабочего времени 2026 (Производство) + Матрица допусков ОТиТБ и Штат СМР -->
           <div id="prodBlock-tabel-otitb" class="draggable-card grid grid-cols-1 lg:grid-cols-12 gap-5 dashboard-section" draggable="true">
 
@@ -1608,6 +1651,7 @@
       inboxProtocolsFolderUrl: "https://drive.google.com/drive/folders/1QFoZRiohSBcQvqpNTxTpQ2tMjW0qZyD9",
       reestrUrl: "https://docs.google.com/spreadsheets/d/17dGzC3FqoScg9x4aVEQimzNiiHNafZugj7DaWtRAkyw/edit",
       planUrl: "https://docs.google.com/spreadsheets/d/1f_NxeUCudaaJjSi7tvltw_3QwS_dqlNnLGP6AGPw1uo/edit",
+      scheduleResourcesUrl: "https://docs.google.com/spreadsheets/d/1XypsTTVcBGc74a-l_HmuoTmII-WcgJs84ypDLVohCos/edit",
       warehouseUrl: "https://docs.google.com/spreadsheets/d/1PPiNfU0t2Q_q-nnwTIaeM7XZku3D7a9jF81uJz3dg2Q/edit#gid=0",
       tabelUrl: "https://docs.google.com/spreadsheets/d/1LfeYhYMGoonbYQqvtsVlYOrKhFUzIaL7HN50uNvGVyk/edit",
       payrollUrl: "https://docs.google.com/spreadsheets/d/1pkGsbCan7Wa_khcHzDwxqss_DwUF0JoDP4E1zvyqg7U/edit",
@@ -2532,7 +2576,7 @@
           // Мультиклиентская подмена ссылок таблиц и названия компании (если открыт ?client=CODE)
           if (syncedData.company && window.REAL_URLS) {
             const c = syncedData.company;
-            ['reestrUrl','planUrl','finRegisterUrl','tabelUrl','payrollUrl','otitbUrl','staffUrl','corrUrl','warehouseUrl','yandexDiskUrl'].forEach(k => {
+            ['reestrUrl','planUrl','scheduleResourcesUrl','finRegisterUrl','tabelUrl','payrollUrl','otitbUrl','staffUrl','corrUrl','warehouseUrl','yandexDiskUrl'].forEach(k => {
               if (c[k]) window.REAL_URLS[k] = c[k];
             });
             if (c.name && activeClientTag !== 'Q-CENTER') {
@@ -3026,6 +3070,118 @@
       lucide.createIcons();
     }
 
+    function renderScheduleResourcesPanel(data, filteredObjects) {
+      const sch = (data && data.scheduleContour) || {};
+      const ganttEl = document.getElementById('prodScheduleGanttList');
+      const defEl = document.getElementById('prodResourceDeficitList');
+      const sumBadge = document.getElementById('scheduleStagesSummaryBadge');
+      const scurveBadge = document.getElementById('scheduleScurveBadge');
+      const auditBox = document.getElementById('prodScheduleAuditBox');
+      if (!ganttEl || !defEl) return;
+
+      const selectedObj = (document.getElementById('objectFilterSelect') || {}).value || 'all';
+      const allStages = Array.isArray(sch.stages) ? sch.stages : [];
+      const stages = selectedObj === 'all'
+        ? allStages
+        : allStages.filter(s => String(s.objCode || '').toUpperCase() === String(selectedObj).toUpperCase());
+
+      if (stages.length === 0) {
+        ganttEl.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">График этапов ещё не загружен для выбранного среза. Откройте таблицу «График и Ресурсы» → меню «🤖 Импортировать график (ИИ)».</div>`;
+        if (sumBadge) sumBadge.textContent = 'Этапов: 0';
+      } else {
+        const doneCnt = stages.filter(s => (Number(s.factPct) || 0) >= 100).length;
+        const overdueCnt = stages.filter(s => String(s.status || '').includes('🔴')).length;
+        if (sumBadge) {
+          sumBadge.innerHTML = `Этапов: <b class="text-white">${stages.length}</b> • 🟢 Завершено: <b class="text-emerald-400">${doneCnt}</b>` +
+            (overdueCnt > 0 ? ` • 🔴 Риск/срыв: <b class="text-rose-400">${overdueCnt}</b>` : '');
+        }
+        ganttEl.innerHTML = stages.map(s => {
+          const pPct = Math.max(0, Math.min(100, Number(s.planPct) || 0));
+          const fPct = Math.max(0, Math.min(100, Number(s.factPct) || 0));
+          const isDone = fPct >= 100;
+          const isRed = String(s.status || '').includes('🔴');
+          const isYel = String(s.status || '').includes('🟡');
+          const barCol = isDone ? 'bg-emerald-500' : (isRed ? 'bg-rose-500' : (isYel ? 'bg-amber-400' : 'bg-cyan-500'));
+          const stCls = isDone ? 'bg-emerald-950 text-emerald-300 border-emerald-700/60'
+            : (isRed ? 'bg-rose-950 text-rose-300 border-rose-700/60'
+            : (isYel ? 'bg-amber-950 text-amber-300 border-amber-700/60' : 'bg-cyan-950 text-cyan-300 border-cyan-700/60'));
+          return `
+            <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 hover:border-cyan-500/40 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono-num text-[10px] font-bold shrink-0">${s.num || '•'}</span>
+                  <span class="font-semibold text-white truncate" title="${s.name}">${s.name}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded border text-[10px] font-semibold shrink-0 ${stCls}">${s.status || 'В графике'}</span>
+              </div>
+              <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400 font-mono-num">
+                <span>📅 ${s.start || '—'} → ${s.end || '—'} (${s.days || 0} дн.) • 👷 План: ${s.planPeople || 0} чел.</span>
+                <span>План: <b class="text-slate-200">${pPct}%</b> • Факт: <b class="${isDone ? 'text-emerald-400' : (isRed ? 'text-rose-300' : 'text-cyan-300')}">${fPct}%</b></span>
+              </div>
+              <div class="relative w-full bg-slate-800 h-2 rounded-full mt-1.5 overflow-hidden" title="План на сегодня: ${pPct}% • Факт: ${fPct}%">
+                <div class="${barCol} h-2 rounded-full transition-all" style="width:${fPct}%"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-white/80" style="left:${pPct}%" title="Плановый рубеж на сегодня (${pPct}%)"></div>
+              </div>
+              ${s.blocker ? `<div class="mt-1.5 text-[10px] text-amber-300/90 flex items-center gap-1"><span>⚡</span><span>${s.blocker}</span></div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // S-кривая трудозатрат и Автовышки
+      const byObj = sch.byObject || {};
+      let totPlanH = 0, totFactH = 0, totEqPlan = 0, totEqFact = 0;
+      Object.keys(byObj).forEach(k => {
+        if (selectedObj !== 'all' && k.toUpperCase() !== String(selectedObj).toUpperCase()) return;
+        totPlanH += Number(byObj[k].planHours) || 0;
+        totFactH += Number(byObj[k].factHours) || 0;
+        totEqPlan += Number(byObj[k].equipPlanHours) || 0;
+        totEqFact += Number(byObj[k].equipFactHours) || 0;
+      });
+      if (scurveBadge) {
+        scurveBadge.textContent = `Люди: ${Math.round(totFactH)} / ${Math.round(totPlanH)} ч • Автовышка: ${Math.round(totEqFact)} / ${Math.round(totEqPlan)} маш.-ч`;
+      }
+
+      // Радар дефицита ресурсов (Персонал + Спецтехника Автовышка)
+      const defList = Array.isArray(sch.deficitSummary) ? sch.deficitSummary : [];
+      if (defList.length === 0) {
+        defEl.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">Свод ресурсов пуст — выполните синхронизацию в таблице Графика.</div>`;
+      } else {
+        defEl.innerHTML = defList.map(d => {
+          const isEquip = String(d.category || '').toLowerCase().includes('техник') || String(d.role || '').toLowerCase().includes('автовыш');
+          const diff = Number(d.diff) || 0;
+          const badgeCls = isEquip
+            ? 'bg-amber-950 text-amber-300 border-amber-700/60'
+            : (diff < 0 ? 'bg-rose-950 text-rose-300 border-rose-700/60' : 'bg-emerald-950 text-emerald-300 border-emerald-700/60');
+          return `
+            <div class="p-3 rounded-xl bg-slate-900/85 border ${isEquip ? 'border-amber-700/40' : 'border-slate-800'}">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-white">${isEquip ? '🏗️ ' : '👷 '}${d.role}</span>
+                <span class="px-2 py-0.5 rounded border text-[10px] font-mono-num font-bold ${badgeCls}">${isEquip ? ('Аренда: ' + d.demand + ' ед.') : (diff < 0 ? ('Дефицит ' + diff + ' чел.') : ('Резерв +' + diff + ' чел.'))}</span>
+              </div>
+              <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-[10px] font-mono-num text-center">
+                <div class="p-1 rounded bg-slate-950/80"><span class="text-slate-400 block font-sans text-[9px]">План дог.</span><b class="text-white">${d.demand}</b></div>
+                <div class="p-1 rounded bg-slate-950/80"><span class="text-slate-400 block font-sans text-[9px]">${isEquip ? 'Свой парк' : 'Штат'}</span><b class="text-cyan-300">${d.capacity}</b></div>
+                <div class="p-1 rounded bg-slate-950/80"><span class="text-slate-400 block font-sans text-[9px]">Факт</span><b class="text-emerald-400">${d.fact}</b></div>
+              </div>
+              <div class="mt-1.5 text-[10px] text-slate-400">${d.statusText || ''}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Аудит расхождений договора (ИИ)
+      const audits = Array.isArray(sch.auditLog) ? sch.auditLog : [];
+      if (auditBox) {
+        if (audits.length > 0 && audits[0].findings) {
+          auditBox.classList.remove('hidden');
+          auditBox.innerHTML = `<b class="text-amber-300">🔍 ИИ-Аудит расхождений договора [${audits[0].objCode}]:</b> ${audits[0].findings}`;
+        } else {
+          auditBox.classList.add('hidden');
+        }
+      }
+    }
+
     function openEmployeeQrModal(tabNo, fio) {
       const cleanTn = String(tabNo || '').replace(/^ТН-/i, '').trim();
       const baseAgentUrl = 'https://script.google.com/macros/s/AKfycbxHUkaMpHu1mipjoEZQpbRfo9C1L4SCkRPi0C1C3-R3yvVxUwCrnDCSDKd6FGmHVvU/exec';
@@ -3378,6 +3534,9 @@
           `;
         }).join('');
       }
+
+      // 2Б. Оперативный график работ (Гант) и Ресурсный радар (Персонал + Автовышка)
+      try { renderScheduleResourcesPanel(data, objects); } catch (eSchUi) { console.warn('Schedule panel err:', eSchUi); }
 
       // 3. Таблица №2: Трудозатраты по объектам (чел / ср. продолжительность смены ч)
       const tabelSub = document.getElementById('prodTabelModeSubtitle');
