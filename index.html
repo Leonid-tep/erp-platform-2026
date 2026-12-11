@@ -510,6 +510,41 @@
 
       </section>
 
+      <!-- КОМПАКТНЫЙ РАДАР ГРАФИКА РАБОТ И РЕСУРСОВ ДЛЯ РУКОВОДИТЕЛЯ (4 ИНДИКАТОРА) -->
+      <section id="execScheduleRadarBar" class="glass-panel px-4 py-3 rounded-2xl border border-cyan-500/35 dashboard-section flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="p-2 rounded-xl bg-cyan-950/70 border border-cyan-700/60 text-cyan-300">
+            <i data-lucide="gantt-chart" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-white flex items-center gap-1.5">
+              <span>Радар сроков (Гант) и ресурсов</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[9.5px] font-semibold">📌 Портфель</span>
+            </div>
+            <div class="text-[10.5px] text-slate-400" id="execSchSubtitle">Синхронизация с таблицей Графика и Ресурсов...</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1 max-w-2xl font-mono-num text-xs">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-emerald-800/40">
+            <span class="block font-sans text-[10px] text-slate-400">🟢 В графике</span>
+            <b class="text-emerald-400" id="execSchOk">—</b>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-rose-800/40">
+            <span class="block font-sans text-[10px] text-slate-400">🔴 Риск / просрочка</span>
+            <b class="text-rose-400" id="execSchRisk">—</b>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-amber-800/40">
+            <span class="block font-sans text-[10px] text-slate-400">👷 Пик дефицита (люди)</span>
+            <b class="text-amber-300" id="execSchDeficit">—</b>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-cyan-800/40">
+            <span class="block font-sans text-[10px] text-slate-400">🏗️ Автовышка / конфликты</span>
+            <b class="text-cyan-300" id="execSchEquip">—</b>
+          </div>
+        </div>
+        <button onclick="openProductionScheduleFromExec()" class="px-3 py-2 rounded-xl bg-cyan-600/90 hover:bg-cyan-500 text-white font-bold text-xs cursor-pointer transition shrink-0 shadow-md shadow-cyan-600/20">📅 Открыть Гант и ресурсы →</button>
+      </section>
+
       <!-- ===================================================================== -->
       <!-- РЯД 2: ЦЕНТР КОНТРОЛЯ КОРРЕСПОНДЕНЦИИ, ПОРУЧЕНИЙ И ПРОТОКОЛОВ СОВЕЩАНИЙ -->
       <!-- ===================================================================== -->
@@ -1380,16 +1415,16 @@
           </div>
         </div>
 
-        <!-- 4Б. ОПЕРАТИВНЫЙ ГРАФИК РАБОТ (ГАНТ) И РЕСУРСНЫЙ РАДАР (ПЕРСОНАЛ + АВТОВЫШКА) -->
+        <!-- 4Б. ОПЕРАТИВНЫЙ ГРАФИК РАБОТ (ГАНТ) И РЕСУРСНЫЙ РАДАР (ПОРТФЕЛЬ ↔ ОБЪЕКТ) -->
         <div id="prodBlock-schedule-resources" class="glass-panel p-5 rounded-2xl border border-cyan-500/35 dashboard-section">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-brand-border/60">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-brand-border/60">
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <i data-lucide="gantt-chart" class="w-5 h-5 text-cyan-400"></i>
                 <h3 class="text-base font-bold text-white">1Б. Оперативный график работ (Гант) и Ресурсный радар (Персонал + Автовышка)</h3>
                 <span class="px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-700/60 text-[10px] font-semibold">🤖 Агент 09_Core_Schedule_Resources</span>
               </div>
-              <p class="text-xs text-slate-400 mt-0.5">Канонический график этапов договора, авто-сверка с Табелем (люди/ч) и АРМ (ТМЦ), контроль спецтехники (Автовышка) и аудит расхождений</p>
+              <p class="text-xs text-slate-400 mt-0.5">Двухуровневый контроль: Портфель объектов ↔ Проваливание в этапы (Договор / ДС), сверка с Табелем и АРМ, детекция конфликтов Автовышки</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <span id="scheduleScurveBadge" class="px-2.5 py-1 rounded-xl bg-slate-900 text-cyan-300 border border-slate-700 text-[11px] font-mono-num font-semibold">S-кривая: —</span>
@@ -1397,26 +1432,51 @@
             </div>
           </div>
 
+          <!-- УМНАЯ ПАНЕЛЬ ФИЛЬТРОВ (ОБЪЕКТ / РИСКИ / АВТОВЫШКА / ГОРИЗОНТ НЕДЕЛЬ) -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4 p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="schBackToPortfolioBtn" onclick="setScheduleObjFilter('PORTFOLIO')" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-700/50 text-xs font-semibold cursor-pointer transition">← Портфель</button>
+              <select id="schObjFilter" onchange="setScheduleObjFilter(this.value)" class="px-2.5 py-1.5 rounded-lg bg-slate-950 text-white border border-slate-700 text-xs font-semibold focus:outline-none focus:border-cyan-500">
+                <option value="PORTFOLIO">🌐 Все активные объекты (портфель)</option>
+              </select>
+              <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                <button data-sch-chip="all" onclick="setScheduleQuickFilter('all')" class="sch-chip-btn px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer bg-cyan-600 text-white">Все</button>
+                <button data-sch-chip="risk" onclick="setScheduleQuickFilter('risk')" class="sch-chip-btn px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer text-slate-300 hover:text-white">🔴 Риски</button>
+                <button data-sch-chip="equip" onclick="setScheduleQuickFilter('equip')" class="sch-chip-btn px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer text-slate-300 hover:text-white">🏗️ Автовышка</button>
+              </div>
+              <label class="flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer select-none pl-1">
+                <input id="schShowArchive" type="checkbox" onchange="toggleScheduleArchive(this.checked)" class="rounded border-slate-600 bg-slate-950 text-cyan-500" />
+                <span>Архив (100%)</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+              <span class="text-[10px] text-slate-400 px-1.5">Горизонт:</span>
+              <button data-sch-hor="4w" onclick="setScheduleHorizon('4w')" class="sch-hor-btn px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer bg-cyan-600 text-white">4 нед.</button>
+              <button data-sch-hor="q" onclick="setScheduleHorizon('q')" class="sch-hor-btn px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer text-slate-300 hover:text-white">Квартал</button>
+              <button data-sch-hor="all" onclick="setScheduleHorizon('all')" class="sch-hor-btn px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer text-slate-300 hover:text-white">Весь год</button>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Левая часть (7 колонок): Визуальный Гант этапов договора -->
+            <!-- Левая часть (7 колонок): Портфельный Гант (объекты) ИЛИ Детальный Гант этапов -->
             <div class="lg:col-span-7 space-y-3">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-slate-200 uppercase tracking-wider">Этапы договора (План vs Факт)</span>
+                <span id="scheduleLeftTitle" class="font-bold text-slate-200 uppercase tracking-wider">Портфель объектов (клик — раскрыть этапы)</span>
                 <span id="scheduleStagesSummaryBadge" class="text-[11px] font-mono-num text-slate-400">⏳ Ожидание синхронизации...</span>
               </div>
-              <div id="prodScheduleGanttList" class="space-y-2 max-h-[370px] overflow-y-auto pr-1">
+              <div id="prodScheduleGanttList" class="space-y-2 max-h-[400px] overflow-y-auto pr-1">
                 <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">⏳ Загрузка этапов из таблицы «График работ и Ресурсный план 2026»...</div>
               </div>
               <div id="prodScheduleAuditBox" class="hidden p-3 rounded-xl bg-amber-950/30 border border-amber-700/50 text-[11px] text-amber-200"></div>
             </div>
 
-            <!-- Правая часть (5 колонок): Радар дефицита ресурсов (Люди + Автовышка) -->
+            <!-- Правая часть (5 колонок): Сводный радар ресурсов (Люди + Конфликты Автовышки) -->
             <div class="lg:col-span-5 space-y-3">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-slate-200 uppercase tracking-wider">Радар ресурсов и спецтехники (Автовышка)</span>
-                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[10px]">📌 План vs Штат / Табель</span>
+                <span id="scheduleRightTitle" class="font-bold text-slate-200 uppercase tracking-wider">Радар ресурсов и конфликтов Автовышки</span>
+                <span id="scheduleRightSub" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[10px]">📌 Портфель vs Штат</span>
               </div>
-              <div id="prodResourceDeficitList" class="space-y-2 max-h-[370px] overflow-y-auto pr-1">
+              <div id="prodResourceDeficitList" class="space-y-2 max-h-[400px] overflow-y-auto pr-1">
                 <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">⏳ Загрузка свода ресурсов...</div>
               </div>
             </div>
@@ -2023,6 +2083,7 @@
 
       // Динамический рендеринг карточек объектов в Ряду 5 (Реестр работ + БДР)
       renderExecutiveObjectCards(objectsList, pCtx);
+      try { renderExecutiveScheduleRadar(data); } catch (eExecSch) {}
       try { updateSummaryDynamicsChart(objectsList, pCtx); } catch (eChExec) {}
       const comp = data.company || {};
       const kpi = data.kpi || {};
@@ -3070,108 +3131,422 @@
       lucide.createIcons();
     }
 
-    function renderScheduleResourcesPanel(data, filteredObjects) {
+    window._schUiState = window._schUiState || { obj: 'PORTFOLIO', quick: 'all', horizon: '4w', showArchive: false };
+
+    function parseRuDateSch(str) {
+      const m = String(str || '').trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      if (!m) return null;
+      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+    }
+
+    function openProductionScheduleFromExec() {
+      try { switchDashboard('production'); } catch (e) {}
+      setTimeout(() => {
+        const el = document.getElementById('prodBlock-schedule-resources');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    }
+
+    function setScheduleObjFilter(val) {
+      window._schUiState.obj = val || 'PORTFOLIO';
+      const sel = document.getElementById('schObjFilter');
+      if (sel && sel.value !== window._schUiState.obj) sel.value = window._schUiState.obj;
+      if (window._liveDashboardData) renderScheduleResourcesPanel(window._liveDashboardData, window._liveDashboardData.objects || []);
+    }
+
+    function setScheduleQuickFilter(mode) {
+      window._schUiState.quick = mode || 'all';
+      document.querySelectorAll('.sch-chip-btn').forEach(b => {
+        const act = b.getAttribute('data-sch-chip') === window._schUiState.quick;
+        b.className = 'sch-chip-btn px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer ' + (act ? 'bg-cyan-600 text-white' : 'text-slate-300 hover:text-white');
+      });
+      if (window._liveDashboardData) renderScheduleResourcesPanel(window._liveDashboardData, window._liveDashboardData.objects || []);
+    }
+
+    function setScheduleHorizon(hor) {
+      window._schUiState.horizon = hor || '4w';
+      document.querySelectorAll('.sch-hor-btn').forEach(b => {
+        const act = b.getAttribute('data-sch-hor') === window._schUiState.horizon;
+        b.className = 'sch-hor-btn px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer ' + (act ? 'bg-cyan-600 text-white' : 'text-slate-300 hover:text-white');
+      });
+      if (window._liveDashboardData) renderScheduleResourcesPanel(window._liveDashboardData, window._liveDashboardData.objects || []);
+    }
+
+    function toggleScheduleArchive(checked) {
+      window._schUiState.showArchive = !!checked;
+      if (window._liveDashboardData) renderScheduleResourcesPanel(window._liveDashboardData, window._liveDashboardData.objects || []);
+    }
+
+    function buildSchedulePortfolioModel(data) {
       const sch = (data && data.scheduleContour) || {};
+      const allStages = Array.isArray(sch.stages) ? sch.stages : [];
+      const allWeekly = Array.isArray(sch.weeklyResources) ? sch.weeklyResources : [];
+      const objNameMap = {};
+      ((data && data.objects) || []).forEach(o => { if (o.code) objNameMap[String(o.code).toUpperCase()] = o.name || o.code; });
+
+      const byCode = {};
+      allStages.forEach(s => {
+        const code = String(s.objCode || '').trim();
+        if (!code) return;
+        const key = code.toUpperCase();
+        if (!byCode[key]) {
+          byCode[key] = {
+            code: code,
+            name: objNameMap[key] || code,
+            stages: [],
+            doneCount: 0,
+            redCount: 0,
+            yelCount: 0,
+            blockersCount: 0,
+            planPctSum: 0,
+            factPctSum: 0,
+            minStartDt: null, minStartStr: '',
+            maxEndDt: null, maxEndStr: '',
+            maxShiftDays: 0,
+            hasEquip: false,
+            planHours: 0, factHours: 0,
+            equipPlanHours: 0, equipFactHours: 0
+          };
+        }
+        const o = byCode[key];
+        o.stages.push(s);
+        const fPct = Math.max(0, Math.min(100, Number(s.factPct) || 0));
+        const pPct = Math.max(0, Math.min(100, Number(s.planPct) || 0));
+        o.planPctSum += pPct;
+        o.factPctSum += fPct;
+        if (fPct >= 100) o.doneCount++;
+        if (String(s.status || '').includes('🔴')) o.redCount++;
+        else if (String(s.status || '').includes('🟡')) o.yelCount++;
+        if (String(s.blocker || '').trim()) o.blockersCount++;
+        const sd = Number(s.shiftDays) || 0;
+        if (Math.abs(sd) > Math.abs(o.maxShiftDays)) o.maxShiftDays = sd;
+        const d1 = parseRuDateSch(s.start);
+        const d2 = parseRuDateSch(s.end);
+        if (d1 && (!o.minStartDt || d1 < o.minStartDt)) { o.minStartDt = d1; o.minStartStr = s.start; }
+        if (d2 && (!o.maxEndDt || d2 > o.maxEndDt)) { o.maxEndDt = d2; o.maxEndStr = s.end; }
+      });
+
+      const equipWeeksMap = {};
+      allWeekly.forEach(w => {
+        const key = String(w.objCode || '').trim().toUpperCase();
+        const isEq = String(w.category || '').toLowerCase().includes('техник') || String(w.role || '').toLowerCase().includes('автовыш');
+        if (byCode[key]) {
+          if (isEq) {
+            byCode[key].hasEquip = true;
+            byCode[key].equipPlanHours += Number(w.planHours) || 0;
+            byCode[key].equipFactHours += Number(w.factHours) || 0;
+          } else {
+            byCode[key].planHours += Number(w.planHours) || 0;
+            byCode[key].factHours += Number(w.factHours) || 0;
+          }
+        }
+        if (isEq && w.weekStart && (Number(w.planUnits) || 0) > 0) {
+          const wk = String(w.weekStart).trim();
+          if (!equipWeeksMap[wk]) equipWeeksMap[wk] = { weekStart: wk, role: w.role || 'Автовышка', objs: new Set(), units: 0, factUnits: 0 };
+          equipWeeksMap[wk].objs.add(w.objCode);
+          equipWeeksMap[wk].units += Number(w.planUnits) || 0;
+          equipWeeksMap[wk].factUnits += Number(w.factUnits) || 0;
+        }
+      });
+
+      const portfolioObjects = Object.values(byCode).map(o => {
+        o.avgPlanPct = o.stages.length ? Math.round(o.planPctSum / o.stages.length) : 0;
+        o.avgFactPct = o.stages.length ? Math.round(o.factPctSum / o.stages.length) : 0;
+        o.isCompleted = o.stages.length > 0 && o.doneCount === o.stages.length;
+        o.isRisk = !o.isCompleted && (o.redCount > 0 || o.yelCount > 0);
+        return o;
+      });
+
+      const equipConflicts = Object.values(equipWeeksMap).filter(ew => ew.objs.size > 1);
+      return { sch, portfolioObjects, allStages, allWeekly, equipConflicts, equipWeeksMap };
+    }
+
+    function filterByHorizonSch(dateStr, horizon) {
+      if (horizon === 'all' || !dateStr) return true;
+      const dt = parseRuDateSch(dateStr);
+      if (!dt) return true;
+      const now = new Date();
+      const startWin = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
+      const endWin = horizon === '4w'
+        ? new Date(now.getFullYear(), now.getMonth(), now.getDate() + 28)
+        : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 92);
+      return dt >= startWin && dt <= endWin;
+    }
+
+    function renderExecutiveScheduleRadar(data) {
+      const okEl = document.getElementById('execSchOk');
+      const riskEl = document.getElementById('execSchRisk');
+      const defEl = document.getElementById('execSchDeficit');
+      const eqEl = document.getElementById('execSchEquip');
+      const subEl = document.getElementById('execSchSubtitle');
+      if (!okEl) return;
+
+      const model = buildSchedulePortfolioModel(data);
+      const activeObjs = model.portfolioObjects.filter(o => !o.isCompleted);
+      const okCnt = activeObjs.filter(o => !o.isRisk).length;
+      const riskCnt = activeObjs.filter(o => o.isRisk).length;
+
+      const defList = Array.isArray(model.sch.deficitSummary) ? model.sch.deficitSummary : [];
+      let peakDef = 0;
+      let eqWeeks = 0;
+      defList.forEach(d => {
+        const isEq = String(d.category || '').toLowerCase().includes('техник') || String(d.role || '').toLowerCase().includes('автовыш');
+        if (isEq) { eqWeeks++; }
+        else {
+          const df = Number(d.diff) || 0;
+          if (df < peakDef) peakDef = df;
+        }
+      });
+
+      okEl.textContent = `${okCnt} об.`;
+      riskEl.textContent = `${riskCnt} об.`;
+      defEl.textContent = peakDef < 0 ? `${peakDef} чел.` : '0 (норма)';
+      defEl.className = peakDef < 0 ? 'text-rose-400' : 'text-emerald-400';
+      const confCnt = model.equipConflicts.length;
+      eqEl.textContent = confCnt > 0 ? `🚨 ${confCnt} конфл.` : (eqWeeks > 0 ? `${eqWeeks} нед. (без конфл.)` : 'Не требуется');
+      eqEl.className = confCnt > 0 ? 'text-rose-400' : 'text-cyan-300';
+      if (subEl) {
+        subEl.textContent = activeObjs.length > 0
+          ? `Активных графиков: ${activeObjs.length} • Всего этапов: ${model.allStages.length}`
+          : 'Графики этапов ещё не загружены в таблицу';
+      }
+    }
+
+    function renderScheduleResourcesPanel(data, filteredObjects) {
       const ganttEl = document.getElementById('prodScheduleGanttList');
       const defEl = document.getElementById('prodResourceDeficitList');
       const sumBadge = document.getElementById('scheduleStagesSummaryBadge');
       const scurveBadge = document.getElementById('scheduleScurveBadge');
       const auditBox = document.getElementById('prodScheduleAuditBox');
+      const leftTitle = document.getElementById('scheduleLeftTitle');
+      const rightTitle = document.getElementById('scheduleRightTitle');
+      const rightSub = document.getElementById('scheduleRightSub');
+      const backBtn = document.getElementById('schBackToPortfolioBtn');
+      const objSel = document.getElementById('schObjFilter');
       if (!ganttEl || !defEl) return;
 
-      const selectedObj = (document.getElementById('objectFilterSelect') || {}).value || 'all';
-      const allStages = Array.isArray(sch.stages) ? sch.stages : [];
-      const stages = selectedObj === 'all'
-        ? allStages
-        : allStages.filter(s => String(s.objCode || '').toUpperCase() === String(selectedObj).toUpperCase());
+      const model = buildSchedulePortfolioModel(data);
+      const sch = model.sch;
+      const st = window._schUiState;
 
-      if (stages.length === 0) {
-        ganttEl.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">График этапов ещё не загружен для выбранного среза. Откройте таблицу «График и Ресурсы» → меню «🤖 Импортировать график (ИИ)».</div>`;
-        if (sumBadge) sumBadge.textContent = 'Этапов: 0';
-      } else {
-        const doneCnt = stages.filter(s => (Number(s.factPct) || 0) >= 100).length;
-        const overdueCnt = stages.filter(s => String(s.status || '').includes('🔴')).length;
-        if (sumBadge) {
-          sumBadge.innerHTML = `Этапов: <b class="text-white">${stages.length}</b> • 🟢 Завершено: <b class="text-emerald-400">${doneCnt}</b>` +
-            (overdueCnt > 0 ? ` • 🔴 Риск/срыв: <b class="text-rose-400">${overdueCnt}</b>` : '');
+      // Синхронизируем выпадающий список объектов внутри блока Ганта
+      const visibleObjsForSelect = model.portfolioObjects.filter(o => st.showArchive || !o.isCompleted);
+      if (objSel) {
+        const curSel = st.obj;
+        objSel.innerHTML = `<option value="PORTFOLIO">🌐 Все активные объекты (${visibleObjsForSelect.length})</option>` +
+          visibleObjsForSelect.map(o => `<option value="${o.code}">${o.isCompleted ? '📦 ' : ''}${o.code} — ${o.name}</option>`).join('');
+        if ([...objSel.options].some(op => op.value === curSel)) {
+          objSel.value = curSel;
+        } else {
+          st.obj = 'PORTFOLIO';
+          objSel.value = 'PORTFOLIO';
         }
-        ganttEl.innerHTML = stages.map(s => {
-          const pPct = Math.max(0, Math.min(100, Number(s.planPct) || 0));
-          const fPct = Math.max(0, Math.min(100, Number(s.factPct) || 0));
-          const isDone = fPct >= 100;
-          const isRed = String(s.status || '').includes('🔴');
-          const isYel = String(s.status || '').includes('🟡');
-          const barCol = isDone ? 'bg-emerald-500' : (isRed ? 'bg-rose-500' : (isYel ? 'bg-amber-400' : 'bg-cyan-500'));
-          const stCls = isDone ? 'bg-emerald-950 text-emerald-300 border-emerald-700/60'
-            : (isRed ? 'bg-rose-950 text-rose-300 border-rose-700/60'
-            : (isYel ? 'bg-amber-950 text-amber-300 border-amber-700/60' : 'bg-cyan-950 text-cyan-300 border-cyan-700/60'));
-          return `
-            <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 hover:border-cyan-500/40 transition">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono-num text-[10px] font-bold shrink-0">${s.num || '•'}</span>
-                  <span class="font-semibold text-white truncate" title="${s.name}">${s.name}</span>
+      }
+
+      const isPortfolio = (st.obj === 'PORTFOLIO');
+      if (backBtn) backBtn.classList.toggle('hidden', isPortfolio);
+
+      // ========== РЕЖИМ А: ПОРТФЕЛЬ ОБЪЕКТОВ ==========
+      if (isPortfolio) {
+        if (leftTitle) leftTitle.textContent = 'Портфель объектов (клик по строке — раскрыть этапы)';
+        if (rightTitle) rightTitle.textContent = 'Сводный радар компании (Люди + Конфликты Автовышки)';
+        if (rightSub) rightSub.textContent = st.horizon === '4w' ? '📌 Ближ. 4 нед.' : (st.horizon === 'q' ? '📌 Квартал' : '📌 Весь год');
+
+        let list = visibleObjsForSelect.slice();
+        if (st.quick === 'risk') list = list.filter(o => o.isRisk);
+        if (st.quick === 'equip') list = list.filter(o => o.hasEquip);
+
+        if (list.length === 0) {
+          ganttEl.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">По выбранному фильтру объектов не найдено. Попробуйте переключить фильтр на «Все» или загрузить график через меню таблицы.</div>`;
+          if (sumBadge) sumBadge.textContent = 'Объектов: 0';
+        } else {
+          const riskTot = list.filter(o => o.isRisk).length;
+          if (sumBadge) {
+            sumBadge.innerHTML = `Активных: <b class="text-white">${list.length}</b>` +
+              (riskTot > 0 ? ` • 🔴 В риске: <b class="text-rose-400">${riskTot}</b>` : ' • <b class="text-emerald-400">Все в графике</b>');
+          }
+          ganttEl.innerHTML = list.map(o => {
+            const stBadge = o.isCompleted
+              ? '<span class="px-2 py-0.5 rounded border text-[10px] font-semibold bg-emerald-950 text-emerald-300 border-emerald-700/60">✅ Завершён</span>'
+              : (o.redCount > 0
+                ? `<span class="px-2 py-0.5 rounded border text-[10px] font-semibold bg-rose-950 text-rose-300 border-rose-700/60">🔴 Риск (${o.redCount} эт.)</span>`
+                : (o.yelCount > 0
+                  ? `<span class="px-2 py-0.5 rounded border text-[10px] font-semibold bg-amber-950 text-amber-300 border-amber-700/60">🟡 Внимание (${o.yelCount})</span>`
+                  : '<span class="px-2 py-0.5 rounded border text-[10px] font-semibold bg-emerald-950 text-emerald-300 border-emerald-700/60">🟢 В графике</span>'));
+            const barCol = o.isCompleted ? 'bg-emerald-500' : (o.redCount > 0 ? 'bg-rose-500' : (o.yelCount > 0 ? 'bg-amber-400' : 'bg-cyan-500'));
+            const dsPill = o.maxShiftDays !== 0
+              ? `<span class="px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-700/50 text-[9.5px]">ДС ${o.maxShiftDays > 0 ? '+' : ''}${o.maxShiftDays} дн.</span>`
+              : '';
+            const eqPill = o.hasEquip
+              ? `<span class="px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/50 text-[9.5px]">🏗️ Автовышка</span>`
+              : '';
+            return `
+              <div onclick="setScheduleObjFilter('${o.code}')" class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 hover:border-cyan-400/70 hover:bg-slate-900 transition cursor-pointer group">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono-num text-[10px] font-bold shrink-0">${o.code}</span>
+                    <span class="font-bold text-white truncate">${o.name}</span>
+                    ${dsPill}${eqPill}
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">${stBadge}<span class="text-cyan-400 text-[11px] font-bold group-hover:translate-x-0.5 transition">→</span></div>
                 </div>
-                <span class="px-2 py-0.5 rounded border text-[10px] font-semibold shrink-0 ${stCls}">${s.status || 'В графике'}</span>
+                <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400 font-mono-num">
+                  <span>📅 ${o.minStartStr || '—'} → ${o.maxEndStr || '—'} • Этапов: ${o.doneCount}/${o.stages.length}${o.blockersCount ? (' • ⚡ Блокеров: ' + o.blockersCount) : ''}</span>
+                  <span>План: <b class="text-slate-200">${o.avgPlanPct}%</b> • Факт: <b class="text-cyan-300">${o.avgFactPct}%</b></span>
+                </div>
+                <div class="relative w-full bg-slate-800 h-2 rounded-full mt-1.5 overflow-hidden">
+                  <div class="${barCol} h-2 rounded-full transition-all" style="width:${o.avgFactPct}%"></div>
+                  <div class="absolute top-0 bottom-0 w-0.5 bg-white/80" style="left:${o.avgPlanPct}%"></div>
+                </div>
               </div>
-              <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400 font-mono-num">
-                <span>📅 ${s.start || '—'} → ${s.end || '—'} (${s.days || 0} дн.) • 👷 План: ${s.planPeople || 0} чел.</span>
-                <span>План: <b class="text-slate-200">${pPct}%</b> • Факт: <b class="${isDone ? 'text-emerald-400' : (isRed ? 'text-rose-300' : 'text-cyan-300')}">${fPct}%</b></span>
-              </div>
-              <div class="relative w-full bg-slate-800 h-2 rounded-full mt-1.5 overflow-hidden" title="План на сегодня: ${pPct}% • Факт: ${fPct}%">
-                <div class="${barCol} h-2 rounded-full transition-all" style="width:${fPct}%"></div>
-                <div class="absolute top-0 bottom-0 w-0.5 bg-white/80" style="left:${pPct}%" title="Плановый рубеж на сегодня (${pPct}%)"></div>
-              </div>
-              ${s.blocker ? `<div class="mt-1.5 text-[10px] text-amber-300/90 flex items-center gap-1"><span>⚡</span><span>${s.blocker}</span></div>` : ''}
-            </div>
-          `;
-        }).join('');
-      }
+            `;
+          }).join('');
+        }
 
-      // S-кривая трудозатрат и Автовышки
-      const byObj = sch.byObject || {};
-      let totPlanH = 0, totFactH = 0, totEqPlan = 0, totEqFact = 0;
-      Object.keys(byObj).forEach(k => {
-        if (selectedObj !== 'all' && k.toUpperCase() !== String(selectedObj).toUpperCase()) return;
-        totPlanH += Number(byObj[k].planHours) || 0;
-        totFactH += Number(byObj[k].factHours) || 0;
-        totEqPlan += Number(byObj[k].equipPlanHours) || 0;
-        totEqFact += Number(byObj[k].equipFactHours) || 0;
-      });
-      if (scurveBadge) {
-        scurveBadge.textContent = `Люди: ${Math.round(totFactH)} / ${Math.round(totPlanH)} ч • Автовышка: ${Math.round(totEqFact)} / ${Math.round(totEqPlan)} маш.-ч`;
-      }
+        // S-кривая портфеля
+        let totPH = 0, totFH = 0, totEP = 0, totEF = 0;
+        list.forEach(o => { totPH += o.planHours; totFH += o.factHours; totEP += o.equipPlanHours; totEF += o.equipFactHours; });
+        if (scurveBadge) scurveBadge.textContent = `Люди: ${Math.round(totFH)} / ${Math.round(totPH)} ч • Автовышка: ${Math.round(totEF)} / ${Math.round(totEP)} маш.-ч`;
 
-      // Радар дефицита ресурсов (Персонал + Спецтехника Автовышка)
-      const defList = Array.isArray(sch.deficitSummary) ? sch.deficitSummary : [];
-      if (defList.length === 0) {
-        defEl.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">Свод ресурсов пуст — выполните синхронизацию в таблице Графика.</div>`;
+        // Правая колонка: Сводный радар дефицита + конфликты Автовышки
+        let defList = (Array.isArray(sch.deficitSummary) ? sch.deficitSummary : []).filter(d => filterByHorizonSch(d.weekStart, st.horizon));
+        if (st.quick === 'equip') {
+          defList = defList.filter(d => String(d.category || '').toLowerCase().includes('техник') || String(d.role || '').toLowerCase().includes('автовыш'));
+        } else if (st.quick === 'risk') {
+          defList = defList.filter(d => (Number(d.diff) || 0) < 0 || String(d.statusText || '').includes('КОНФЛИКТ'));
+        }
+
+        let conflictBanner = '';
+        if (model.equipConflicts.length > 0) {
+          conflictBanner = `<div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-600/70 text-[11px] text-rose-200 mb-2">` +
+            `<b>🚨 Конфликт спецтехники (Автовышка):</b> пересечение на ${model.equipConflicts.length} нед. (` +
+            model.equipConflicts.map(c => `${c.weekStart}: ${[...c.objs].join(' + ')}`).join('; ') + `)</div>`;
+        }
+
+        if (defList.length === 0) {
+          defEl.innerHTML = conflictBanner + `<div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">` +
+            `В горизонте «${st.horizon === '4w' ? '4 недели' : (st.horizon === 'q' ? 'Квартал' : 'Весь год')}» записей нет.` +
+            (st.horizon !== 'all' ? ` <button onclick="setScheduleHorizon('all')" class="underline text-cyan-400 font-semibold cursor-pointer ml-1">Показать весь год</button>` : '') +
+            `</div>`;
+        } else {
+          defEl.innerHTML = conflictBanner + defList.map(d => {
+            const isEquip = String(d.category || '').toLowerCase().includes('техник') || String(d.role || '').toLowerCase().includes('автовыш');
+            const isConf = String(d.statusText || '').includes('КОНФЛИКТ');
+            const diff = Number(d.diff) || 0;
+            const badgeCls = isConf
+              ? 'bg-rose-950 text-rose-200 border-rose-500'
+              : (isEquip ? 'bg-amber-950 text-amber-300 border-amber-700/60'
+              : (diff < 0 ? 'bg-rose-950 text-rose-300 border-rose-700/60' : 'bg-emerald-950 text-emerald-300 border-emerald-700/60'));
+            return `
+              <div class="p-3 rounded-xl bg-slate-900/85 border ${isConf ? 'border-rose-500/80' : (isEquip ? 'border-amber-700/40' : 'border-slate-800')}">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-white">${isEquip ? '🏗️ ' : '👷 '}${d.role} <span class="text-[10px] font-mono-num text-slate-400">(${d.weekStart || '—'})</span></span>
+                  <span class="px-2 py-0.5 rounded border text-[10px] font-mono-num font-bold ${badgeCls}">${isConf ? '🚨 КОНФЛИКТ' : (isEquip ? ('Аренда: ' + d.demand + ' ед.') : (diff < 0 ? ('Дефицит ' + diff + ' чел.') : ('Резерв +' + diff + ' чел.')))}</span>
+                </div>
+                <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-[10px] font-mono-num text-center">
+                  <div class="p-1 rounded bg-slate-950/80"><span class="text-slate-400 block font-sans text-[9px]">План дог.</span><b class="text-white">${d.demand}</b></div>
+                  <div class="p-1 rounded bg-slate-950/80"><span class="text-slate-400 block font-sans text-[9px]">${isEquip ? 'Свой парк' : 'Штат'}</span><b class="text-cyan-300">${d.capacity}</b></div>
+                  <div class="p-1 rounded bg-slate-950/80"><span class="text-slate-400 block font-sans text-[9px]">Факт</span><b class="text-emerald-400">${d.fact}</b></div>
+                </div>
+                <div class="mt-1.5 text-[10px] text-slate-400">${d.statusText || ''}</div>
+              </div>
+            `;
+          }).join('');
+        }
       } else {
-        defEl.innerHTML = defList.map(d => {
-          const isEquip = String(d.category || '').toLowerCase().includes('техник') || String(d.role || '').toLowerCase().includes('автовыш');
-          const diff = Number(d.diff) || 0;
-          const badgeCls = isEquip
-            ? 'bg-amber-950 text-amber-300 border-amber-700/60'
-            : (diff < 0 ? 'bg-rose-950 text-rose-300 border-rose-700/60' : 'bg-emerald-950 text-emerald-300 border-emerald-700/60');
-          return `
-            <div class="p-3 rounded-xl bg-slate-900/85 border ${isEquip ? 'border-amber-700/40' : 'border-slate-800'}">
-              <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="font-bold text-white">${isEquip ? '🏗️ ' : '👷 '}${d.role}</span>
-                <span class="px-2 py-0.5 rounded border text-[10px] font-mono-num font-bold ${badgeCls}">${isEquip ? ('Аренда: ' + d.demand + ' ед.') : (diff < 0 ? ('Дефицит ' + diff + ' чел.') : ('Резерв +' + diff + ' чел.'))}</span>
+        // ========== РЕЖИМ Б: ДЕТАЛЬНЫЙ ГАНТ ВЫБРАННОГО ОБЪЕКТА ==========
+        const targetCodeUp = String(st.obj).toUpperCase();
+        const targetObj = model.portfolioObjects.find(o => o.code.toUpperCase() === targetCodeUp);
+        if (leftTitle) leftTitle.textContent = `Этапы договора [${st.obj}${targetObj ? (' — ' + targetObj.name) : ''}]`;
+        if (rightTitle) rightTitle.textContent = `Понедельные ресурсы объекта [${st.obj}]`;
+        if (rightSub) rightSub.textContent = st.horizon === '4w' ? '📌 Ближ. 4 нед.' : (st.horizon === 'q' ? '📌 Квартал' : '📌 Весь год');
+
+        let stages = model.allStages.filter(s => String(s.objCode || '').toUpperCase() === targetCodeUp);
+        if (st.quick === 'risk') stages = stages.filter(s => String(s.status || '').includes('🔴') || String(s.status || '').includes('🟡'));
+
+        if (stages.length === 0) {
+          ganttEl.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">Нет этапов для выбранного фильтра.</div>`;
+          if (sumBadge) sumBadge.textContent = 'Этапов: 0';
+        } else {
+          const doneCnt = stages.filter(s => (Number(s.factPct) || 0) >= 100).length;
+          const overdueCnt = stages.filter(s => String(s.status || '').includes('🔴')).length;
+          if (sumBadge) {
+            sumBadge.innerHTML = `Этапов: <b class="text-white">${stages.length}</b> • 🟢 Завершено: <b class="text-emerald-400">${doneCnt}</b>` +
+              (overdueCnt > 0 ? ` • 🔴 Риск/срыв: <b class="text-rose-400">${overdueCnt}</b>` : '');
+          }
+          ganttEl.innerHTML = stages.map(s => {
+            const pPct = Math.max(0, Math.min(100, Number(s.planPct) || 0));
+            const fPct = Math.max(0, Math.min(100, Number(s.factPct) || 0));
+            const isDone = fPct >= 100;
+            const isRed = String(s.status || '').includes('🔴');
+            const isYel = String(s.status || '').includes('🟡');
+            const barCol = isDone ? 'bg-emerald-500' : (isRed ? 'bg-rose-500' : (isYel ? 'bg-amber-400' : 'bg-cyan-500'));
+            const stCls = isDone ? 'bg-emerald-950 text-emerald-300 border-emerald-700/60'
+              : (isRed ? 'bg-rose-950 text-rose-300 border-rose-700/60'
+              : (isYel ? 'bg-amber-950 text-amber-300 border-amber-700/60' : 'bg-cyan-950 text-cyan-300 border-cyan-700/60'));
+            const sd = Number(s.shiftDays) || 0;
+            const dsBadge = sd !== 0
+              ? `<span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700/50 text-[9.5px]" title="Исходный срок по договору: ${s.baselineEnd || '—'}">ДС ${sd > 0 ? '+' : ''}${sd} дн. (база ${s.baselineEnd || '—'})</span>`
+              : '';
+            return `
+              <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 hover:border-cyan-500/40 transition">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono-num text-[10px] font-bold shrink-0">${s.num || '•'}</span>
+                    <span class="font-semibold text-white truncate" title="${s.name}">${s.name}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">${dsBadge}<span class="px-2 py-0.5 rounded border text-[10px] font-semibold ${stCls}">${s.status || 'В графике'}</span></div>
+                </div>
+                <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400 font-mono-num">
+                  <span>📅 ${s.start || '—'} → ${s.end || '—'} (${s.days || 0} дн.) • 👷 План: ${s.planPeople || 0} чел.</span>
+                  <span>План: <b class="text-slate-200">${pPct}%</b> • Факт: <b class="${isDone ? 'text-emerald-400' : (isRed ? 'text-rose-300' : 'text-cyan-300')}">${fPct}%</b></span>
+                </div>
+                <div class="relative w-full bg-slate-800 h-2 rounded-full mt-1.5 overflow-hidden" title="План на сегодня: ${pPct}% • Факт: ${fPct}%">
+                  <div class="${barCol} h-2 rounded-full transition-all" style="width:${fPct}%"></div>
+                  <div class="absolute top-0 bottom-0 w-0.5 bg-white/80" style="left:${pPct}%"></div>
+                </div>
+                ${s.blocker ? `<div class="mt-1.5 text-[10px] text-amber-300/90 flex items-center gap-1"><span>⚡</span><span>${s.blocker}</span></div>` : ''}
               </div>
-              <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-[10px] font-mono-num text-center">
-                <div class="p-1 rounded bg-slate-950/80"><span class="text-slate-400 block font-sans text-[9px]">План дог.</span><b class="text-white">${d.demand}</b></div>
-                <div class="p-1 rounded bg-slate-950/80"><span class="text-slate-400 block font-sans text-[9px]">${isEquip ? 'Свой парк' : 'Штат'}</span><b class="text-cyan-300">${d.capacity}</b></div>
-                <div class="p-1 rounded bg-slate-950/80"><span class="text-slate-400 block font-sans text-[9px]">Факт</span><b class="text-emerald-400">${d.fact}</b></div>
+            `;
+          }).join('');
+        }
+
+        if (scurveBadge && targetObj) {
+          scurveBadge.textContent = `Люди: ${Math.round(targetObj.factHours)} / ${Math.round(targetObj.planHours)} ч • Автовышка: ${Math.round(targetObj.equipFactHours)} / ${Math.round(targetObj.equipPlanHours)} маш.-ч`;
+        }
+
+        let objWeeks = model.allWeekly.filter(w => String(w.objCode || '').toUpperCase() === targetCodeUp && filterByHorizonSch(w.weekStart, st.horizon));
+        if (st.quick === 'equip') objWeeks = objWeeks.filter(w => String(w.category || '').toLowerCase().includes('техник') || String(w.role || '').toLowerCase().includes('автовыш'));
+        if (st.quick === 'risk') objWeeks = objWeeks.filter(w => String(w.status || '').includes('🔴') || String(w.status || '').includes('🟡'));
+
+        if (objWeeks.length === 0) {
+          defEl.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">По выбранному горизонту недель нет.` +
+            (st.horizon !== 'all' ? ` <button onclick="setScheduleHorizon('all')" class="underline text-cyan-400 font-semibold cursor-pointer ml-1">Показать весь год</button>` : '') + `</div>`;
+        } else {
+          defEl.innerHTML = objWeeks.map(w => {
+            const isEq = String(w.category || '').toLowerCase().includes('техник') || String(w.role || '').toLowerCase().includes('автовыш');
+            const isRed = String(w.status || '').includes('🔴');
+            const isGrn = String(w.status || '').includes('🟢');
+            const badgeCls = isRed ? 'bg-rose-950 text-rose-300 border-rose-700/60' : (isGrn ? 'bg-emerald-950 text-emerald-300 border-emerald-700/60' : 'bg-slate-800 text-slate-300 border-slate-700');
+            return `
+              <div class="p-2.5 rounded-xl bg-slate-900/85 border ${isEq ? 'border-amber-700/45' : 'border-slate-800'}">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-white">${isEq ? '🏗️ ' : '👷 '}${w.role}</span>
+                  <span class="px-2 py-0.5 rounded border text-[10px] font-semibold ${badgeCls}">${w.status || '⚪ План'}</span>
+                </div>
+                <div class="mt-1 flex items-center justify-between text-[10px] font-mono-num text-slate-400">
+                  <span>📅 ${w.weekStart} — ${w.weekEnd}</span>
+                  <span>План: <b class="text-white">${w.planUnits} ${isEq ? 'ед.' : 'чел.'} (${w.planHours} ч)</b> • Факт: <b class="text-emerald-400">${w.factUnits} (${w.factHours} ч)</b></span>
+                </div>
               </div>
-              <div class="mt-1.5 text-[10px] text-slate-400">${d.statusText || ''}</div>
-            </div>
-          `;
-        }).join('');
+            `;
+          }).join('');
+        }
       }
 
-      // Аудит расхождений договора (ИИ)
-      const audits = Array.isArray(sch.auditLog) ? sch.auditLog : [];
+      // Аудит расхождений договора (ИИ) — фильтруется по объекту в Режиме Б
+      const allAudits = Array.isArray(sch.auditLog) ? sch.auditLog : [];
+      const audits = isPortfolio ? allAudits : allAudits.filter(a => String(a.objCode || '').toUpperCase() === String(st.obj).toUpperCase());
       if (auditBox) {
         if (audits.length > 0 && audits[0].findings) {
           auditBox.classList.remove('hidden');
@@ -3180,6 +3555,7 @@
           auditBox.classList.add('hidden');
         }
       }
+      try { lucide.createIcons(); } catch (eIc) {}
     }
 
     function openEmployeeQrModal(tabNo, fio) {
