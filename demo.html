@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎬 Демо-стенд • ERP Платформа автоматизации строительства 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background: #060B17; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+    .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.75); }
+    .mono { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Баннер демо-режима -->
+  <div class="bg-gradient-to-r from-amber-600/20 via-cyan-600/20 to-blue-600/20 border-b border-amber-500/30 px-4 py-2 text-center text-xs text-amber-200">
+    🎬 <b>ДЕМОНСТРАЦИОННЫЙ СТЕНД ERP-2026</b> — вымышленные данные компании <b>ООО «ПромИнжиниринг»</b> (4 объекта СМР).
+    <a href="landing.html" class="underline text-cyan-300 ml-2 font-semibold">← На лендинг</a>
+    <a href="guide_2026.pdf" target="_blank" class="underline text-emerald-300 ml-3 font-semibold">📄 Руководство PDF</a>
+    <a href="index.html" class="underline text-white ml-3 font-semibold">🔐 Вход для клиентов (по PIN) →</a>
+  </div>
+
+  <!-- Верхняя шапка -->
+  <header class="sticky top-0 z-40 bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-800 px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center font-extrabold text-white text-sm font-mono shadow-lg shadow-cyan-500/20">ПИ</div>
+        <div>
+          <div class="text-base font-extrabold text-white">🏢 ООО «ПромИнжиниринг» <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-700/60 ml-1">DEMO 2026</span></div>
+          <div class="text-[11px] text-slate-400">Ситуационный центр собственника • 4 объекта • 152-ФЗ РФ • Gemini 3.5 AI</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="demoPeriodSelect" onchange="renderAllDemo()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white font-semibold">
+          <option value="year">📅 2026 Год (Итого)</option>
+          <option value="q4">📅 IV квартал 2026</option>
+          <option value="dec">📅 Декабрь 2026</option>
+        </select>
+        <div class="flex rounded-xl overflow-hidden border border-slate-700 text-xs font-semibold">
+          <button onclick="switchDemoTab('exec')" id="tab-exec" class="px-3 py-1.5 bg-cyan-600 text-white cursor-pointer">👑 Руководитель</button>
+          <button onclick="switchDemoTab('supply')" id="tab-supply" class="px-3 py-1.5 bg-slate-900 text-slate-300 hover:bg-slate-800 cursor-pointer">📦 Снабжение</button>
+          <button onclick="switchDemoTab('prod')" id="tab-prod" class="px-3 py-1.5 bg-slate-900 text-slate-300 hover:bg-slate-800 cursor-pointer">🏗️ Производство</button>
+          <button onclick="switchDemoTab('bfu')" id="tab-bfu" class="px-3 py-1.5 bg-slate-900 text-slate-300 hover:bg-slate-800 cursor-pointer">💰 БФУ и БДДС</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6 space-y-6">
+    <!-- KPI строка -->
+    <div id="demoKpiRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+    <!-- ВКЛАДКА 1: РУКОВОДИТЕЛЬ -->
+    <section id="sec-exec" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass p-5 rounded-2xl">
+          <h2 class="text-sm font-bold text-white mb-1">📊 Динамика БДР: Выручка КС-2, Затраты и Валовая Маржа (млн ₽)</h2>
+          <p class="text-[11px] text-slate-400 mb-3">Автоматический свод из объектовых БДР, актов М-29 и ведомостей ФОТ</p>
+          <div class="h-60"><canvas id="demoExecChart"></canvas></div>
+        </div>
+        <div class="lg:col-span-5 glass p-5 rounded-2xl">
+          <h2 class="text-sm font-bold text-white mb-1">🛡️ Светофор ОТиТБ и Допусков (единый контур)</h2>
+          <p class="text-[11px] text-slate-400 mb-3">Контроль удостоверений (Высота, Эл.безопасность, Медосмотр, НАКС)</p>
+          <div id="demoOtitbList" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <div class="glass p-5 rounded-2xl">
+        <h2 class="text-sm font-bold text-white mb-3">🏗️ Портфель активных объектов СМР (4 объекта)</h2>
+        <div id="demoObjectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: СНАБЖЕНИЕ -->
+    <section id="sec-supply" class="hidden space-y-5">
+      <div class="glass p-5 rounded-2xl">
+        <h2 class="text-sm font-bold text-white mb-1">📦 Сводный Склад ТМЦ, Резервы под объекты и Дефицит АРМ</h2>
+        <p class="text-[11px] text-slate-400 mb-3">Автораспознавание УПД через Gemini 3.5 AI → резерв → выдача в монтаж М-29 → строка 2.2 БДР</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs min-w-[680px]">
+            <thead><tr class="border-b border-slate-800 text-slate-400"><th class="py-2 px-2">ТМЦ / Оборудование</th><th class="py-2 px-2">Объект</th><th class="py-2 px-2 text-right">Остаток</th><th class="py-2 px-2 text-right">Резерв</th><th class="py-2 px-2 text-right">Дефицит</th><th class="py-2 px-2 text-center">Статус</th></tr></thead>
+            <tbody id="demoSupplyBody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: ПРОИЗВОДСТВО И ГАНТ -->
+    <section id="sec-prod" class="hidden space-y-5">
+      <div class="glass p-5 rounded-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">📅 График работ (Гант), Трудоресурсы и Радар спецтехники (Автовышка)</h2>
+            <p class="text-[11px] text-slate-400">ИИ-импорт графиков заказчика (.xlsx / PDF) с сохранением % Факт и базы договора при ДС</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-950/70 border border-rose-700/60 text-rose-300 text-[11px] font-bold">⚠️ Конфликт: Автовышка В/П 28м на неделе 14.12 (2 объекта)</span>
+        </div>
+        <div id="demoGanttList" class="space-y-2.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: БФУ И БДДС -->
+    <section id="sec-bfu" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass p-5 rounded-2xl">
+          <h2 class="text-sm font-bold text-white mb-1">💰 Сводный БДДС 2026 (План vs Факт выписки 1С и Остаток ДС)</h2>
+          <p class="text-[11px] text-slate-400 mb-3">Налоговый конструктор 2026: ОСНО • НДС 22% • Прогрессивный НДФЛ 13%–22% • СФР МСП</p>
+          <div class="h-60"><canvas id="demoBddsChart"></canvas></div>
+        </div>
+        <div class="lg:col-span-5 glass p-5 rounded-2xl space-y-2 text-xs">
+          <h2 class="text-sm font-bold text-white mb-2">🧾 Налоги РФ 2026, ФОТ и Платёжный календарь</h2>
+          <div class="flex justify-between py-2 border-b border-slate-800"><span class="text-slate-400">Остаток ДС на счетах</span><b class="mono text-emerald-400">6 420 000 ₽</b></div>
+          <div class="flex justify-between py-2 border-b border-slate-800"><span class="text-slate-400">ФОТ СМР + АУП (брутто, год)</span><b class="mono text-white">18 450 000 ₽</b></div>
+          <div class="flex justify-between py-2 border-b border-slate-800"><span class="text-slate-400">Прогрессивный НДФЛ (13%–15%)</span><b class="mono text-amber-300">2 465 000 ₽</b></div>
+          <div class="flex justify-between py-2 border-b border-slate-800"><span class="text-slate-400">Страховые взносы СФР МСП</span><b class="mono text-rose-300">3 510 000 ₽</b></div>
+          <div class="flex justify-between py-2 border-b border-slate-800"><span class="text-slate-400">Счета «К Оплате» (КЗ)</span><b class="mono text-amber-300">1 280 000 ₽ (4 сч.)</b></div>
+          <div class="flex justify-between py-2"><span class="text-slate-400">Детектор кассового разрыва</span><b class="text-emerald-400">🟢 Запас выше порога</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИИ-ассистент демо -->
+    <div class="glass p-5 rounded-2xl border border-purple-500/40">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="text-sm font-bold text-white">🤖 Корпоративный ИИ-Агент (Демо-контур)</div>
+        <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-700/60">GEMINI 3.5 FLASH</span>
+      </div>
+      <div id="demoAiBox" class="p-3.5 rounded-xl bg-slate-900/90 border border-purple-800/40 text-xs text-slate-200 leading-relaxed">
+        Сводка по ООО «ПромИнжиниринг»: в работе <b>4 объекта</b> на сумму <b>114,5 млн ₽</b>. Выполнение КС-2: <b>68,4 млн ₽</b>, средняя маржа БДР: <b>24,6%</b>. Внимание: зафиксирован конфликт по <b>Автовышке В/П 28м</b> на неделе 14.12 и истекающий допуск на высоту у 1 сотрудника СМР.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const DEMO_OBJECTS = [
+      { code: 'ДМ-201', name: 'Подстанция 110/10 кВ «Северная» (ЭМР + АСУ ТП)', contract: 46500000, ks2: 34200000, tmc: 15800000, fot: 8900000, pct: 74, status: '🟢 В графике' },
+      { code: 'ДМ-204', name: 'Цех прокатки №3 — Модернизация КИПиА и Wi-Fi', contract: 28400000, ks2: 19600000, tmc: 9100000, fot: 5400000, pct: 69, status: '🟡 Риск ТМЦ (-4 дн.)' },
+      { code: 'ДМ-209', name: 'Складской терминал «Логистик-Парк» (Светильники + ЩО)', contract: 21800000, ks2: 11400000, tmc: 6200000, fot: 3100000, pct: 52, status: '🟢 В графике' },
+      { code: 'ДМ-215', name: 'Котельная №2 — Пусконаладка и диспетчеризация', contract: 17800000, ks2: 3200000, tmc: 1850000, fot: 1050000, pct: 18, status: '🔴 Дефицит Автовышки' }
+    ];
+    const DEMO_OTITB = [
+      { tn: 'ТН-101', fio: '101 | Сотрудник СМР-1', role: 'Электромонтажник 5 р.', st: '🟢 Допущен', cls: 'emerald', note: 'Высота: 184 дн. • ЭБ IV гр.' },
+      { tn: 'ТН-108', fio: '108 | Сотрудник СМР-2', role: 'Монтажник КИПиА', st: '🟡 Истекает', cls: 'amber', note: 'Высота: 9 дн. (запланирован экзамен)' },
+      { tn: 'ТН-114', fio: '114 | Сотрудник СМР-3', role: 'Электросварщик НАКС', st: '🟢 Допущен', cls: 'emerald', note: 'НАКС: 210 дн. • Медосмотр ОК' },
+      { tn: 'ТН-122', fio: '122 | Сотрудник СМР-4', role: 'Инженер ПНР', st: '🔴 Просрочен', cls: 'rose', note: 'Медосмотр: -5 дн. (отстранён от площадки)' }
+    ];
+    const DEMO_SUPPLY = [
+      { name: 'Шкаф управления ШУ-АСУ-110 IP54', obj: 'ДМ-201', ost: '2 шт', res: '2 шт', def: '0', st: '🟢 В резерве', cls: 'emerald' },
+      { name: 'Кабель силовой ВВГнг(А)-FRLS 5х16', obj: 'ДМ-204', ost: '420 м', res: '420 м', def: '180 м', st: '🔴 Дефицит (Запрос КП)', cls: 'rose' },
+      { name: 'Точка доступа промышленная Wi-Fi 6 IP67', obj: 'ДМ-204', ost: '14 шт', res: '14 шт', def: '0', st: '🟢 В резерве', cls: 'emerald' },
+      { name: 'Светильник промышленный LED 150W IP66', obj: 'ДМ-209', ost: '65 шт', res: '50 шт', def: '0', st: '🟢 Свободно 15 шт', cls: 'emerald' },
+      { name: 'Частотный преобразователь 37 кВт', obj: 'ДМ-215', ost: '0 шт', res: '0 шт', def: '2 шт', st: '🟡 Счёт на оплате', cls: 'amber' }
+    ];
+    const DEMO_GANTT = [
+      { obj: 'ДМ-201', num: '1.1', name: 'Проектирование и согласование РД', plan: 100, fact: 100, st: '🟢 Завершён' },
+      { obj: 'ДМ-201', num: '1.2', name: 'Поставка шкафов и кабельной продукции', plan: 90, fact: 92, st: '🟢 В графике' },
+      { obj: 'ДМ-204', num: '2.1', name: 'Монтаж трасс и прокладка ВВГнг-FRLS', plan: 75, fact: 64, st: '🟡 Риск (-11%)' },
+      { obj: 'ДМ-215', num: '3.1', name: 'Высотный монтаж датчиков (Автовышка В/П 28м)', plan: 40, fact: 18, st: '🔴 Конфликт техники' }
+    ];
+    const fmtM = v => (v / 1e6).toFixed(1).replace('.', ',') + ' млн ₽';
+    const fmtR = v => Math.round(v).toLocaleString('ru-RU') + ' ₽';
+
+    function switchDemoTab(tab) {
+      ['exec', 'supply', 'prod', 'bfu'].forEach(k => {
+        document.getElementById('sec-' + k).classList.toggle('hidden', k !== tab);
+        const btn = document.getElementById('tab-' + k);
+        btn.className = (k === tab)
+          ? 'px-3 py-1.5 bg-cyan-600 text-white cursor-pointer'
+          : 'px-3 py-1.5 bg-slate-900 text-slate-300 hover:bg-slate-800 cursor-pointer';
+      });
+    }
+
+    function renderAllDemo() {
+      const p = document.getElementById('demoPeriodSelect').value;
+      const mult = p === 'year' ? 1 : (p === 'q4' ? 0.34 : 0.14);
+      const totC = DEMO_OBJECTS.reduce((s, o) => s + o.contract, 0);
+      const totKs2 = DEMO_OBJECTS.reduce((s, o) => s + o.ks2 * mult, 0);
+      const totCost = DEMO_OBJECTS.reduce((s, o) => s + (o.tmc + o.fot) * mult, 0);
+      const margin = totKs2 - totCost;
+      const mPct = totKs2 > 0 ? ((margin / totKs2) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('demoKpiRow').innerHTML = `
+        <div class="glass p-4 rounded-2xl"><div class="text-[11px] text-slate-400">📁 Портфель договоров 📌</div><div class="text-xl font-extrabold text-white mono mt-1">${fmtM(totC)}</div><div class="text-[10px] text-cyan-300 mt-1">4 активных объекта СМР</div></div>
+        <div class="glass p-4 rounded-2xl"><div class="text-[11px] text-slate-400">📈 Выручка КС-2 (без НДС)</div><div class="text-xl font-extrabold text-cyan-300 mono mt-1">${fmtM(totKs2)}</div><div class="text-[10px] text-slate-400 mt-1">Закрыто по актам КС-2/3</div></div>
+        <div class="glass p-4 rounded-2xl"><div class="text-[11px] text-slate-400">💎 Валовая маржа (БДР)</div><div class="text-xl font-extrabold text-emerald-400 mono mt-1">${fmtM(margin)}</div><div class="text-[10px] text-emerald-300 mt-1">Рентабельность: ${mPct}%</div></div>
+        <div class="glass p-4 rounded-2xl"><div class="text-[11px] text-slate-400">💰 Остаток ДС (БДДС)</div><div class="text-xl font-extrabold text-white mono mt-1">6,4 млн ₽</div><div class="text-[10px] text-emerald-300 mt-1">🟢 Кассовых разрывов нет</div></div>
+      `;
+
+      document.getElementById('demoObjectsGrid').innerHTML = DEMO_OBJECTS.map(o => {
+        const ks = o.ks2 * mult, cs = (o.tmc + o.fot) * mult, mg = ks - cs;
+        return `
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <div><span class="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 mono font-bold mr-1.5">[${o.code}]</span><b class="text-white">${o.name}</b></div>
+              <span class="text-[11px] shrink-0">${o.status}</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-2 bg-cyan-500 rounded-full" style="width:${o.pct}%"></div></div>
+            <div class="grid grid-cols-4 gap-2 text-[11px] mono pt-1 border-t border-slate-800">
+              <div><span class="text-slate-400 block text-[10px]">Договор</span><b class="text-white">${fmtM(o.contract)}</b></div>
+              <div><span class="text-slate-400 block text-[10px]">КС-2</span><b class="text-cyan-300">${fmtM(ks)}</b></div>
+              <div><span class="text-slate-400 block text-[10px]">Затраты</span><b class="text-amber-300">${fmtM(cs)}</b></div>
+              <div><span class="text-slate-400 block text-[10px]">Маржа</span><b class="text-emerald-400">${fmtM(mg)}</b></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('demoOtitbList').innerHTML = DEMO_OTITB.map(e => `
+        <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2">
+          <div><b class="text-white">${e.fio}</b> <span class="text-slate-400 text-[10px] block">${e.role} • ${e.note}</span></div>
+          <span class="px-2 py-0.5 rounded bg-${e.cls}-950 text-${e.cls}-300 border border-${e.cls}-800/60 text-[10px] shrink-0">${e.st}</span>
+        </div>`).join('');
+
+      document.getElementById('demoSupplyBody').innerHTML = DEMO_SUPPLY.map(s => `
+        <tr class="hover:bg-slate-900/50">
+          <td class="py-2.5 px-2 font-semibold text-white">${s.name}</td>
+          <td class="py-2.5 px-2 mono text-cyan-300">${s.obj}</td>
+          <td class="py-2.5 px-2 text-right mono">${s.ost}</td>
+          <td class="py-2.5 px-2 text-right mono text-slate-300">${s.res}</td>
+          <td class="py-2.5 px-2 text-right mono ${s.def !== '0' ? 'text-rose-400 font-bold' : 'text-slate-500'}">${s.def}</td>
+          <td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded bg-${s.cls}-950 text-${s.cls}-300 border border-${s.cls}-800/60 text-[10px]">${s.st}</span></td>
+        </tr>`).join('');
+
+      document.getElementById('demoGanttList').innerHTML = DEMO_GANTT.map(g => `
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 mono text-[10px] font-bold mr-1.5">${g.obj} • ${g.num}</span><b class="text-white">${g.name}</b></div>
+            <span class="text-[11px]">${g.st} (План ${g.plan}% / Факт ${g.fact}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-2 ${g.fact < g.plan - 15 ? 'bg-rose-500' : (g.fact < g.plan - 5 ? 'bg-amber-400' : 'bg-emerald-500')} rounded-full" style="width:${g.fact}%"></div></div>
+        </div>`).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllDemo();
+      new Chart(document.getElementById('demoExecChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'],
+          datasets: [
+            { label: 'КС-2 (млн ₽)', data: [3.2,4.1,5.4,4.8,6.2,6.9,5.8,6.4,7.1,6.5,5.9,6.1], backgroundColor: 'rgba(14,165,233,0.75)', borderRadius: 5 },
+            { label: 'Затраты (млн ₽)', data: [2.4,3.1,4.0,3.6,4.7,5.2,4.4,4.8,5.3,4.9,4.5,4.6], backgroundColor: 'rgba(245,158,11,0.7)', borderRadius: 5 },
+            { type: 'line', label: 'Маржа (млн ₽)', data: [0.8,1.0,1.4,1.2,1.5,1.7,1.4,1.6,1.8,1.6,1.4,1.5], borderColor: '#10b981', borderWidth: 2, tension: 0.3 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
+      });
+      new Chart(document.getElementById('demoBddsChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'],
+          datasets: [
+            { label: 'Поступления (млн ₽)', data: [3.8,4.5,5.2,5.0,6.8,7.1,6.0,6.5,7.4,6.9,6.2,7.1], backgroundColor: 'rgba(16,185,129,0.75)', borderRadius: 5 },
+            { label: 'Выбытия (млн ₽)', data: [3.1,3.9,4.4,4.5,5.6,6.1,5.5,5.8,6.2,6.1,5.7,6.0], backgroundColor: 'rgba(244,63,94,0.7)', borderRadius: 5 },
+            { type: 'line', label: 'Остаток ДС (млн ₽)', data: [2.7,3.3,4.1,4.6,5.8,6.8,7.3,8.0,9.2,10.0,10.5,6.4], borderColor: '#38bdf8', borderWidth: 2, tension: 0.3 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
+      });
+    });
+  </script>
+</body>
+</html>

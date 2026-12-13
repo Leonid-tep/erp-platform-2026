@@ -125,6 +125,39 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
 
   <!-- ========================================================================= -->
+  <!-- 🔐 ЭКРАН АВТОРИЗАЦИИ ПО ПЕРСОНАЛЬНОМУ 5-ЗНАЧНОМУ PIN (А2 / RBAC)          -->
+  <!-- ========================================================================= -->
+  <div id="erpPinAuthOverlay" class="fixed inset-0 z-[150] flex items-center justify-center bg-[#060B17]/98 backdrop-blur-xl p-4">
+    <div class="w-full max-w-md rounded-3xl bg-slate-900/95 border border-cyan-500/40 shadow-2xl shadow-cyan-950/50 p-7 space-y-5">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-extrabold text-base shadow-lg shadow-cyan-500/30 font-mono">
+          ERP
+        </div>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Ситуационный центр 2026</div>
+          <h1 class="text-lg font-extrabold text-white leading-tight">Вход в защищённый контур</h1>
+        </div>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Для просмотра данных организации введите ваш персональный <b>5-значный PIN-код</b>. Доступ проверяется в <b>Матрице допусков</b> (право <code>Веб-Дашборды: Вход по PIN</code>).
+      </p>
+      <div class="space-y-2">
+        <label for="erpAuthPinInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Персональный PIN-код (скрытый ввод)</label>
+        <input id="erpAuthPinInput" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="•••••"
+          class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 text-white text-center text-xl tracking-[0.5em] font-mono outline-none transition" />
+      </div>
+      <div id="erpAuthErrorBox" class="hidden p-3 rounded-xl bg-rose-950/70 border border-rose-700/60 text-xs text-rose-200"></div>
+      <button id="erpAuthSubmitBtn" onclick="submitDashboardPinLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-600/30 cursor-pointer transition">
+        🔐 Войти в дашборд
+      </button>
+      <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+        <a href="demo.html" class="text-cyan-400 hover:underline font-semibold">🎬 Открыть публичное Демо ↗</a>
+        <a href="guide.html" target="_blank" rel="noopener" class="text-slate-300 hover:text-white">📖 Руководство</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
   <!-- 1. ВЕРХНИЙ РЯД ПЛАШЕК (1 РУКОВОДИТЕЛЬ + 3 ФУНКЦИОНАЛЬНЫХ ДАШБОРДА)        -->
   <!-- ========================================================================= -->
   <div id="topDispatchBar" class="sticky top-0 z-50 bg-gradient-to-r from-slate-950 via-[#0E172A] to-slate-950 border-b border-brand-border px-4 lg:px-8 py-2.5 shadow-xl shadow-black/40">
@@ -133,39 +166,18 @@
       <!-- Левая группа плашек: 1) Логотип и Организация -> 2) Диспетчерская панель -> 3) Обновлено дата, время -->
       <div class="flex flex-wrap items-center gap-2">
         
-        <!-- ПЛАШКА 1: Логотип и Наименование организации -->
+        <!-- ПЛАШКА 1: Логотип и Наименование организации (без фейкового переключателя чужих компаний — В7) -->
         <div class="relative" id="orgSelectorWrap">
-          <button onclick="toggleOrgDropdown(event)" class="flex items-center gap-3 px-4 py-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-cyan-500/40 text-white transition shadow-md cursor-pointer group">
+          <div class="flex items-center gap-3 px-4 py-2 rounded-xl bg-slate-900/95 border border-cyan-500/40 text-white shadow-md">
             <div id="activeOrgBadge" class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-extrabold text-sm shadow-sm shadow-cyan-500/30 font-mono">
-              QC
+              ERP
             </div>
             <div class="text-left">
-              <div class="text-base sm:text-lg font-extrabold tracking-tight text-white group-hover:text-cyan-300 transition flex items-center gap-1.5">
-                <span id="activeOrgTitle">🏢 ООО «Кью Центр»</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+              <div class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-1.5">
+                <span id="activeOrgTitle">🏢 Защищённый контур</span>
               </div>
+              <div id="activeAuthUserLabel" class="text-[10px] text-cyan-300 font-medium hidden"></div>
             </div>
-          </button>
-          <div id="orgDropdownMenu" class="hidden absolute left-0 mt-2 w-72 bg-slate-900 border border-cyan-700/80 rounded-2xl shadow-2xl p-2 z-50 space-y-1">
-            <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
-              Выбор контура организации
-            </div>
-            <button onclick="selectOrg('🏢 ООО «Кью Центр»')" class="w-full text-left p-2 rounded-xl hover:bg-slate-800 text-xs text-white flex items-center justify-between">
-              <span class="font-bold text-cyan-300">🏢 ООО «Кью Центр»</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">Основной контур</span>
-            </button>
-            <button onclick="selectOrg('🏗️ СМУ Промстрой')" class="w-full text-left p-2 rounded-xl hover:bg-slate-800 text-xs text-white flex items-center justify-between">
-              <span class="font-semibold text-slate-200">🏗️ СМУ Промстрой</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">Генподряд СМР</span>
-            </button>
-            <button onclick="selectOrg('⚡ ООО «МПБ»')" class="w-full text-left p-2 rounded-xl hover:bg-slate-800 text-xs text-white flex items-center justify-between">
-              <span class="font-semibold text-slate-200">⚡ ООО «МПБ»</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">Энергетика</span>
-            </button>
-            <button onclick="selectOrg('🎯 [DEMO] Инжиниринг 2026')" class="w-full text-left p-2 rounded-xl hover:bg-slate-800 text-xs text-white flex items-center justify-between">
-              <span class="font-semibold text-amber-200">🎯 [DEMO] Инжиниринг 2026</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">Демо</span>
-            </button>
           </div>
         </div>
 
@@ -181,12 +193,15 @@
         <div class="flex items-center gap-1.5">
           <button onclick="simulateRefresh()" id="topMainRefreshBtn" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold transition shadow-lg shadow-emerald-600/30 border border-emerald-400 cursor-pointer" title="Запустить немедленную синхронизацию со всеми Google Таблицами">
             <i data-lucide="refresh-cw" id="topRefreshSpinIcon" class="w-3.5 h-3.5"></i>
-            <span class="js-sync-btn-label">🔄 Обновить</span>
+            <span class="js-sync-btn-label">Обновить</span>
           </button>
           <div onclick="promptForAppsScriptUrl()" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-emerald-700/60 text-emerald-300 text-[11px] font-mono-num font-medium cursor-pointer hover:border-emerald-400 transition" title="Нажмите, чтобы ввести или изменить URL Web App агента Google Apps Script">
             <span id="topLiveStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="topUpdatedBadgeText">⏳ Загрузка среза...</span>
+            <span id="topUpdatedBadgeText">🔒 Ожидание входа</span>
           </div>
+          <button onclick="logoutDashboardSession()" id="topLogoutBtn" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-rose-950 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-700/60 text-[11px] font-semibold cursor-pointer transition" title="Завершить сеанс и заблокировать экран">
+            🔒 Выйти
+          </button>
         </div>
 
       </div>
@@ -1045,7 +1060,7 @@
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button onclick="simulateRefresh()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-md shadow-emerald-600/20">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-              <span class="js-sync-btn-label">🔄 Обновить</span>
+              <span class="js-sync-btn-label">Обновить</span>
             </button>
             <button onclick="openRealUrl('warehouseUrl', 'Сводный склад ТМЦ и резервы')" class="px-3 py-1.5 rounded-xl bg-sky-950 hover:bg-sky-900 text-sky-300 border border-sky-700/70 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="database" class="w-3.5 h-3.5"></i>
@@ -1209,7 +1224,7 @@
             </div>
             <button onclick="simulateRefresh()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-600/30 shrink-0 transition">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-              <span class="js-sync-btn-label">🔄 Обновить данные</span>
+              <span class="js-sync-btn-label">Обновить данные</span>
             </button>
           </div>
 
@@ -1596,6 +1611,53 @@
 
       </div>
 
+      <!-- 2.5. ЖИВАЯ РАБОЧАЯ ОБЛАСТЬ КОНТУРА БФУ (В5: ВСТРОЕННЫЕ ВИДЖЕТЫ БДДС, БДР И ФОТ/НАЛОГИ) -->
+      <div id="bfuLiveWorkspace" class="hidden space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5" id="bfuKpiStrip"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 glass-panel p-5 rounded-2xl border border-brand-border">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-bold text-white">💰 БДДС 2026: Поступления, Выбытия и Остаток ДС</h3>
+                <p class="text-[11px] text-slate-400" id="bfuBddsSub">Живой срез 1_Сводный_БДДС + 3_Банковская_Выписка</p>
+              </div>
+              <button onclick="openRealUrl('bddsUrl', 'БДДС и Платёжный календарь 2026')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-[11px] font-semibold cursor-pointer">Открыть БДДС ↗</button>
+            </div>
+            <div class="h-56 relative"><canvas id="bfuBddsMiniChart"></canvas></div>
+          </div>
+          <div class="lg:col-span-5 glass-panel p-5 rounded-2xl border border-brand-border flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-sm font-bold text-white">👥 ФОТ, Прогрессивный НДФЛ и СФР</h3>
+                <button onclick="openRealUrl('payrollUrl', 'Расчеты с персоналом 2026')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-[11px] font-semibold cursor-pointer">Ведомости ↗</button>
+              </div>
+              <div id="bfuFotTaxCard" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-panel p-5 rounded-2xl border border-brand-border">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold text-white">📊 Реестр БДР по объектам (Выручка, М-29, ФОТ, Маржа)</h3>
+            <span class="text-[11px] text-slate-400" id="bfuBdrPeriodNote"></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs min-w-[680px]">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400 text-[11px]">
+                  <th class="py-2 px-2">Объект</th>
+                  <th class="py-2 px-2 text-right">Договор 📌</th>
+                  <th class="py-2 px-2 text-right">КС-2</th>
+                  <th class="py-2 px-2 text-right">ТМЦ (М-29)</th>
+                  <th class="py-2 px-2 text-right">ФОТ + АУП</th>
+                  <th class="py-2 px-2 text-right">Прибыль / Маржа</th>
+                </tr>
+              </thead>
+              <tbody id="bfuBdrTableBody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <!-- 3. ВСТРОЕННЫЙ КОРПОРАТИВНЫЙ ИИ-АГЕНТ ВНУТРИ КАЖДОГО ФУНКЦИОНАЛЬНОГО ДАШБОРДА -->
       <div class="glass-panel p-6 rounded-2xl border border-purple-500/40 bg-gradient-to-r from-[#131D31] via-[#1B1936] to-[#12182E]">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
@@ -1696,7 +1758,7 @@
   </div>
 
   <!-- Всплывающее уведомление -->
-  <div id="mockToast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 border border-cyan-500/60 text-xs text-white shadow-2xl flex items-center gap-2.5">
+  <div id="mockToast" class="fixed top-4 right-4 z-[120] hidden px-4 py-3 rounded-xl bg-slate-900/95 border border-cyan-500/60 text-xs text-white shadow-2xl flex items-center gap-2.5 max-w-sm">
     <i data-lucide="info" class="w-4 h-4 text-cyan-400"></i>
     <span id="mockToastText">Макет дизайна</span>
   </div>
@@ -1704,34 +1766,105 @@
   <script>
     lucide.createIcons();
 
-    // Реальные ссылки комплекта [Q-CENTER] на Google Таблицы и папки Google Диска
+    // А2: Защищённый контейнер ссылок — боевые URL Google Таблиц подгружаются СТРОГО ПОСЛЕ PIN-авторизации!
     const REAL_URLS = {
-      rootDriveUrl: "https://drive.google.com/drive/folders/1lsY66EEPppQilwGTxHvT23i9lBs_1sDz",
-      tasksCenterUrl: "https://docs.google.com/spreadsheets/d/15KX5ZKOmDdO1Vsair-i0GJZUiZMlxbUD00qXkKypGdM/edit",
-      inboxProtocolsFolderUrl: "https://drive.google.com/drive/folders/1QFoZRiohSBcQvqpNTxTpQ2tMjW0qZyD9",
-      reestrUrl: "https://docs.google.com/spreadsheets/d/17dGzC3FqoScg9x4aVEQimzNiiHNafZugj7DaWtRAkyw/edit",
-      planUrl: "https://docs.google.com/spreadsheets/d/1f_NxeUCudaaJjSi7tvltw_3QwS_dqlNnLGP6AGPw1uo/edit",
-      scheduleResourcesUrl: "https://docs.google.com/spreadsheets/d/1oTP7SX94GtMrpS_8H2-Crs8vq2cD3nVCMvTSOYYzEgo/edit",
-      warehouseUrl: "https://docs.google.com/spreadsheets/d/1PPiNfU0t2Q_q-nnwTIaeM7XZku3D7a9jF81uJz3dg2Q/edit#gid=0",
-      tabelUrl: "https://docs.google.com/spreadsheets/d/1LfeYhYMGoonbYQqvtsVlYOrKhFUzIaL7HN50uNvGVyk/edit",
-      payrollUrl: "https://docs.google.com/spreadsheets/d/1pkGsbCan7Wa_khcHzDwxqss_DwUF0JoDP4E1zvyqg7U/edit",
-      aupTabelUrl: "https://docs.google.com/spreadsheets/d/1V2oUaWbYPjYMk07sdffP7nXLTJxwlL7dVOMySFdMXJ8/edit",
-      aupPayrollUrl: "https://docs.google.com/spreadsheets/d/1hOOasTTyZ7IZzqPnjI4d6Qyrce6QqrWpWweCbuWqMuA/edit",
-      staffRegistryUrl: "https://docs.google.com/spreadsheets/d/1-v6ls2nYZTaV512tNN-2aDJxYdD9wY7DWDQur66NhOI/edit",
-      otitbMatrixUrl: "https://docs.google.com/spreadsheets/d/1uyqKUcatz9vxSPATVuXFp7ThbO3eiwP0vhlxmAQFIsg/edit",
-      finRegUrl: "https://docs.google.com/spreadsheets/d/1letjz3x1u8F1cNfskxn43VMPmj8mw1aDBU9LRIYqMZs/edit",
-      securityRbacUrl: "https://docs.google.com/spreadsheets/d/1--lK3vZmpK7ZokXe9eeG2adhuI5w-FpDCCZ-oQlFXHw/edit",
-      arm100Url: "https://docs.google.com/spreadsheets/d/1avOZSjZG84QsMvH1c2OsBbY1loLAvUEEL4txU1PHlEo/edit",
-      arm110Url: "https://docs.google.com/spreadsheets/d/1OxTLuX-m1e26zfwgiu45WvDUPHr-zJ0ePKUWPQjbrqg/edit",
-      arm120Url: "https://docs.google.com/spreadsheets/d/1FRufgguCjEE3iUx_NkYX8C6XXeHsimr2RSNgxG_sSGw/edit",
-      arm130Url: "https://docs.google.com/spreadsheets/d/1bku_Fb-fkOM6eGYc_Jlmfwl2Tchx-uCWd-fwSAE-jdA/edit",
-      arm102Url: "https://docs.google.com/spreadsheets/d/1wsKQKIvIiit07qqgwJeUHo5wPC0lUiU3DaqMzYUPQ58/edit",
-      arm200Url: "https://docs.google.com/spreadsheets/d/1ei3_n6k-p5pd-0j7edWyOJl16l3tJ9DuRm8RUxWfdqQ/edit",
       liveAgentWebAppUrl: "https://script.google.com/macros/s/AKfycbwyuxE7PCGsKC5axNx3AzuEM80zkTZi1KYwgzJnlTvfbkSXVIrytY8Dtl6mIhh5QOXlvg/exec",
-      passportIdUrl: "https://docs.google.com/spreadsheets/d/1U0DJspLYCnzwlJ4f5Aud5If3dY12CEARWdOCJi1gB5I/edit",
-      yandexDiskStaffUrl: "https://disk.yandex.ru/d/milQ0KdmoLg57A"
+      guideUrl: "guide.html",
+      guidePdfUrl: "guide_2026.pdf"
     };
     window.REAL_URLS = REAL_URLS;
+
+    function pluralRu_(n, f1, f2, f5) {
+      const a = Math.abs(Number(n) || 0) % 100;
+      const b = a % 10;
+      if (a > 10 && a < 20) return f5;
+      if (b > 1 && b < 5) return f2;
+      if (b === 1) return f1;
+      return f5;
+    }
+
+    function safeStageNum_(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '•';
+      if (/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+[A-Z][a-z]{2}\s+\d{2}\s+\d{4}/.test(s)) {
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) return d.getDate() + '.' + (d.getMonth() + 1);
+      }
+      const m = s.match(/^0?(\d{1,2})\.0?(\d{1,2})\.202\d$/);
+      if (m) return m[1] + '.' + m[2];
+      return s;
+    }
+
+    function getAuthSession_() {
+      try {
+        const raw = sessionStorage.getItem('erp_dashboard_pin_session_v1');
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.ts && (Date.now() - parsed.ts) < 12 * 3600 * 1000) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    function showAuthOverlay_(errMsg) {
+      const ov = document.getElementById('erpPinAuthOverlay');
+      if (ov) ov.classList.remove('hidden');
+      const eb = document.getElementById('erpAuthErrorBox');
+      if (eb) {
+        if (errMsg) { eb.innerText = errMsg; eb.classList.remove('hidden'); }
+        else { eb.classList.add('hidden'); }
+      }
+      const inp = document.getElementById('erpAuthPinInput');
+      if (inp) setTimeout(() => inp.focus(), 60);
+    }
+
+    function hideAuthOverlay_(userObj) {
+      const ov = document.getElementById('erpPinAuthOverlay');
+      if (ov) ov.classList.add('hidden');
+      const uLbl = document.getElementById('activeAuthUserLabel');
+      if (uLbl && userObj && userObj.fio) {
+        uLbl.innerText = '👤 ' + userObj.fio + (userObj.pos ? (' • ' + userObj.pos) : '');
+        uLbl.classList.remove('hidden');
+      }
+      const lBtn = document.getElementById('topLogoutBtn');
+      if (lBtn) { lBtn.classList.remove('hidden'); lBtn.classList.add('flex'); }
+      if (userObj && Array.isArray(userObj.allowedDashboards) && userObj.allowedDashboards.length > 0) {
+        window.currentUser = {
+          name: userObj.fio || 'Сотрудник',
+          role: userObj.pos || '',
+          allowedDashboards: userObj.allowedDashboards
+        };
+      }
+    }
+
+    function logoutDashboardSession() {
+      try { sessionStorage.removeItem('erp_dashboard_pin_session_v1'); } catch (e) {}
+      window._liveDashboardData = null;
+      const inp = document.getElementById('erpAuthPinInput');
+      if (inp) inp.value = '';
+      showAuthOverlay_('Сеанс завершён. Введите персональный PIN для повторного входа.');
+    }
+
+    async function submitDashboardPinLogin() {
+      const inp = document.getElementById('erpAuthPinInput');
+      const btn = document.getElementById('erpAuthSubmitBtn');
+      const eb = document.getElementById('erpAuthErrorBox');
+      const pin = String(inp ? inp.value : '').replace(/\s+/g, '').trim();
+      if (!/^\d{4,6}$/.test(pin)) {
+        if (eb) { eb.innerText = 'Введите корректный 5-значный PIN-код.'; eb.classList.remove('hidden'); }
+        return;
+      }
+      if (eb) eb.classList.add('hidden');
+      if (btn) { btn.disabled = true; btn.innerText = '⏳ Проверка PIN и Матрицы допусков...'; }
+      try {
+        sessionStorage.setItem('erp_dashboard_pin_session_v1', JSON.stringify({ pin: pin, ts: Date.now() }));
+        const ok = await triggerLiveSync('open', true);
+        if (!ok) {
+          sessionStorage.removeItem('erp_dashboard_pin_session_v1');
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = '🔐 Войти в дашборд'; }
+      }
+    }
 
     function scrollProductionCards(direction) {
       const container = document.getElementById("productionObjectCardsGrid");
@@ -1747,28 +1880,6 @@
         keyOrUrl = "https://script.google.com/macros/s/AKfycbxHUkaMpHu1mipjoEZQpbRfo9C1L4SCkRPi0C1C3-R3yvVxUwCrnDCSDKd6FGmHVvU/exec?mode=folder_gate&client=Q-CENTER" + (objC ? ("&obj=" + encodeURIComponent(objC)) : "");
       }
       let targetUrl = REAL_URLS[keyOrUrl] || keyOrUrl;
-      if (typeof targetUrl === "string") {
-        const REPLACEMENTS = {
-          "1PPiNfU0t2Q_q-nnwTIaeM7XZku3D7a9jF81uJz3dg2Q": "1PPiNfU0t2Q_q-nnwTIaeM7XZku3D7a9jF81uJz3dg2Q",
-          "1PPiNfU0t2Q_q-nnwTIaeM7XZku3D7a9jF81uJz3dg2Q": "1PPiNfU0t2Q_q-nnwTIaeM7XZku3D7a9jF81uJz3dg2Q",
-          "14vgTgqCFy-cjdS0OVuIsTwDo7flxUPn9wmem1kLyjQE": "1PPiNfU0t2Q_q-nnwTIaeM7XZku3D7a9jF81uJz3dg2Q",
-          "17dGzC3FqoScg9x4aVEQimzNiiHNafZugj7DaWtRAkyw": "17dGzC3FqoScg9x4aVEQimzNiiHNafZugj7DaWtRAkyw",
-          "1khFEBe-oy9IvSF8CR1n_Jm9MPoHqoYtV8uBRfmVdxRk": "17dGzC3FqoScg9x4aVEQimzNiiHNafZugj7DaWtRAkyw",
-          "1letjz3x1u8F1cNfskxn43VMPmj8mw1aDBU9LRIYqMZs": "1letjz3x1u8F1cNfskxn43VMPmj8mw1aDBU9LRIYqMZs",
-          "1letjz3x1u8F1cNfskxn43VMPmj8mw1aDBU9LRIYqMZs": "1letjz3x1u8F1cNfskxn43VMPmj8mw1aDBU9LRIYqMZs",
-          "1Yc3AX-zvMZPfothhjZor2d6GnhwLASc7i9ryATehhcs": "1letjz3x1u8F1cNfskxn43VMPmj8mw1aDBU9LRIYqMZs",
-          "1f_NxeUCudaaJjSi7tvltw_3QwS_dqlNnLGP6AGPw1uo": "1f_NxeUCudaaJjSi7tvltw_3QwS_dqlNnLGP6AGPw1uo",
-          "1f_NxeUCudaaJjSi7tvltw_3QwS_dqlNnLGP6AGPw1uo": "1f_NxeUCudaaJjSi7tvltw_3QwS_dqlNnLGP6AGPw1uo",
-          "1uema6Gd_h0z8AoV2vUaHOZikUrvEuCWoao7j6Kp85Y4": "1f_NxeUCudaaJjSi7tvltw_3QwS_dqlNnLGP6AGPw1uo",
-          "1--lK3vZmpK7ZokXe9eeG2adhuI5w-FpDCCZ-oQlFXHw": "1--lK3vZmpK7ZokXe9eeG2adhuI5w-FpDCCZ-oQlFXHw",
-          "1lsY66EEPppQilwGTxHvT23i9lBs_1sDz": "1lsY66EEPppQilwGTxHvT23i9lBs_1sDz",
-          "1wMzOSkem2x8vkh3d0B7PWaaXb1HlXVaG": "1lsY66EEPppQilwGTxHvT23i9lBs_1sDz",
-          "17mpL92kfqYv8yDEiMN5kGYIC2q_RztN_": "1lsY66EEPppQilwGTxHvT23i9lBs_1sDz"
-        };
-        for (const [oldId, newId] of Object.entries(REPLACEMENTS)) {
-          if (targetUrl.includes(oldId)) targetUrl = targetUrl.replace(oldId, newId);
-        }
-      }
       if (targetUrl && targetUrl.startsWith('http')) {
         window.open(targetUrl, '_blank', 'noopener');
         showMockToast('Открыто: ' + (label || targetUrl));
@@ -1932,7 +2043,8 @@
 
       const cardsHtml = objects.map(liveObj => {
         const code = String(liveObj.code);
-        const name = liveObj.name ? `[${code}] ${liveObj.name}` : `Объект [${code}]`;
+        const cleanName = String(liveObj.name || '').replace(new RegExp('^\\[' + code.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\]\\s*', 'i'), '').trim();
+        const name = cleanName || `Объект ${code}`;
         const sl = sliceObjectByPeriod(liveObj, ctx);
         const contract = sl.contract;
         const factKs2 = sl.factKs2;
@@ -2298,17 +2410,29 @@
       const otitbEmps = otitbExec.employees || [];
       const payrollEmpRows = pcExec.employeePayrollRows || [];
       if (execStaffTbody) {
+        const normKeyExec_ = s => String(s || '').trim().toLowerCase().replace(/th-/g, 'тн-').replace(/[abcehkmoptxy]/g, c => ({a:'а',b:'в',c:'с',e:'е',h:'н',k:'к',m:'м',o:'о',p:'р',t:'т',x:'х',y:'у'})[c] || c);
         const otitbByKey = {};
         otitbEmps.forEach(o => {
-          const kFio = String(o.fio || '').trim().toLowerCase();
+          const kFio = normKeyExec_(o.fio);
           const kTn = String(o.tabNo || '').replace(/[^\d]/g, '');
           if (kFio) otitbByKey[kFio] = o;
           if (kTn) otitbByKey[kTn] = o;
         });
 
+        const resolveOtStatus_ = (otObj, isAupFlag) => {
+          if (isAupFlag && !otObj) return { cls: 'purple', label: 'АУП' };
+          if (!otObj) return { cls: 'slate', label: 'Нет данных' };
+          const sc = String(otObj.statusClass || '').toLowerCase();
+          const st = String(otObj.statusText || '').toLowerCase();
+          if (sc === 'rose' || st.includes('просроч') || otObj.overallStatus === 'expired') return { cls: 'rose', label: '🔴 Просрочен' };
+          if (sc === 'amber' || st.includes('истек') || otObj.overallStatus === 'expiring') return { cls: 'amber', label: '🟡 Истекает' };
+          if (sc === 'emerald' || st.includes('допущ') || otObj.overallStatus === 'ok') return { cls: 'emerald', label: '🟢 Допущен' };
+          return { cls: 'slate', label: otObj.statusText || '⚪ Нет данных' };
+        };
+
         const mergedRows = payrollEmpRows.length > 0
           ? payrollEmpRows.map(p => {
-              const kFio = String(p.fio || '').trim().toLowerCase();
+              const kFio = normKeyExec_(p.fio);
               const kTn = String(p.tabNo || '').replace(/[^\d]/g, '');
               const ot = otitbByKey[kFio] || (kTn ? otitbByKey[kTn] : null);
               const empHrs = Array.isArray(p.hoursMonthly)
@@ -2317,6 +2441,7 @@
               const empAcc = Array.isArray(p.accruedMonthly)
                 ? sumPeriodArr_(p.accruedMonthly, pCtx.months, p.accrued, pCtx.isFullYear)
                 : (Number(p.accrued) || 0);
+              const stResolved = resolveOtStatus_(ot, p.category === 'АУП');
               return {
                 fio: p.fio,
                 role: p.role || (p.category === 'АУП' ? 'АУП' : 'Производство'),
@@ -2325,20 +2450,23 @@
                 hours: empHrs,
                 accrued: empAcc,
                 month: pCtx.shortLabel,
-                overallStatus: ot ? ot.overallStatus : (p.category === 'АУП' ? 'aup' : 'ok'),
-                otitbUrl: (ot && ot.otitbUrl) || 'payrollUrl'
+                stCls: stResolved.cls,
+                stLabel: stResolved.label,
+                otitbUrl: (ot && (ot.tkUrl || ot.otitbUrl)) || 'otitbMatrixUrl'
               };
             })
-          : otitbEmps.map(e => ({
-              fio: e.fio, role: e.role || 'Производство', tabNo: e.tabNo || 'СМР', category: 'СМР',
-              hours: 0, accrued: 0, month: pCtx.shortLabel, overallStatus: e.overallStatus || 'ok', otitbUrl: e.otitbUrl || 'otitbMatrixUrl'
-            }));
+          : otitbEmps.map(e => {
+              const stResolved = resolveOtStatus_(e, false);
+              return {
+                fio: e.fio, role: e.role || 'Производство', tabNo: e.tabNo || 'СМР', category: 'СМР',
+                hours: 0, accrued: 0, month: pCtx.shortLabel, stCls: stResolved.cls, stLabel: stResolved.label, otitbUrl: e.tkUrl || e.otitbUrl || 'otitbMatrixUrl'
+              };
+            });
 
         if (mergedRows.length > 0) {
           execStaffTbody.innerHTML = mergedRows.slice(0, 12).map(e => {
-            const isAup = e.overallStatus === 'aup' || e.category === 'АУП';
-            const stCls = isAup ? 'purple' : (e.overallStatus === 'expired' ? 'rose' : (e.overallStatus === 'expiring' ? 'amber' : 'emerald'));
-            const stLabel = isAup ? 'АУП' : (e.overallStatus === 'expired' ? 'Просрочен' : (e.overallStatus === 'expiring' ? 'Истекает' : 'Норма'));
+            const stCls = e.stCls || 'emerald';
+            const stLabel = e.stLabel || '🟢 Допущен';
             const hrsLabel = e.hours > 0 ? `${e.hours} ч.` : '0 ч.';
             const accLabel = e.accrued > 0 ? formatRub(e.accrued) : '0 ₽';
             return `
@@ -2347,7 +2475,7 @@
                 <td class="py-2.5 px-2 text-cyan-300 font-mono-num">${e.tabNo || 'СМР'}</td>
                 <td class="py-2.5 px-2 text-center font-mono-num text-white">${hrsLabel}</td>
                 <td class="py-2.5 px-2 text-right font-mono-num text-emerald-300 font-semibold">${accLabel}</td>
-                <td class="py-2.5 px-3 text-center"><span class="px-1.5 py-0.5 rounded bg-${stCls}-950 text-${stCls}-400 border border-${stCls}-800/50 text-[10px]">${stLabel}</span></td>
+                <td class="py-2.5 px-3 text-center"><span class="px-1.5 py-0.5 rounded bg-${stCls}-950 text-${stCls}-400 border border-${stCls}-800/50 text-[10px] whitespace-nowrap">${stLabel}</span></td>
               </tr>
             `;
           }).join('');
@@ -2559,14 +2687,17 @@
         const qsParams = new URLSearchParams(window.location.search);
         const activeClient = (qsParams.get('client') || 'Q-CENTER').trim().toUpperCase();
         const activeKey = (qsParams.get('k') || '').trim();
+        const authSess = getAuthSession_();
+        const activePin = (authSess && authSess.pin) ? String(authSess.pin).trim() : '';
         const clientQuery = (activeClient && activeClient !== 'Q-CENTER') ? `&client=${encodeURIComponent(activeClient)}` : '';
         const keyQuery = activeKey ? `&k=${encodeURIComponent(activeKey)}` : '';
+        const pinQuery = activePin ? `&pin=${encodeURIComponent(activePin)}` : '';
         const extraQuery = Object.keys(extraParams || {})
           .filter(k => extraParams[k] !== undefined && extraParams[k] !== null && extraParams[k] !== '')
           .map(k => `&${encodeURIComponent(k)}=${encodeURIComponent(extraParams[k])}`)
           .join('');
         const sep = url.includes('?') ? '&' : '?';
-        script.src = `${url}${sep}callback=${callbackName}${clientQuery}${keyQuery}${extraQuery}&t=${Date.now()}`;
+        script.src = `${url}${sep}callback=${callbackName}${clientQuery}${keyQuery}${pinQuery}${extraQuery}&t=${Date.now()}`;
         script.onerror = function(err) {
           cleanup();
           reject(err);
@@ -2587,10 +2718,11 @@
         clearTimeout(window._syncResetTimer);
       }
 
-      // Состояние 1: «Синхронизирую...»
+      // Состояние 1: «Синхронизирую...» (без двойной иконки — В6)
       if (icon) icon.classList.add('animate-spin');
-      btnLabels.forEach(el => { el.innerText = '⏳ Синхронизирую...'; });
+      btnLabels.forEach(el => { el.innerText = 'Синхронизирую...'; });
       if (mainBtn) {
+        mainBtn.disabled = true;
         mainBtn.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-bold transition shadow-lg shadow-amber-600/30 border border-amber-400 cursor-wait';
       }
 
@@ -2601,92 +2733,71 @@
         }
       });
 
-      const activeClientTag = (new URLSearchParams(window.location.search).get('client') || 'Q-CENTER').trim().toUpperCase();
-      const cacheKeyClient = (activeClientTag === 'Q-CENTER') ? 'qcenter_last_synced_payload_v2' : ('qcenter_last_synced_payload_v2_' + activeClientTag);
-
-      if (triggerType === 'open') {
-        try {
-          const cachedRaw = localStorage.getItem(cacheKeyClient);
-          if (cachedRaw) {
-            const cachedObj = JSON.parse(cachedRaw);
-            if (cachedObj && (cachedObj.company || cachedObj.objects)) {
-              applyLiveDashboardPayload(cachedObj, 'cache');
-              const cTs = (cachedObj.syncMeta && cachedObj.syncMeta.syncedAt) || (cachedObj.company && cachedObj.company.lastSync) || '';
-              const tb = document.getElementById('topUpdatedBadgeText');
-              if (tb && cTs) tb.innerText = '⚡ Кэш: ' + cTs;
-            }
-          }
-        } catch (eCache) {}
+      const qsAuth = new URLSearchParams(window.location.search);
+      const hasUrlKey = !!(qsAuth.get('k') || '').trim();
+      const hasPinSession = !!getAuthSession_();
+      if (!hasUrlKey && !hasPinSession) {
+        if (icon) icon.classList.remove('animate-spin');
+        if (mainBtn) {
+          mainBtn.disabled = false;
+          mainBtn.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold transition shadow-lg shadow-emerald-600/30 border border-emerald-400 cursor-pointer';
+        }
+        btnLabels.forEach(el => { el.innerText = 'Обновить'; });
+        showAuthOverlay_();
+        return false;
       }
+
+      const activeClientTag = (qsAuth.get('client') || 'Q-CENTER').trim().toUpperCase();
+      const cacheKeyClient = (activeClientTag === 'Q-CENTER') ? 'qcenter_last_synced_payload_v2' : ('qcenter_last_synced_payload_v2_' + activeClientTag);
 
       const savedAppsScriptUrl = localStorage.getItem('qcenter_apps_script_url') || (window.REAL_URLS && window.REAL_URLS.liveAgentWebAppUrl) || '';
       let syncedData = null;
-
-      // На file:/// или для script.google.com сразу используем JSONP:
-      // trigger=open → мгновенный серверный кэш (1–2 сек); trigger=manual → принудительный живой пересчёт (force=1)
-      if (savedAppsScriptUrl && (window.location.protocol === 'file:' || savedAppsScriptUrl.includes('script.google.com'))) {
-        try {
-          const reqOpts = (triggerType === 'manual' || triggerType === 'daily_0400')
-            ? { trigger: triggerType, force: '1' }
-            : { trigger: 'open' };
-          const jsonpFast = await fetchJsonp(savedAppsScriptUrl, 90000, reqOpts);
-          if (jsonpFast && jsonpFast.ok === false && jsonpFast.error) {
-            const topBadgeErr = document.getElementById('topUpdatedBadgeText');
-            if (topBadgeErr) topBadgeErr.innerText = '⛔ ' + String(jsonpFast.error).slice(0, 60);
-            showMockToast('⛔ ' + jsonpFast.error);
-            if (icon) icon.classList.remove('animate-spin');
-            btnLabels.forEach(el => { el.innerText = '🔄 Обновить данные'; });
-            return;
-          }
-          if (jsonpFast && (jsonpFast.ok || jsonpFast.company || jsonpFast.tenants || jsonpFast.objects)) {
-            syncedData = jsonpFast;
-          }
-        } catch (jsonpErrFast) {
-          console.warn('JSONP запрос к Web App завершился с ошибкой:', jsonpErrFast);
-        }
-      }
-
-      if (!syncedData) {
-        const endpoints = [];
-        if (savedAppsScriptUrl && !savedAppsScriptUrl.includes('script.google.com')) {
-          const sep = savedAppsScriptUrl.includes('?') ? '&' : '?';
-          endpoints.push(`${savedAppsScriptUrl}${sep}trigger=${encodeURIComponent(triggerType)}&t=${Date.now()}`);
-        }
-        if (window.location.protocol !== 'file:') {
-          endpoints.push(`/api/sync?contour=supply&trigger=${encodeURIComponent(triggerType)}&t=${Date.now()}`);
-          endpoints.push(`http://127.0.0.1:8090/api/sync?contour=supply&trigger=${encodeURIComponent(triggerType)}&t=${Date.now()}`);
-        }
-        for (const url of endpoints) {
-          try {
-            const resp = await fetch(url);
-            if (resp.ok) {
-              const parsed = await resp.json();
-              if (parsed && (parsed.ok || parsed.company || parsed.tenants || parsed.objects)) {
-                syncedData = parsed;
-                break;
-              }
-            }
-          } catch (e) {}
-        }
-      }
+      let authFailed = false;
 
       try {
+        if (savedAppsScriptUrl && (window.location.protocol === 'file:' || savedAppsScriptUrl.includes('script.google.com'))) {
+          try {
+            const reqOpts = (triggerType === 'manual' || triggerType === 'daily_0400')
+              ? { trigger: triggerType, force: '1' }
+              : { trigger: 'open' };
+            const jsonpFast = await fetchJsonp(savedAppsScriptUrl, 35000, reqOpts);
+            if (jsonpFast && jsonpFast.authRequired) {
+              authFailed = true;
+              showAuthOverlay_(jsonpFast.error || 'Требуется авторизация по персональному PIN-коду.');
+              return false;
+            }
+            if (jsonpFast && jsonpFast.ok === false && jsonpFast.error) {
+              const topBadgeErr = document.getElementById('topUpdatedBadgeText');
+              if (topBadgeErr) topBadgeErr.innerText = '⛔ ' + String(jsonpFast.error).slice(0, 60);
+              showMockToast('⛔ ' + jsonpFast.error);
+              return false;
+            }
+            if (jsonpFast && (jsonpFast.ok || jsonpFast.company || jsonpFast.tenants || jsonpFast.objects)) {
+              syncedData = jsonpFast;
+            }
+          } catch (jsonpErrFast) {
+            console.warn('JSONP запрос к Web App завершился с ошибкой:', jsonpErrFast);
+          }
+        }
+
         if (syncedData && (syncedData.company || syncedData.tenants || syncedData.objects)) {
-          try { localStorage.setItem(cacheKeyClient, JSON.stringify(syncedData)); } catch (eLs) {}
-          // Мультиклиентская подмена ссылок таблиц и названия компании (если открыт ?client=CODE)
+          hideAuthOverlay_(syncedData.authUser || { fio: 'Авторизованный пользователь', pos: '' });
           if (syncedData.company && window.REAL_URLS) {
             const c = syncedData.company;
-            ['reestrUrl','planUrl','scheduleResourcesUrl','finRegisterUrl','tabelUrl','payrollUrl','otitbUrl','staffUrl','corrUrl','warehouseUrl','yandexDiskUrl'].forEach(k => {
+            ['reestrUrl','planUrl','scheduleResourcesUrl','finRegisterUrl','finRegUrl','tabelUrl','payrollUrl','aupPayrollUrl','aupTabelUrl','otitbUrl','otitbMatrixUrl','staffUrl','staffRegistryUrl','corrUrl','tasksCenterUrl','warehouseUrl','bddsUrl','bdrSummaryUrl','rbacUrl','securityRbacUrl','yandexDiskUrl'].forEach(k => {
               if (c[k]) window.REAL_URLS[k] = c[k];
             });
-            if (c.name && activeClientTag !== 'Q-CENTER') {
+            if (c.otitbUrl) window.REAL_URLS.otitbMatrixUrl = c.otitbUrl;
+            if (c.finRegisterUrl) window.REAL_URLS.finRegUrl = c.finRegisterUrl;
+            if (c.staffUrl) window.REAL_URLS.staffRegistryUrl = c.staffUrl;
+            if (c.corrUrl && !window.REAL_URLS.tasksCenterUrl) window.REAL_URLS.tasksCenterUrl = c.corrUrl;
+            if (c.rbacUrl) window.REAL_URLS.securityRbacUrl = c.rbacUrl;
+            if (c.name) {
               document.title = c.name + ' • Ситуационный Центр 2026';
               const orgTitleEl = document.getElementById('activeOrgTitle');
               if (orgTitleEl) orgTitleEl.textContent = '🏢 ' + c.name;
               const orgBadgeEl = document.getElementById('activeOrgBadge');
-              if (orgBadgeEl) orgBadgeEl.textContent = activeClientTag.slice(0, 2);
-              const supTitleEl = document.querySelector('#qcSupportModal h3');
-              if (supTitleEl) supTitleEl.innerHTML = '<span>🆘</span> Техподдержка платформы ' + activeClientTag;
+              if (orgBadgeEl) orgBadgeEl.textContent = (c.clientTag || activeClientTag).slice(0, 2);
             }
           }
           applyLiveDashboardPayload(syncedData, triggerType);
@@ -2706,49 +2817,32 @@
             }
           });
           if (showNotification) {
-            const trigRu = triggerType === 'open' ? 'при открытии' : (triggerType === 'daily_0700' ? 'авто-триггер 07:00' : 'вручную');
+            const trigRu = triggerType === 'open' ? 'при входе' : (triggerType === 'daily_0700' ? 'авто-триггер 07:00' : 'вручную');
             showMockToast(`✅ Синхронизировано с Google Таблицами (${trigRu} • ${syncTs})`);
           }
+          return true;
         } else {
-          // Не затираем свежий кэш localStorage устаревшим live_supply_data.json при сетевом таймауте!
-          const hasLiveCache = !!(window._liveDashboardData && (window._liveDashboardData.objects || window._liveDashboardData.supplyContour));
-          if (!hasLiveCache) {
-            await loadLiveDashboardData(showNotification);
-          }
-          const cacheTs = (window._liveDashboardData && window._liveDashboardData.syncMeta && window._liveDashboardData.syncMeta.syncedAt) || 'кэш';
-          const topBadge = document.getElementById('topUpdatedBadgeText');
-          const topDot = document.getElementById('topLiveStatusDot');
-          if (topBadge) {
-            topBadge.innerText = hasLiveCache ? ('⚡ Кэш: ' + cacheTs) : 'Локальный снимок (Автономно)';
-          }
-          if (topDot) {
-            topDot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          }
-          [statusPill, prodPill].forEach(p => {
-            if (p) {
-              p.innerText = hasLiveCache ? ('⚡ КЭШ (' + cacheTs + ')') : '⚠️ ОФФЛАЙН';
-              p.className = 'px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-700/60 text-[10px] font-mono-num font-bold';
-            }
-          });
           if (showNotification) {
-            showMockToast(hasLiveCache ? '⏳ Сервер не успел ответить, показаны последние сохранённые данные. Нажмите «Обновить» ещё раз.' : '⚠️ Нет связи с облачным агентом. Нажмите «Обновить» через пару секунд.');
+            showMockToast('⚠️ Сервер не ответил вовремя. Повторите попытку через 3 секунды.');
           }
+          return false;
         }
       } finally {
-        // Состояние 2: «Синхронизировано»
+        // Гарантированный сброс кнопки (В6 — никогда не залипает!)
         if (icon) icon.classList.remove('animate-spin');
-        btnLabels.forEach(el => { el.innerText = '✅ Синхронизировано'; });
         if (mainBtn) {
-          mainBtn.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500 text-white text-xs font-bold transition shadow-lg shadow-emerald-500/40 border border-emerald-300 cursor-pointer';
+          mainBtn.disabled = false;
+          mainBtn.className = authFailed
+            ? 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold transition shadow-lg shadow-emerald-600/30 border border-emerald-400 cursor-pointer'
+            : 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500 text-white text-xs font-bold transition shadow-lg shadow-emerald-500/40 border border-emerald-300 cursor-pointer';
         }
-
-        // Состояние 3: Через 2 секунды возвращаем «🔄 Обновить»
+        btnLabels.forEach(el => { el.innerText = authFailed ? 'Обновить' : 'Готово'; });
         window._syncResetTimer = setTimeout(() => {
-          btnLabels.forEach(el => { el.innerText = '🔄 Обновить'; });
+          btnLabels.forEach(el => { el.innerText = 'Обновить'; });
           if (mainBtn) {
             mainBtn.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold transition shadow-lg shadow-emerald-600/30 border border-emerald-400 cursor-pointer';
           }
-        }, 2000);
+        }, 1800);
       }
     }
 
@@ -3531,7 +3625,7 @@
               <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 hover:border-cyan-500/40 transition">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div class="flex items-center gap-1.5 min-w-0">
-                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono-num text-[10px] font-bold shrink-0">${s.num || '•'}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono-num text-[10px] font-bold shrink-0">${safeStageNum_(s.num)}</span>
                     <span class="font-semibold text-white truncate" title="${s.name}">${s.name}</span>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">${dsBadge}<span class="px-2 py-0.5 rounded border text-[10px] font-semibold ${stCls}">${s.status || 'В графике'}</span></div>
@@ -3743,7 +3837,7 @@
             docIncoming: o.docIncoming || "0 накладных",
             docSpecs: o.docSpecs || (totalItems > 0 ? ("Спецификация загружена (" + totalItems + " поз.)") : "Ожидает загрузки"),
             docKs2: o.docKs2 || "0 актов",
-            planDeepLink: (o.planDeepLink && o.planDeepLink.includes('1f_NxeUCudaaJjSi7tvltw_3QwS_dqlNnLGP6AGPw1uo')) ? o.planDeepLink : REAL_URLS.planUrl,
+            planDeepLink: o.planDeepLink || REAL_URLS.planUrl,
             folderUrl: devFolderUrl,
             bdrUrl: bdrLink,
             planUrl: o.planDeepLink || REAL_URLS.planUrl,
@@ -3941,7 +4035,7 @@
                 <div class="flex flex-wrap items-center justify-end gap-1">
                   <button onclick="openObjectHistoryModal('${o.code}')" class="px-2 py-1 rounded bg-purple-950 hover:bg-purple-900 text-purple-300 border border-purple-800 text-[11px] font-semibold cursor-pointer transition" title="Открыть сквозной график объекта СМР/ПНР и ТМЦ (План и Факт)">📜 История ↗</button>
                   <button onclick="openRealUrl('${o.folderUrl}', 'Папка объекта [${o.code}] ${o.name}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-[11px] font-semibold cursor-pointer" title="Открыть папки объекта по PIN">📁 Папка ↗</button>
-                  <button onclick="openRealUrl('${(o.planDeepLink && o.planDeepLink.includes('1f_NxeUCudaaJjSi7tvltw_3QwS_dqlNnLGP6AGPw1uo')) ? o.planDeepLink : REAL_URLS.planUrl}', 'Строка объекта [${o.code}] в Производственном плане 2026')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] font-semibold cursor-pointer">📅 План ↗</button>
+                  <button onclick="openRealUrl('${o.planDeepLink || REAL_URLS.planUrl}', 'Строка объекта [${o.code}] в Производственном плане 2026')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] font-semibold cursor-pointer">📅 План ↗</button>
                   <button onclick="openRealUrl('${o.armUrl}', 'АРМ комплектации и М-29 [${o.code}]')" class="px-2 py-1 rounded bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-800 text-[11px] font-semibold cursor-pointer">📦 АРМ/М-29 ↗</button>
                 </div>
               </td>
@@ -4263,11 +4357,16 @@
         }
         if (supplyLiveWs) supplyLiveWs.classList.toggle('hidden', key !== 'supply');
         if (prodLiveWs) prodLiveWs.classList.toggle('hidden', key !== 'production');
+        const bfuLiveWs = document.getElementById('bfuLiveWorkspace');
+        if (bfuLiveWs) bfuLiveWs.classList.toggle('hidden', key !== 'bfu');
         if (key === 'supply') {
           try { renderSupplyContourLive(); } catch (eSup) { console.error('renderSupplyContourLive error:', eSup); }
         }
         if (key === 'production') {
           try { renderProductionContourLive(); } catch (ePrd) { console.error('renderProductionContourLive error:', ePrd); }
+        }
+        if (key === 'bfu') {
+          try { renderBfuContourLive(); } catch (eBfu) { console.error('renderBfuContourLive error:', eBfu); }
         }
         document.getElementById('funcAiTitle').innerText = cfg.aiTitle;
         document.getElementById('funcAiPromptBox').innerHTML = cfg.aiPrompt;
@@ -4337,6 +4436,118 @@
       }
     }
 
+    function renderBfuContourLive() {
+      const d = window._liveDashboardData || {};
+      const bdds = d.bddsContour || {};
+      const pc = d.productionContour || {};
+      const objs = d.objects || [];
+      const pCtx = getActivePeriodContext(d);
+      const pPay = slicePayrollByPeriod(pc.payrollSummary || {}, pCtx);
+
+      // 1. KPI плашки БФУ
+      const kpiEl = document.getElementById('bfuKpiStrip');
+      if (kpiEl) {
+        const cashBal = Number(bdds.endingBalance) || 0;
+        const kzVal = Number(bdds.kzUnpaid) || 0;
+        const dzVal = Number(bdds.dzTotal) || 0;
+        const gapCnt = Number(bdds.cashGapCount) || 0;
+        const taxLabel = (bdds.taxRegime || 'ОСНО') + (bdds.vatRate ? (' • НДС ' + bdds.vatRate) : '');
+        kpiEl.innerHTML = `
+          <div class="glass-panel p-4 rounded-2xl border border-brand-border">
+            <div class="text-[11px] text-slate-400">💰 Остаток ДС (БДДС)</div>
+            <div class="text-lg font-extrabold font-mono-num mt-1 ${cashBal < 0 ? 'text-rose-400' : 'text-emerald-400'}">${formatRub(cashBal)}</div>
+            <div class="text-[10px] text-slate-400 mt-1">${taxLabel}</div>
+          </div>
+          <div class="glass-panel p-4 rounded-2xl border border-brand-border">
+            <div class="text-[11px] text-slate-400">🧾 Кредиторка (К Оплате)</div>
+            <div class="text-lg font-extrabold font-mono-num text-amber-300 mt-1">${formatRub(kzVal)}</div>
+            <div class="text-[10px] text-slate-400 mt-1">Счетов в реестре: ${bdds.unpaidInvoicesCount || 0} шт.</div>
+          </div>
+          <div class="glass-panel p-4 rounded-2xl border border-brand-border">
+            <div class="text-[11px] text-slate-400">📈 Дебиторка (ДЗ по КС-2)</div>
+            <div class="text-lg font-extrabold font-mono-num text-cyan-300 mt-1">${formatRub(dzVal)}</div>
+            <div class="text-[10px] text-slate-400 mt-1">Период: ${pCtx.shortLabel}</div>
+          </div>
+          <div class="glass-panel p-4 rounded-2xl border ${gapCnt > 0 ? 'border-rose-500/60 bg-rose-950/20' : 'border-emerald-700/50'}">
+            <div class="text-[11px] text-slate-400">🚨 Детектор кассового разрыва</div>
+            <div class="text-lg font-extrabold mt-1 ${gapCnt > 0 ? 'text-rose-400' : 'text-emerald-400'}">${gapCnt > 0 ? ('Разрыв: ' + gapCnt + ' мес.') : '🟢 Норма'}</div>
+            <div class="text-[10px] text-slate-400 mt-1">Порог: ${formatRub(bdds.minCashThreshold || 200000)}</div>
+          </div>
+        `;
+      }
+
+      // 2. График БДДС (12 месяцев)
+      const canvas = document.getElementById('bfuBddsMiniChart');
+      if (canvas && typeof Chart !== 'undefined') {
+        const mArr = Array.isArray(bdds.months) ? bdds.months : [];
+        const labels = mArr.length === 12 ? mArr.map(m => (m.name || '').slice(0, 3)) : ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+        const inFact = mArr.length === 12 ? mArr.map(m => Number(m.inFact) || 0) : new Array(12).fill(0);
+        const outFact = mArr.length === 12 ? mArr.map(m => Number(m.outFact) || 0) : new Array(12).fill(0);
+        const endBal = mArr.length === 12 ? mArr.map(m => Number(m.endBalanceFact || m.endBalancePlan) || 0) : new Array(12).fill(0);
+        if (window._bfuBddsChartInst) { try { window._bfuBddsChartInst.destroy(); } catch (eD) {} }
+        window._bfuBddsChartInst = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [
+              { label: 'Поступления (Факт)', data: inFact, backgroundColor: 'rgba(16,185,129,0.75)', borderRadius: 4 },
+              { label: 'Выбытия (Факт)', data: outFact, backgroundColor: 'rgba(244,63,94,0.7)', borderRadius: 4 },
+              { type: 'line', label: 'Остаток ДС', data: endBal, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.15)', borderWidth: 2, tension: 0.3, pointRadius: 2.5 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } },
+            scales: {
+              x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.3)' } },
+              y: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.3)' } }
+            }
+          }
+        });
+      }
+
+      // 3. Карточка ФОТ + Прогрессивный НДФЛ + СФР
+      const fotCard = document.getElementById('bfuFotTaxCard');
+      if (fotCard) {
+        const ndfl = Number(bdds.ndflYear) || Math.round((pPay.totalAccrued || 0) * 0.13);
+        const sfr = Number(bdds.sfrYear) || Math.round((pPay.totalAccrued || 0) * 0.302);
+        const netPay = Math.max(0, (pPay.totalAccrued || 0) - ndfl);
+        fotCard.innerHTML = `
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">ФОТ СМР (начислено)</span><b class="font-mono-num text-white">${formatRub(pPay.prodAccrued || 0)}</b></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">ФОТ АУП (начислено)</span><b class="font-mono-num text-white">${formatRub(pPay.aupAccrued || 0)}</b></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Прогрессивный НДФЛ (13%–22%)</span><b class="font-mono-num text-amber-300">${formatRub(ndfl)}</b></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Страховые взносы СФР (МСП)</span><b class="font-mono-num text-rose-300">${formatRub(sfr)}</b></div>
+          <div class="flex justify-between py-2 mt-1 rounded-xl bg-slate-900/90 px-3 border border-emerald-800/40"><span class="text-emerald-300 font-semibold">К выплате на руки</span><b class="font-mono-num text-emerald-300">${formatRub(netPay)}</b></div>
+        `;
+      }
+
+      // 4. Таблица БДР по объектам
+      const bdrBody = document.getElementById('bfuBdrTableBody');
+      const bdrNote = document.getElementById('bfuBdrPeriodNote');
+      if (bdrNote) bdrNote.innerText = 'Срез: ' + pCtx.shortLabel;
+      if (bdrBody) {
+        if (!objs.length) {
+          bdrBody.innerHTML = '<tr><td colspan="6" class="py-4 text-center text-slate-400">Нет активных объектов БДР.</td></tr>';
+        } else {
+          bdrBody.innerHTML = objs.map(o => {
+            const sl = sliceObjectByPeriod(o, pCtx);
+            const mPct = sl.factKs2 > 0 ? ((sl.margin / sl.factKs2) * 100).toFixed(1) + '%' : '—';
+            const cleanNm = String(o.name || '').replace(new RegExp('^\\[' + String(o.code).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\]\\s*', 'i'), '').trim();
+            return `
+              <tr class="hover:bg-slate-800/40 cursor-pointer" onclick="openRealUrl('${o.bdrUrl || 'bdrSummaryUrl'}', 'БДР [${o.code}]')">
+                <td class="py-2.5 px-2 font-semibold text-white"><span class="text-cyan-300 font-mono-num mr-1">[${o.code}]</span>${cleanNm || o.code}</td>
+                <td class="py-2.5 px-2 text-right font-mono-num text-slate-200">${formatMln(sl.contract)}</td>
+                <td class="py-2.5 px-2 text-right font-mono-num text-cyan-300">${formatRub(sl.factKs2)}</td>
+                <td class="py-2.5 px-2 text-right font-mono-num text-amber-300">${formatRub(sl.bdrTmc)}</td>
+                <td class="py-2.5 px-2 text-right font-mono-num text-slate-200">${formatRub((sl.bdrFot || 0) + (sl.bdrAup || 0))}</td>
+                <td class="py-2.5 px-2 text-right font-mono-num font-bold ${sl.margin >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${formatRub(sl.margin)} <span class="text-[10px] text-slate-400 font-normal">(${mPct})</span></td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+    }
+
     function askFuncAi() {
       const inp = document.getElementById('funcAiInput');
       if (!inp.value.trim()) return;
@@ -4345,12 +4556,22 @@
       const objs = d.objects || [];
       const pc = d.productionContour || {};
       const ot = pc.otitbMatrix || {};
+      const bdds = d.bddsContour || {};
+      const pCtx = getActivePeriodContext(d);
+      const pPay = slicePayrollByPeriod(pc.payrollSummary || {}, pCtx);
       const syncTs = (d.syncMeta && d.syncMeta.syncedAt) || (d.company && d.company.lastSync) || 'сейчас';
-      if (window._activeDashboardKey === 'production') {
+      const objWord = pluralRu_(objs.length, 'объект', 'объекта', 'объектов');
+      const armWord = pluralRu_(objs.length, 'индивидуальный АРМ', 'индивидуальных АРМа', 'индивидуальных АРМов');
+
+      if (window._activeDashboardKey === 'bfu') {
+        const totBdrCosts = objs.reduce((s, o) => s + (sliceObjectByPeriod(o, pCtx).bdrCosts || 0), 0);
+        const totKs2 = objs.reduce((s, o) => s + (sliceObjectByPeriod(o, pCtx).factKs2 || 0), 0);
+        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">🤖 Ответ Корпоративного ИИ (Контур БФУ • срез ${syncTs}) на «${inp.value}»:</b> По данным <b>БДР, Расчетов ФОТ и БДДС (${pCtx.shortLabel})</b>: выручка КС-2 — <b>${formatRub(totKs2)}</b>, затраты БДР — <b>${formatRub(totBdrCosts)}</b>. Начислено ФОТ: <b>${formatRub(pPay.totalAccrued || 0)}</b> (СМР: ${formatRub(pPay.prodAccrued || 0)}, АУП: ${formatRub(pPay.aupAccrued || 0)}). Налоговый режим: <b>${bdds.taxRegime || 'ОСНО'} (${bdds.vatRate || 'НДС 22%'})</b>. Остаток ДС по БДДС: <b>${formatRub(bdds.endingBalance || 0)}</b>, КЗ к оплате: <b>${formatRub(bdds.kzUnpaid || 0)}</b>, ДЗ: <b>${formatRub(bdds.dzTotal || 0)}</b>, статус разрыва: <b>${(bdds.cashGapCount || 0) > 0 ? ('🚨 риск (' + bdds.cashGapCount + ' мес.)') : '🟢 норма'}</b>.`;
+      } else if (window._activeDashboardKey === 'production') {
         const alerts = (ot.criticalAlerts || []).map(a => `${a.fio} (${a.cert}: ${a.daysLeft} дн.)`).join(', ') || 'нет';
-        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">🤖 Ответ Корпоративного ИИ (Производство • срез ${syncTs}) на «${inp.value}»:</b> По данным <b>Реестра работ 2026</b> и <b>Производственного плана</b> в работе <b>${objs.length || 4} объекта (${formatMln(kpi.totalContractPortfolio || 0)})</b>. В штате СМР и АУП: <b>${(pc.staffRegistry && pc.staffRegistry.totalStaffCount) || 12} чел.</b> По <b>Светофору ОТиТБ</b> внимания требуют: <b>${alerts}</b>.`;
+        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">🤖 Ответ Корпоративного ИИ (Производство • срез ${syncTs}) на «${inp.value}»:</b> По данным <b>Реестра работ 2026</b> и <b>Производственного плана</b> в работе <b>${objs.length} ${objWord} (${formatMln(kpi.totalContractPortfolio || 0)})</b>. В штате СМР и АУП: <b>${(pc.staffRegistry && pc.staffRegistry.totalStaffCount) || 0} чел.</b> По <b>Светофору ОТиТБ</b> внимания требуют: <b>${alerts}</b>.`;
       } else {
-        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">🤖 Ответ Корпоративного ИИ на «${inp.value}» (срез ${syncTs}):</b> По живым данным Google Таблиц проверены <b>Сводный склад ТМЦ (${kpi.totalWarehousePositions || 0} поз.)</b> и <b>${objs.length || 4} индивидуальных АРМа объектов</b> (портфель договоров <b>${formatMln(kpi.totalContractPortfolio || 0)}</b>). Дефицит к закупке: <b>${kpi.deficitItems || 0} поз.</b>, выдано в монтаж М-29: <b>${kpi.issuedM29Items || 0} поз.</b>`;
+        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">🤖 Ответ Корпоративного ИИ (Снабжение • срез ${syncTs}) на «${inp.value}»:</b> По живым данным Google Таблиц проверены <b>Сводный склад ТМЦ (${kpi.totalWarehousePositions || 0} поз.)</b> и <b>${objs.length} ${armWord}</b> (портфель договоров <b>${formatMln(kpi.totalContractPortfolio || 0)}</b>). Дефицит к закупке: <b>${kpi.deficitItems || 0} поз.</b>, выдано в монтаж М-29: <b>${kpi.issuedM29Items || 0} поз.</b>`;
       }
       inp.value = '';
     }
@@ -4582,7 +4803,14 @@
         }
       }
 
-      const aupStaff = data.aupStaff || [];
+      let aupStaff = Array.isArray(data.aupStaff) ? data.aupStaff.filter(Boolean) : [];
+      if (aupStaff.length === 0) {
+        const livePc = (window._liveDashboardData && window._liveDashboardData.productionContour) || {};
+        const aupFromPay = (livePc.employeePayrollRows || [])
+          .filter(e => e && (e.category === 'АУП' || /директор|бухгалтер|начальник|руковод|инженер|пто|снабжен/i.test(String(e.role || ''))))
+          .map(e => e.fio + (e.role ? (' (' + e.role + ')') : ''));
+        aupStaff = aupFromPay.length > 0 ? aupFromPay : ['Генеральный директор', 'Главный бухгалтер', 'Руководитель проекта (РП)', 'Руководитель снабжения', 'Начальник ПТО'];
+      }
       const statusList = data.statusList || ['Не назначено', 'Ознакомлен', 'В работе', 'Выполнен', 'Просрочен'];
       const cuName = (window.currentUser && window.currentUser.name) ? window.currentUser.name : '';
       let items = proto.items || [];
@@ -4601,7 +4829,8 @@
       }
 
       body.innerHTML = `
-        <table class="w-full text-left border-collapse min-w-[900px]">
+        <div class="overflow-x-auto w-full">
+        <table class="w-full text-left border-collapse min-w-[860px]">
           <thead>
             <tr class="border-b border-slate-700 text-slate-300 uppercase text-[10px] bg-slate-900/70">
               <th class="py-2.5 px-2 w-14">№ п.</th>
@@ -4656,6 +4885,7 @@
             }).join('')}
           </tbody>
         </table>
+        </div>
       `;
     }
 
@@ -5248,8 +5478,17 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Мгновенный запуск (локальный кэш <5 мс + тёплый серверный кэш 1–2 сек, без ожидания 404 live_supply_data.json)
-      triggerLiveSync('open', false);
+      const pinInp = document.getElementById('erpAuthPinInput');
+      if (pinInp) {
+        pinInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitDashboardPinLogin(); });
+      }
+      // 1. А2: Проверяем наличие сохранённой PIN-сессии или ключа &k=... — иначе показываем экран PIN-входа!
+      const qsInit = new URLSearchParams(window.location.search);
+      if (getAuthSession_() || (qsInit.get('k') || '').trim()) {
+        triggerLiveSync('open', false);
+      } else {
+        showAuthOverlay_();
+      }
       // 2. ТРИГГЕР №3: Планировщик ежедневной авто-синхронизации ночью в 04:00 утра (перед сменой)
       scheduleDaily0400Sync();
 
@@ -5333,31 +5572,8 @@
 
   <script>
                 // =========================================================================
-    // РОЛЕВОЙ ДОСТУП И АВТОРИЗАЦИЯ ПО PIN-КОДУ (СТРОГАЯ ИЗОЛЯЦИЯ КОНТУРОВ)
-    // =========================================================================
-    const RBAC_USERS = {
-      '77986': { tn: 'ТН-001', name: 'Руководитель Q-CENTER', role: 'Генеральный директор', allowedDashboards: ['executive', 'supply', 'production', 'bfu'], defaultDash: 'executive' },
-      '262747': { tn: 'ТН-001', name: 'Руководитель Q-CENTER', role: 'Генеральный директор', allowedDashboards: ['executive', 'supply', 'production', 'bfu'], defaultDash: 'executive' },
-      '9999': { tn: 'ТН-001', name: 'Администратор Q-CENTER', role: 'Главный инженер / Руководитель', allowedDashboards: ['executive', 'supply', 'production', 'bfu'], defaultDash: 'executive' },
-      '5555': { tn: 'ТН-001', name: 'Администратор Q-CENTER', role: 'Главный инженер / Руководитель', allowedDashboards: ['executive', 'supply', 'production', 'bfu'], defaultDash: 'executive' },
-      '12345': { tn: 'ТН-001', name: 'Администратор Q-CENTER', role: 'Главный инженер / Руководитель', allowedDashboards: ['executive', 'supply', 'production', 'bfu'], defaultDash: 'executive' },
-      '0000': { tn: 'ТН-001', name: 'Администратор Q-CENTER', role: 'Главный инженер / Руководитель', allowedDashboards: ['executive', 'supply', 'production', 'bfu'], defaultDash: 'executive' },
-      // Стандартные коды: { tn: 'ТН-063', name: 'Ефи-ИГ', role: 'Генеральный директор', allowedDashboards: ['executive', 'supply', 'production', 'bfu'], defaultDash: 'executive' },
-      '26271': { tn: 'ТН-001', name: 'Иванов И.И.', role: 'Генеральный директор', allowedDashboards: ['executive', 'supply', 'production', 'bfu'], defaultDash: 'executive' },
-      '58392': { tn: 'ТН-152', name: 'Лещ-АВ', role: 'Главный инженер', allowedDashboards: ['production', 'executive', 'supply', 'bfu'], defaultDash: 'production' },
-      '62434': { tn: 'ТН-094', name: 'Хащ-ИС', role: 'Мастер СМР (Участок 1)', allowedDashboards: ['production', 'supply', 'executive'], defaultDash: 'production' },
-      '95892': { tn: 'ТН-121', name: 'Гор-АО', role: 'Бригадир (Участок 2)', allowedDashboards: ['production', 'supply', 'executive'], defaultDash: 'production' },
-      '48319': { tn: 'ТН-030', name: 'Мож-СО', role: 'Бригадир (Участок 3)', allowedDashboards: ['production', 'supply', 'executive'], defaultDash: 'production' },
-      '10015': { tn: 'ТН-015', name: 'Сидоров С.С.', role: 'Прораб объекта', allowedDashboards: ['production', 'supply', 'executive'], defaultDash: 'production' },
-      '10094': { tn: 'ТН-094', name: 'Хащ-ИС', role: 'Мастер СМР (Участок 1)', allowedDashboards: ['production', 'supply', 'executive'], defaultDash: 'production' },
-      '20121': { tn: 'ТН-121', name: 'Гор-АО', role: 'Бригадир (Участок 2)', allowedDashboards: ['production', 'supply', 'executive'], defaultDash: 'production' },
-      '30030': { tn: 'ТН-030', name: 'Мож-СО', role: 'Бригадир (Участок 3)', allowedDashboards: ['production', 'supply', 'executive'], defaultDash: 'production' },
-      '55441': { tn: 'ТН-СНАБ', name: 'Петров П.П.', role: 'Отдел снабжения', allowedDashboards: ['supply', 'production', 'executive'], defaultDash: 'supply' },
-      '11895': { tn: 'ТН-012', name: 'Петров П.П.', role: 'Руководитель склада / Снабженец', allowedDashboards: ['supply', 'production', 'executive'], defaultDash: 'supply' },
-      '38219': { tn: 'ТН-023', name: 'Васильев В.В.', role: 'Кладовщик Склада ТМЦ', allowedDashboards: ['supply', 'production', 'executive'], defaultDash: 'supply' },
-      '14819': { tn: 'ТН-023', name: 'Васильев В.В.', role: 'Кладовщик Склада ТМЦ', allowedDashboards: ['supply', 'production', 'executive'], defaultDash: 'supply' },
-      '71778': { tn: 'ТН-БУХ', name: 'Фед-АА', role: 'Бухгалтер-расчетчик ФОТ', allowedDashboards: ['bfu', 'production', 'executive', 'supply'], defaultDash: 'bfu' }
-    };
+    // РОЛЕВОЙ ДОСТУП И АВТОРИЗАЦИЯ ПО PIN-КОДУ (СТРОГО ЧЕРЕЗ СЕРВЕРНЫЙ RBAC + SECURITY_VAULT, БЕЗ ЗАШИТЫХ PIN В HTML!)
+    const RBAC_USERS = {};
 
     window.currentUser = null;
     let requestedDashboardOnLoad = 'production';
