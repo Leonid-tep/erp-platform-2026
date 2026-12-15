@@ -2721,9 +2721,10 @@
         FUNC_CONTOURS.production.aiPrompt = `<b>📊 Живая сводка (Контур Производства • ${syncTime || 'онлайн'}):</b> Синхронизированы таблицы производственного контура: <b>Реестр работ и объектов</b> (${objects.length} об. на сумму <b>${totPortf}</b>), <b>Производственный план</b> (${planRowsCnt} строк План/Факт), <b>Полевой Табель</b> (${pc.systemMode || 'Онлайн'}), <b>Штат персонала</b> (${staffInfo.prodStaffCount || 0} чел. СМР + ${staffInfo.aupStaffCount || 0} чел. АУП) и <b>Матрица ОТиТБ</b> (проверено ${otitbInfo.totalChecked || 0} чел., резерв — ${otitbInfo.intershiftReserveCount || 0} чел.). <span class="text-rose-300 font-semibold">🚨 Контроль допусков ОТиТБ:</span> ${alertsSummary}.`;
       }
 
-      // 4. Рендерим живые рабочие области Дашборда 1 (Снабжение) и Дашборда 2 (Производство)
+      // 4. Рендерим живые рабочие области Дашборда 1 (Снабжение), Дашборда 2 (Производство) и Дашборда 3 (БФУ)
       renderSupplyContourLive(triggerLabel);
       renderProductionContourLive(triggerLabel);
+      try { renderBfuContourLive(); } catch (eBfuR) { console.error('renderBfuContourLive error:', eBfuR); }
       if (window._activeDashboardKey && window._activeDashboardKey !== 'executive' && FUNC_CONTOURS[window._activeDashboardKey]) {
         const activeCfg = FUNC_CONTOURS[window._activeDashboardKey];
         const modEl = document.getElementById('funcMainModules');
@@ -4613,15 +4614,30 @@
         });
       }
 
-      // 3. Карточка ФОТ + Прогрессивный НДФЛ + СФР
+      // 3. Карточка ФОТ + Прогрессивный НДФЛ + СФР (точные данные из 1.2_ФОТ_и_СФР БДДС с fallback на pPay)
       const fotCard = document.getElementById('bfuFotTaxCard');
       if (fotCard) {
-        const ndfl = Number(bdds.ndflYear) || Math.round((pPay.totalAccrued || 0) * 0.13);
-        const sfr = Number(bdds.sfrYear) || Math.round((pPay.totalAccrued || 0) * 0.302);
-        const netPay = Math.max(0, (pPay.totalAccrued || 0) - ndfl);
+        const hasBddsFotM = Array.isArray(bdds.fotSmrMonthly) && bdds.fotSmrMonthly.length === 12;
+        const bddsSmr = hasBddsFotM ? sumPeriodArr_(bdds.fotSmrMonthly, pCtx.months, bdds.fotSmrYear, pCtx.isFullYear) : (pCtx.isFullYear ? (Number(bdds.fotSmrYear) || 0) : 0);
+        const bddsAup = hasBddsFotM ? sumPeriodArr_(bdds.fotAupMonthly, pCtx.months, bdds.fotAupYear, pCtx.isFullYear) : (pCtx.isFullYear ? (Number(bdds.fotAupYear) || 0) : 0);
+        const bddsNdfl = Array.isArray(bdds.ndflMonthly) && bdds.ndflMonthly.length === 12
+          ? sumPeriodArr_(bdds.ndflMonthly, pCtx.months, bdds.ndflYear, pCtx.isFullYear)
+          : (pCtx.isFullYear ? (Number(bdds.ndflYear) || 0) : 0);
+        const bddsSfr = Array.isArray(bdds.sfrMonthly) && bdds.sfrMonthly.length === 12
+          ? sumPeriodArr_(bdds.sfrMonthly, pCtx.months, bdds.sfrYear, pCtx.isFullYear)
+          : (pCtx.isFullYear ? (Number(bdds.sfrYear) || 0) : 0);
+        const bddsNet = Array.isArray(bdds.netPayMonthly) && bdds.netPayMonthly.length === 12
+          ? sumPeriodArr_(bdds.netPayMonthly, pCtx.months, bdds.netPayYear, pCtx.isFullYear)
+          : (pCtx.isFullYear ? (Number(bdds.netPayYear) || 0) : 0);
+        const fotSmrVal = (pPay.prodAccrued || 0) > 0 ? pPay.prodAccrued : bddsSmr;
+        const fotAupVal = (pPay.aupAccrued || 0) > 0 ? pPay.aupAccrued : bddsAup;
+        const fotTotVal = Math.round((fotSmrVal + fotAupVal) * 100) / 100;
+        const ndfl = bddsNdfl > 0 ? bddsNdfl : Math.round(fotTotVal * 0.13);
+        const sfr = bddsSfr > 0 ? bddsSfr : Math.round(fotTotVal * 0.302);
+        const netPay = bddsNet > 0 ? bddsNet : Math.max(0, fotTotVal - ndfl);
         fotCard.innerHTML = `
-          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">ФОТ СМР (начислено)</span><b class="font-mono-num text-white">${formatRub(pPay.prodAccrued || 0)}</b></div>
-          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">ФОТ АУП (начислено)</span><b class="font-mono-num text-white">${formatRub(pPay.aupAccrued || 0)}</b></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">ФОТ СМР (начислено)</span><b class="font-mono-num text-white">${formatRub(fotSmrVal)}</b></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">ФОТ АУП (начислено)</span><b class="font-mono-num text-white">${formatRub(fotAupVal)}</b></div>
           <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Прогрессивный НДФЛ (13%–22%)</span><b class="font-mono-num text-amber-300">${formatRub(ndfl)}</b></div>
           <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Страховые взносы СФР (МСП)</span><b class="font-mono-num text-rose-300">${formatRub(sfr)}</b></div>
           <div class="flex justify-between py-2 mt-1 rounded-xl bg-slate-900/90 px-3 border border-emerald-800/40"><span class="text-emerald-300 font-semibold">К выплате на руки</span><b class="font-mono-num text-emerald-300">${formatRub(netPay)}</b></div>
@@ -5577,6 +5593,7 @@
       } else {
         renderSupplyContourLive('filter');
         renderProductionContourLive('filter');
+        try { renderBfuContourLive(); } catch (eBfuF) {}
       }
       showMockToast(`Срез обновлен: Объект [${obj === 'all' ? 'Все' : obj}] • ${per}`);
     }
