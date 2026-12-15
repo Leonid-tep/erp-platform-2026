@@ -5860,7 +5860,7 @@
     // Мгновенный брендинг под ?client=CODE ещё ДО ответа Экспортёра (клиент ни секунды не видит «Кью Центр»)
     (function applyEarlyClientBranding() {
       const qs = new URLSearchParams(window.location.search);
-      const cTag = (qs.get('client') || 'Q-CENTER').trim().toUpperCase();
+      const cTag = getSafeClientTag_();
       if (!cTag || cTag === 'Q-CENTER') return;
       document.title = cTag + ' • Ситуационный Центр 2026';
       const orgTitleEl = document.getElementById('activeOrgTitle');
@@ -5868,7 +5868,7 @@
       const orgBadgeEl = document.getElementById('activeOrgBadge');
       if (orgBadgeEl) orgBadgeEl.textContent = cTag.slice(0, 2);
       const dropMenu = document.getElementById('orgDropdownMenu');
-      if (dropMenu) dropMenu.innerHTML = '<div class="px-2.5 py-2 text-xs text-slate-300 font-semibold">Контур клиента: ' + cTag + '</div>';
+      if (dropMenu) dropMenu.innerHTML = '<div class="px-2.5 py-2 text-xs text-slate-300 font-semibold">Контур клиента: ' + escHtml_(cTag) + '</div>';
       const supTitleEl = document.querySelector('#qcSupportModal h3');
       if (supTitleEl) supTitleEl.innerHTML = '<span>🆘</span> ИИ-Помощник и Поддержка ' + cTag;
     })();
@@ -5991,7 +5991,7 @@
       try {
         const qs = new URLSearchParams(window.location.search);
         const dashParam = qs.get("dashboard") || "executive";
-        const clientParam = (qs.get("client") || "Q-CENTER").trim().toUpperCase();
+        const clientParam = getSafeClientTag_();
         await fetch(QC_SUPPORT_CORE_URL, {
           method: "POST",
           mode: "no-cors",
