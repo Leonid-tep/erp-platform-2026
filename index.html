@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🏢 ООО «Кью Центр» — Платформа автоматизации 2026 • Ситуационный Центр</title>
+  <title>🔐 Ситуационный Центр 2026 • Вход в защищённый контур</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -195,7 +195,7 @@
             <i data-lucide="refresh-cw" id="topRefreshSpinIcon" class="w-3.5 h-3.5"></i>
             <span class="js-sync-btn-label">Обновить</span>
           </button>
-          <div onclick="promptForAppsScriptUrl()" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-emerald-700/60 text-emerald-300 text-[11px] font-mono-num font-medium cursor-pointer hover:border-emerald-400 transition" title="Нажмите, чтобы ввести или изменить URL Web App агента Google Apps Script">
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-emerald-700/60 text-emerald-300 text-[11px] font-mono-num font-medium" title="Статус подключения к облачному ядру ERP-2026">
             <span id="topLiveStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
             <span id="topUpdatedBadgeText">🔒 Ожидание входа</span>
           </div>
@@ -588,7 +588,7 @@
             </button>
             <button onclick="openCorrModal('all')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-cyan-500/50 text-slate-200 hover:text-cyan-300 text-xs font-medium transition cursor-pointer">
               <i data-lucide="eye" class="w-3.5 h-3.5 text-cyan-400"></i>
-              <span>Все задачи (9)</span>
+              <span id="execAllTasksBtnText">Все задачи (0)</span>
             </button>
           </div>
         </div>
@@ -606,11 +606,11 @@
                 </div>
               </div>
               <div class="mt-2 flex items-baseline gap-2">
-                <span class="text-2xl font-bold font-mono-num text-amber-400">0</span>
+                <span id="execCardUnassignedNum" class="text-2xl font-bold font-mono-num text-amber-400">0</span>
                 <span class="text-[11px] text-amber-300/80">ожидают резолюции</span>
               </div>
-              <div class="mt-2 pt-2 border-t border-amber-900/30 text-[11px] text-slate-300">
-                • Нет новых входящих писем
+              <div id="execCardUnassignedSub" class="mt-2 pt-2 border-t border-amber-900/30 text-[11px] text-slate-300">
+                • Синхронизация...
               </div>
             </div>
             <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-amber-950/50 hover:bg-amber-900/60 border border-amber-700/60 text-amber-300 text-xs font-medium flex items-center justify-center gap-1.5 transition">
@@ -629,11 +629,11 @@
                 </div>
               </div>
               <div class="mt-2 flex items-baseline gap-2">
-                <span class="text-2xl font-bold font-mono-num text-cyan-400">0</span>
+                <span id="execCardDirectorNum" class="text-2xl font-bold font-mono-num text-cyan-400">0</span>
                 <span class="text-[11px] text-cyan-300/80">в работе у отделов</span>
               </div>
-              <div class="mt-2 pt-2 border-t border-cyan-900/30 text-[11px] text-slate-300">
-                • Активных поручений нет
+              <div id="execCardDirectorSub" class="mt-2 pt-2 border-t border-cyan-900/30 text-[11px] text-slate-300">
+                • Синхронизация...
               </div>
             </div>
             <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-700/60 text-cyan-300 text-xs font-medium flex items-center justify-center gap-1.5 transition">
@@ -652,11 +652,11 @@
                 </div>
               </div>
               <div class="mt-2 flex items-baseline gap-2">
-                <span class="text-2xl font-bold font-mono-num text-purple-300">0</span>
+                <span id="execCardProtocolsNum" class="text-2xl font-bold font-mono-num text-purple-300">0</span>
                 <span class="text-[11px] text-purple-300/80">пунктов на контроле</span>
               </div>
-              <div class="mt-2 pt-2 border-t border-purple-900/30 text-[11px] text-slate-300">
-                • Активных протоколов нет
+              <div id="execCardProtocolsSub" class="mt-2 pt-2 border-t border-purple-900/30 text-[11px] text-slate-300">
+                • Синхронизация...
               </div>
             </div>
             <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-purple-950/50 hover:bg-purple-900/60 border border-purple-700/60 text-purple-300 text-xs font-medium flex items-center justify-center gap-1.5 transition">
@@ -675,12 +675,12 @@
                 </div>
               </div>
               <div class="mt-2 flex items-baseline gap-2">
-                <span class="text-2xl font-bold font-mono-num text-rose-400">0</span>
+                <span id="execCardOverdueNum" class="text-2xl font-bold font-mono-num text-rose-400">0</span>
                 <span class="text-[11px] text-rose-300/80">нарушений сроков</span>
               </div>
-              <div class="mt-2 pt-2 border-t border-rose-900/30 text-[11px] text-slate-300 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                <span>Просроченных поручений нет</span>
+              <div id="execCardOverdueSub" class="mt-2 pt-2 border-t border-rose-900/30 text-[11px] text-slate-300 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+                <span>Синхронизация сроков...</span>
               </div>
             </div>
             <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-rose-950/50 hover:bg-rose-900/60 border border-rose-700/60 text-rose-300 text-xs font-medium flex items-center justify-center gap-1.5 transition">
@@ -902,8 +902,8 @@
                 <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
                 <div class="text-xs text-amber-200">
                   <p class="font-semibold">Контроль Матрицы ОТиТБ:</p>
-                  <ul class="list-disc list-inside mt-1 space-y-0.5 text-amber-300">
-                    <li>Критичных просрочек допусков не обнаружено (синхронизируется с Матрицей ОТиТБ)</li>
+                  <ul id="execOtitbAlertList" class="list-disc list-inside mt-1 space-y-0.5 text-amber-300">
+                    <li>⏳ Синхронизация допусков с Матрицей ОТиТБ...</li>
                   </ul>
                 </div>
               </div>
@@ -1342,12 +1342,12 @@
                   </div>
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
-                  <span class="text-2xl font-bold font-mono-num text-rose-400">0</span>
+                  <span id="prodCardOverdueNum" class="text-2xl font-bold font-mono-num text-rose-400">0</span>
                   <span class="text-[11px] text-rose-300/80">нарушений сроков</span>
                 </div>
-                <div class="mt-2 pt-2 border-t border-rose-900/30 text-[11px] text-slate-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                  <span>Просроченных поручений нет</span>
+                <div id="prodCardOverdueSub" class="mt-2 pt-2 border-t border-rose-900/30 text-[11px] text-slate-300 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+                  <span>Синхронизация сроков...</span>
                 </div>
               </div>
               <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-rose-950/50 hover:bg-rose-900/60 border border-rose-700/60 text-rose-300 text-xs font-medium flex items-center justify-center gap-1.5 transition">
@@ -1758,7 +1758,7 @@
   </div>
 
   <!-- Всплывающее уведомление -->
-  <div id="mockToast" class="fixed top-4 right-4 z-[120] hidden px-4 py-3 rounded-xl bg-slate-900/95 border border-cyan-500/60 text-xs text-white shadow-2xl flex items-center gap-2.5 max-w-sm">
+  <div id="mockToast" class="fixed top-4 right-4 z-[220] hidden px-4 py-3 rounded-xl bg-slate-900/95 border border-cyan-500/60 text-xs text-white shadow-2xl flex items-center gap-2.5 max-w-sm">
     <i data-lucide="info" class="w-4 h-4 text-cyan-400"></i>
     <span id="mockToastText">Макет дизайна</span>
   </div>
@@ -1795,12 +1795,31 @@
       return s;
     }
 
+    // 🔒 Аудит №16: глобальное экранирование HTML + строгая валидация ?client= (защита от Reflected & Stored XSS!)
+    function escHtml_(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getSafeClientTag_() {
+      try {
+        const raw = (new URLSearchParams(window.location.search).get('client') || 'Q-CENTER').trim().toUpperCase();
+        return /^[A-Z0-9_-]{2,20}$/.test(raw) ? raw : 'Q-CENTER';
+      } catch (e) {
+        return 'Q-CENTER';
+      }
+    }
+
     function getAuthSession_() {
       try {
         const raw = sessionStorage.getItem('erp_dashboard_pin_session_v1');
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.ts && (Date.now() - parsed.ts) < 12 * 3600 * 1000) return parsed;
+        if (parsed && parsed.ts && (Date.now() - parsed.ts) < 6 * 3600 * 1000 && (parsed.token || parsed.pin)) return parsed;
       } catch (e) {}
       return null;
     }
@@ -1834,19 +1853,34 @@
           allowedDashboards: userObj.allowedDashboards
         };
         if (typeof updateNavigationVisibility === 'function') updateNavigationVisibility(window.currentUser);
-        const startDash = userObj.allowedDashboards.includes('executive') ? 'executive' : userObj.allowedDashboards[0];
+        // 🛡️ Аудит №29: сохраняем текущую активную вкладку при обновлении (если она разрешена пользователю!)
+        const curDash = window._activeDashboardKey;
+        const targetDash = (curDash && userObj.allowedDashboards.includes(curDash))
+          ? curDash
+          : (userObj.allowedDashboards.includes('executive') ? 'executive' : userObj.allowedDashboards[0]);
         if (typeof _origSwitchDashboard === 'function') {
-          _origSwitchDashboard(startDash);
+          _origSwitchDashboard(targetDash);
         }
       }
     }
 
     function logoutDashboardSession() {
-      try { sessionStorage.removeItem('erp_dashboard_pin_session_v1'); } catch (e) {}
+      // 🔒 Аудит №16: завершаем сессию на сервере, чистим storage и перезагружаем страницу (чтобы в DOM не осталось данных!)
+      try {
+        const sess = getAuthSession_();
+        const url = (window.REAL_URLS && window.REAL_URLS.liveAgentWebAppUrl) || '';
+        if (sess && sess.token && url) {
+          fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'logout', client: getSafeClientTag_(), token: sess.token })
+          }).catch(() => {});
+        }
+        sessionStorage.removeItem('erp_dashboard_pin_session_v1');
+        sessionStorage.removeItem('qcenter_auth_pin');
+      } catch (e) {}
       window._liveDashboardData = null;
-      const inp = document.getElementById('erpAuthPinInput');
-      if (inp) inp.value = '';
-      showAuthOverlay_('Сеанс завершён. Введите персональный PIN для повторного входа.');
+      window.location.reload();
     }
 
     async function submitDashboardPinLogin() {
@@ -1861,10 +1895,46 @@
       if (eb) eb.classList.add('hidden');
       if (btn) { btn.disabled = true; btn.innerText = '⏳ Проверка PIN и Матрицы допусков...'; }
       try {
-        sessionStorage.setItem('erp_dashboard_pin_session_v1', JSON.stringify({ pin: pin, ts: Date.now() }));
-        const ok = await triggerLiveSync('open', true);
-        if (!ok) {
-          sessionStorage.removeItem('erp_dashboard_pin_session_v1');
+        // 🔒 Аудит №15: передаём PIN скрытым POST-запросом (никогда в URL!) и получаем временный sessionToken
+        const webAppUrl = (window.REAL_URLS && window.REAL_URLS.liveAgentWebAppUrl) || '';
+        const clientTag = getSafeClientTag_();
+        let postOk = false;
+        if (webAppUrl && webAppUrl.includes('script.google.com')) {
+          try {
+            const resp = await fetch(webAppUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'auth', client: clientTag, pin: pin, includeData: true })
+            });
+            const data = await resp.json();
+            if (data && data.authRequired) {
+              showAuthOverlay_(data.error || 'Неверный PIN-код.');
+              return;
+            }
+            if (data && (data.ok || data.company || data.objects)) {
+              const tok = data.sessionToken || data.token || '';
+              if (tok) {
+                sessionStorage.setItem('erp_dashboard_pin_session_v1', JSON.stringify({ token: tok, user: data.authUser || null, ts: Date.now() }));
+              }
+              if (inp) inp.value = '';
+              postOk = true;
+              hideAuthOverlay_(data.authUser || { fio: 'Авторизованный пользователь', pos: '' });
+              if (data.company && window.REAL_URLS) {
+                const c = data.company;
+                ['reestrUrl','planUrl','scheduleResourcesUrl','finRegisterUrl','finRegUrl','tabelUrl','payrollUrl','aupPayrollUrl','aupTabelUrl','otitbUrl','otitbMatrixUrl','staffUrl','staffRegistryUrl','corrUrl','tasksCenterUrl','warehouseUrl','bddsUrl','bdrSummaryUrl','rbacUrl','securityRbacUrl','yandexDiskUrl'].forEach(k => {
+                  if (c[k]) window.REAL_URLS[k] = c[k];
+                });
+              }
+              applyLiveDashboardPayload(data, 'open');
+              showMockToast('✅ Вход выполнен (' + ((data.authUser && data.authUser.fio) || 'Авторизован') + ')');
+              return;
+            }
+          } catch (postErr) {
+            console.warn('POST auth fallback:', postErr);
+          }
+        }
+        if (!postOk) {
+          showAuthOverlay_('⚠️ Не удалось связаться с сервером авторизации. Повторите попытку через 3 секунды.');
         }
       } finally {
         if (btn) { btn.disabled = false; btn.innerText = '🔐 Войти в дашборд'; }
@@ -2055,7 +2125,7 @@
         const factKs2 = sl.factKs2;
         const costs = sl.bdrCosts;
         const margin = sl.margin;
-        const marginPct = factKs2 > 0 ? ((margin / factKs2) * 100).toFixed(1) : '0.0';
+        const marginPct = factKs2 > 0 ? (((margin / factKs2) * 100).toFixed(1) + '%') : 'Нет выручки';
         const progressPct = contract > 0 ? Math.min(100, Math.round((factKs2 / contract) * 100)) : 0;
 
         return `
@@ -2066,7 +2136,7 @@
                 <span class="font-bold text-white">${name}</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/50 text-[11px] font-semibold">Маржа: ${marginPct}%</span>
+                <span class="px-2 py-0.5 rounded ${factKs2 > 0 ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/50' : 'bg-slate-800 text-slate-300 border border-slate-700'} text-[11px] font-semibold">Маржа: ${marginPct}</span>
                 <span class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-[11px] font-mono-num">${progressPct}% СМР</span>
               </div>
             </div>
@@ -2128,7 +2198,7 @@
         totalMargin = Math.round((totalFactKs2 - totalBdrCosts) * 100) / 100;
       }
 
-      const marginPct = totalFactKs2 > 0 ? ((totalMargin / totalFactKs2) * 100).toFixed(1) : '0.0';
+      const marginPctText = totalFactKs2 > 0 ? (((totalMargin / totalFactKs2) * 100).toFixed(1) + '% рент.') : 'Нет выручки';
       const smrPct = totalPortfolioSum > 0 ? ((totalFactKs2 / totalPortfolioSum) * 100).toFixed(1) : '0.0';
 
       // Обновляем KPI 1 (Выручка и маржа)
@@ -2140,7 +2210,7 @@
 
       if (k1Val) k1Val.innerText = formatRub(totalFactKs2);
       if (k1Sub) k1Sub.innerText = 'Маржа: ' + (totalMargin >= 0 ? '+' : '') + formatRub(totalMargin);
-      if (k1Badge) k1Badge.innerText = `${marginPct}% рент.`;
+      if (k1Badge) k1Badge.innerText = marginPctText;
       if (k1Portf) k1Portf.innerText = formatMln(totalPortfolioSum);
       if (k1Status) {
         if (totalFactKs2 > 0) {
@@ -2271,8 +2341,8 @@
             <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400"></i>
           </div>
           ${objects.map(o => `
-            <div class="p-2 rounded-lg hover:bg-slate-800 text-xs text-slate-200 flex items-center justify-between cursor-pointer" onclick="openRealUrl('${o.armUrl}', 'АРМ Снабжения и КС-2 [${o.code}] ${o.name}')">
-              <span>📦 АРМ комплектации [${o.code}] ${o.name}</span>
+            <div class="p-2 rounded-lg hover:bg-slate-800 text-xs text-slate-200 flex items-center justify-between cursor-pointer" onclick="openRealUrl('${escHtml_(o.armUrl || '')}', 'АРМ Снабжения и КС-2 [${escHtml_(o.code)}]')">
+              <span>📦 АРМ комплектации [${escHtml_(o.code)}] ${escHtml_(o.name)}</span>
               <i data-lucide="external-link" class="w-3.5 h-3.5 text-cyan-400"></i>
             </div>
           `).join('')}
@@ -2297,7 +2367,7 @@
       const objCntEl = document.getElementById('kpi3-obj-count');
       const stTextEl = document.getElementById('kpi3-status-text');
       if (tmcPctEl) {
-        tmcPctEl.innerText = (kpi.totalNeedItems > 0 ? kpi.stockCoverPercent : 100) + '%';
+        tmcPctEl.innerText = kpi.totalNeedItems > 0 ? ((kpi.stockCoverPercent || 0) + '%') : 'Нет плана';
       }
       if (tmcDefEl) {
         const defCnt = Number(kpi.deficitItems) || 0;
@@ -2307,10 +2377,49 @@
           : 'px-1.5 py-0.5 rounded bg-emerald-950/70 text-emerald-300 border border-emerald-800/50 text-[10px] font-semibold';
       }
       if (objCntEl && objects.length > 0) {
-        objCntEl.innerText = `В работе: ${objects.length} объекта (${formatMln(kpi.totalContractPortfolio || 0)})`;
+        const objW = pluralRu_(objects.length, 'объект', 'объекта', 'объектов');
+        objCntEl.innerText = `В работе: ${objects.length} ${objW} (${formatMln(kpi.totalContractPortfolio || 0)})`;
       }
       if (stTextEl) {
-        stTextEl.innerText = `Склад: ${kpi.totalWarehousePositions || 0} поз. • 4 АРМа онлайн`;
+        const armCnt = objects.length || 0;
+        stTextEl.innerText = `Склад: ${kpi.totalWarehousePositions || 0} поз. • ${armCnt} АРМ онлайн`;
+      }
+
+      // 2.0. 🛡️ Аудит №27: оживляем 4 карточки поручений/просрочек и блок ОТиТБ на Главной сводке!
+      const ts = data.tasksSummary || {};
+      const pfSum = (window._protocolsFeedData && window._protocolsFeedData.summary) || {};
+      const cntUnassigned = Number(ts.unassigned) || Number(pfSum.unassigned) || 0;
+      const cntDirector = Number(ts.directorTasks) || 0;
+      const cntProtocols = Number(ts.customerProtocols) || Number(pfSum.total) || 0;
+      const cntOverdue = Math.max(Number(ts.overdue) || 0, Number(pfSum.overdue) || 0);
+      const cntAllTasks = cntDirector + cntProtocols;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+      setTxt('execAllTasksBtnText', `Все задачи (${cntAllTasks})`);
+      setTxt('execCardUnassignedNum', String(cntUnassigned));
+      setTxt('execCardUnassignedSub', cntUnassigned > 0 ? `• Требуют назначения: ${cntUnassigned}` : '• Все задачи распределены');
+      setTxt('execCardDirectorNum', String(cntDirector));
+      setTxt('execCardDirectorSub', cntDirector > 0 ? `• Активных писем/поручений: ${cntDirector}` : '• Активных поручений нет');
+      setTxt('execCardProtocolsNum', String(cntProtocols));
+      setTxt('execCardProtocolsSub', cntProtocols > 0 ? `• Пунктов протоколов: ${cntProtocols}` : '• Активных протоколов нет');
+      setTxt('execCardOverdueNum', String(cntOverdue));
+      setTxt('prodCardOverdueNum', String(cntOverdue));
+      const overdueSubHtml = cntOverdue > 0
+        ? `<span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0"></span><span class="text-rose-300 font-semibold">Просрочено пунктов: ${cntOverdue}</span>`
+        : `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span><span>Просроченных поручений нет</span>`;
+      ['execCardOverdueSub', 'prodCardOverdueSub'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = overdueSubHtml; });
+
+      // Оживляем блок «Контроль Матрицы ОТиТБ» на Главном экране из реальных criticalAlerts!
+      const otAlertUl = document.getElementById('execOtitbAlertList');
+      if (otAlertUl) {
+        const otAlerts = (data.productionContour && data.productionContour.otitbMatrix && data.productionContour.otitbMatrix.criticalAlerts) || [];
+        if (otAlerts.length > 0) {
+          otAlertUl.innerHTML = otAlerts.slice(0, 6).map(a =>
+            `<li class="text-rose-300 font-semibold">🔴 ${escHtml_(a.fio)}: ${escHtml_(a.cert)} (${Number(a.daysLeft) < 0 ? ('просрочен ' + a.daysLeft + ' дн.') : ('осталось ' + a.daysLeft + ' дн.')})</li>`
+          ).join('');
+        } else {
+          otAlertUl.innerHTML = '<li class="text-emerald-300">🟢 Критичных просрочек допусков не обнаружено</li>';
+        }
       }
 
       // 2. Обновляем живые поручения и протоколы из таблицы «Центр поручений, корреспонденции и протоколов 2026»
@@ -2580,18 +2689,18 @@
           {
             title: '📑 1. Реестр работ и объектов 2026 (ВСЕ ДАННЫЕ ПО ОБЪЕКТАМ)',
             desc: 'Полный паспорт каждого объекта из Реестра работ 2026: договоры, разделы СМР, выполнение КС-2 и переходы в подпапки.',
-            stat: `${objects.length || 4} объекта • Договоры: ${totPortf} • КС-2: ${ks2Fact}`,
+            stat: `${objects.length} об. • Договоры: ${totPortf} • КС-2: ${ks2Fact}`,
             urlKey: 'reestrUrl'
           },
           {
             title: '📅 2. Производственный план 2026 и журналы КС-6 / М-29',
-            desc: 'Помесячный график План/Факт выполнения СМР и поставки ТМЦ по объектам [100], [110], [120], [102] и учет в общем журнале работ КС-6.',
+            desc: 'Помесячный график План/Факт выполнения СМР и поставки ТМЦ по активным объектам и учет в общем журнале работ КС-6.',
             stat: `Строк плана: ${planRowsCnt} • Портфель СМР и ТМЦ: ${totPortf}`,
             urlKey: 'planUrl'
           },
           {
             title: '⏱️ 3. Полевой Табель учета рабочего времени 2026 (Производство)',
-            desc: `Учет выработки бригад по участкам 1–3, контроль работы на Базе и сверхурочных. Регламент закрытия: ${pc.cutoffDay || 15} число след. месяца.`,
+            desc: `Учет выработки бригад по участкам, контроль работы на Базе и сверхурочных. Регламент закрытия: ${pc.cutoffDay || 15} число след. месяца.`,
             stat: `Боевые СМР: ${yrTot.combatHours || 0} ч. • База: ${yrTot.baseHours || 0} ч. (${pc.systemMode || 'Онлайн'})`,
             urlKey: 'tabelUrl'
           },
@@ -2604,12 +2713,12 @@
           {
             title: '🛡️ 5. Штат производственного персонала и Матрица допусков ОТиТБ 2026',
             desc: 'Живой Сводный Светофор удостоверений (ОТ и ТБ, Медосмотр, Высота, Электробезопасность, Промбез., НАКС) и межвахтовый резерв.',
-            stat: `Штат: ${staffInfo.totalStaffCount || 12} чел. • Светофор ОТиТБ: 🟢 ${otitbInfo.validCount || 10} / 🔴 ${(otitbInfo.expiredCount || 0) + (otitbInfo.expiringCount || 0)}`,
+            stat: `Штат: ${staffInfo.totalStaffCount || 0} чел. • Светофор ОТиТБ: 🟢 ${otitbInfo.validCount || 0} / 🔴 ${(otitbInfo.expiredCount || 0) + (otitbInfo.expiringCount || 0)}`,
             urlKey: 'otitbMatrixUrl'
           }
         ];
 
-        FUNC_CONTOURS.production.aiPrompt = `<b>🤖 Живая сводка Корпоративного ИИ (Контур Производства • ${syncTime || 'онлайн'}):</b> Синхронизированы все 5 таблиц производственного контура: <b>Реестр работ и объектов 2026</b> (${objects.length || 4} объекта на сумму <b>${totPortf}</b>), <b>Производственный план 2026</b> (${planRowsCnt} строк План/Факт), <b>Полевой Табель 2026</b> (${pc.systemMode || 'Тестовый старт'}, регламент закрытия — ${pc.cutoffDay || 15} число), <b>Штат персонала</b> (${staffInfo.prodStaffCount || 10} чел. СМР + ${staffInfo.aupStaffCount || 2} чел. АУП) и <b>Матрица ОТиТБ 2026</b> (проверено ${otitbInfo.totalChecked || 13} чел., межвахтовый резерв — ${otitbInfo.intershiftReserveCount || 5} чел.). <span class="text-rose-300 font-semibold">🚨 Контроль допусков ОТиТБ:</span> ${alertsSummary}.`;
+        FUNC_CONTOURS.production.aiPrompt = `<b>📊 Живая сводка (Контур Производства • ${syncTime || 'онлайн'}):</b> Синхронизированы таблицы производственного контура: <b>Реестр работ и объектов</b> (${objects.length} об. на сумму <b>${totPortf}</b>), <b>Производственный план</b> (${planRowsCnt} строк План/Факт), <b>Полевой Табель</b> (${pc.systemMode || 'Онлайн'}), <b>Штат персонала</b> (${staffInfo.prodStaffCount || 0} чел. СМР + ${staffInfo.aupStaffCount || 0} чел. АУП) и <b>Матрица ОТиТБ</b> (проверено ${otitbInfo.totalChecked || 0} чел., резерв — ${otitbInfo.intershiftReserveCount || 0} чел.). <span class="text-rose-300 font-semibold">🚨 Контроль допусков ОТиТБ:</span> ${alertsSummary}.`;
       }
 
       // 4. Рендерим живые рабочие области Дашборда 1 (Снабжение) и Дашборда 2 (Производство)
@@ -2689,20 +2798,21 @@
           resolve(data);
         };
 
+        const activeClient = getSafeClientTag_();
         const qsParams = new URLSearchParams(window.location.search);
-        const activeClient = (qsParams.get('client') || 'Q-CENTER').trim().toUpperCase();
         const activeKey = (qsParams.get('k') || '').trim();
         const authSess = getAuthSession_();
-        const activePin = (authSess && authSess.pin) ? String(authSess.pin).trim() : '';
+        // 🔒 Аудит №15: передаём временный sessionToken (а не PIN в URL!)
+        const activeTok = (authSess && authSess.token) ? String(authSess.token).trim() : '';
         const clientQuery = (activeClient && activeClient !== 'Q-CENTER') ? `&client=${encodeURIComponent(activeClient)}` : '';
         const keyQuery = activeKey ? `&k=${encodeURIComponent(activeKey)}` : '';
-        const pinQuery = activePin ? `&pin=${encodeURIComponent(activePin)}` : '';
+        const tokQuery = activeTok ? `&token=${encodeURIComponent(activeTok)}` : '';
         const extraQuery = Object.keys(extraParams || {})
           .filter(k => extraParams[k] !== undefined && extraParams[k] !== null && extraParams[k] !== '')
           .map(k => `&${encodeURIComponent(k)}=${encodeURIComponent(extraParams[k])}`)
           .join('');
         const sep = url.includes('?') ? '&' : '?';
-        script.src = `${url}${sep}callback=${callbackName}${clientQuery}${keyQuery}${pinQuery}${extraQuery}&t=${Date.now()}`;
+        script.src = `${url}${sep}callback=${callbackName}${clientQuery}${keyQuery}${tokQuery}${extraQuery}&t=${Date.now()}`;
         script.onerror = function(err) {
           cleanup();
           reject(err);
@@ -2752,10 +2862,11 @@
         return false;
       }
 
-      const activeClientTag = (qsAuth.get('client') || 'Q-CENTER').trim().toUpperCase();
+      const activeClientTag = getSafeClientTag_();
       const cacheKeyClient = (activeClientTag === 'Q-CENTER') ? 'qcenter_last_synced_payload_v2' : ('qcenter_last_synced_payload_v2_' + activeClientTag);
 
-      const savedAppsScriptUrl = localStorage.getItem('qcenter_apps_script_url') || (window.REAL_URLS && window.REAL_URLS.liveAgentWebAppUrl) || '';
+      // 🔒 Аудит №16: запрещена подмена URL Web App через localStorage! Берём строго доверенный URL из конфигурации.
+      const savedAppsScriptUrl = (window.REAL_URLS && window.REAL_URLS.liveAgentWebAppUrl) || '';
       let syncedData = null;
       let authFailed = false;
 
@@ -2856,22 +2967,8 @@
     }
 
     function promptForAppsScriptUrl() {
-      const current = localStorage.getItem('qcenter_apps_script_url') || '';
-      const url = prompt(
-        '🔗 Подключение Google Apps Script (Web App):\n\nВставьте URL веб-приложения агента-экспортера (заканчивается на /exec):',
-        current
-      );
-      if (url !== null) {
-        const clean = url.trim();
-        if (clean) {
-          localStorage.setItem('qcenter_apps_script_url', clean);
-          showMockToast('✅ URL Web App сохранен! Запускаем живую синхронизацию с Google Таблицами...');
-          triggerLiveSync('manual', true);
-        } else {
-          localStorage.removeItem('qcenter_apps_script_url');
-          showMockToast('URL Web App очищен.');
-        }
-      }
+      // Отключено по итогам аудита безопасности №16 (запрет клиентской подмены адреса Web App)
+      showMockToast('🔒 Адрес облачного ядра зафиксирован конфигурацией платформы.');
     }
 
     // Триггер №3: Автоматическая синхронизация раз в сутки ночью в 04:00 утра (перед сменой)
@@ -4447,48 +4544,53 @@
       const pc = d.productionContour || {};
       const objs = d.objects || [];
       const pCtx = getActivePeriodContext(d);
-      const pPay = slicePayrollByPeriod(pc.payrollSummary || {}, pCtx);
+      // 🛡️ Аудит №26: передаём полный объект d в slicePayrollByPeriod (как у Директора) + единый контракт полей bddsContour!
+      const pPay = slicePayrollByPeriod(d, pCtx);
 
       // 1. KPI плашки БФУ
       const kpiEl = document.getElementById('bfuKpiStrip');
       if (kpiEl) {
-        const cashBal = Number(bdds.endingBalance) || 0;
-        const kzVal = Number(bdds.kzUnpaid) || 0;
-        const dzVal = Number(bdds.dzTotal) || 0;
-        const gapCnt = Number(bdds.cashGapCount) || 0;
-        const taxLabel = (bdds.taxRegime || 'ОСНО') + (bdds.vatRate ? (' • НДС ' + bdds.vatRate) : '');
+        const cashBal = Number(bdds.balanceFact !== undefined ? bdds.balanceFact : bdds.endingBalance) || 0;
+        const kzVal = Number(bdds.kzFact !== undefined ? bdds.kzFact : (bdds.pendingPaymentsSum || bdds.kzUnpaid)) || 0;
+        const dzVal = Number(bdds.dzFact !== undefined ? bdds.dzFact : bdds.dzTotal) || 0;
+        const minThr = Number(bdds.minCashThreshold) || 200000;
+        const balArr = Array.isArray(bdds.balFactMonthly) ? bdds.balFactMonthly : [];
+        const hasGap = Boolean(bdds.hasCashGap || cashBal < minThr);
+        const gapMonths = balArr.filter(v => Number(v) < minThr).length;
+        const vatStr = bdds.vatRatePct !== undefined ? ('НДС ' + bdds.vatRatePct + '%') : (bdds.vatRate || 'НДС 22%');
+        const taxLabel = escHtml_((bdds.taxRegime || 'ОСНО') + ' • ' + vatStr);
+        const pendingCnt = Number(bdds.pendingPaymentsCount !== undefined ? bdds.pendingPaymentsCount : bdds.unpaidInvoicesCount) || 0;
         kpiEl.innerHTML = `
           <div class="glass-panel p-4 rounded-2xl border border-brand-border">
             <div class="text-[11px] text-slate-400">💰 Остаток ДС (БДДС)</div>
-            <div class="text-lg font-extrabold font-mono-num mt-1 ${cashBal < 0 ? 'text-rose-400' : 'text-emerald-400'}">${formatRub(cashBal)}</div>
+            <div class="text-lg font-extrabold font-mono-num mt-1 ${cashBal < minThr ? 'text-rose-400' : 'text-emerald-400'}">${formatRub(cashBal)}</div>
             <div class="text-[10px] text-slate-400 mt-1">${taxLabel}</div>
           </div>
           <div class="glass-panel p-4 rounded-2xl border border-brand-border">
             <div class="text-[11px] text-slate-400">🧾 Кредиторка (К Оплате)</div>
             <div class="text-lg font-extrabold font-mono-num text-amber-300 mt-1">${formatRub(kzVal)}</div>
-            <div class="text-[10px] text-slate-400 mt-1">Счетов в реестре: ${bdds.unpaidInvoicesCount || 0} шт.</div>
+            <div class="text-[10px] text-slate-400 mt-1">Счетов в реестре: ${pendingCnt} шт.</div>
           </div>
           <div class="glass-panel p-4 rounded-2xl border border-brand-border">
             <div class="text-[11px] text-slate-400">📈 Дебиторка (ДЗ по КС-2)</div>
             <div class="text-lg font-extrabold font-mono-num text-cyan-300 mt-1">${formatRub(dzVal)}</div>
-            <div class="text-[10px] text-slate-400 mt-1">Период: ${pCtx.shortLabel}</div>
+            <div class="text-[10px] text-slate-400 mt-1">Период: ${escHtml_(pCtx.shortLabel)}</div>
           </div>
-          <div class="glass-panel p-4 rounded-2xl border ${gapCnt > 0 ? 'border-rose-500/60 bg-rose-950/20' : 'border-emerald-700/50'}">
+          <div class="glass-panel p-4 rounded-2xl border ${hasGap ? 'border-rose-500/60 bg-rose-950/20' : 'border-emerald-700/50'}">
             <div class="text-[11px] text-slate-400">🚨 Детектор кассового разрыва</div>
-            <div class="text-lg font-extrabold mt-1 ${gapCnt > 0 ? 'text-rose-400' : 'text-emerald-400'}">${gapCnt > 0 ? ('Разрыв: ' + gapCnt + ' мес.') : '🟢 Норма'}</div>
-            <div class="text-[10px] text-slate-400 mt-1">Порог: ${formatRub(bdds.minCashThreshold || 200000)}</div>
+            <div class="text-lg font-extrabold mt-1 ${hasGap ? 'text-rose-400' : 'text-emerald-400'}">${hasGap ? (escHtml_(bdds.gapStatus || ('Разрыв: ' + (gapMonths || 1) + ' мес.'))) : '🟢 Норма'}</div>
+            <div class="text-[10px] text-slate-400 mt-1">Порог: ${formatRub(minThr)}</div>
           </div>
         `;
       }
 
-      // 2. График БДДС (12 месяцев)
+      // 2. График БДДС (12 месяцев — читаем напрямую из inFactMonthly / outFactMonthly / balFactMonthly)
       const canvas = document.getElementById('bfuBddsMiniChart');
       if (canvas && typeof Chart !== 'undefined') {
-        const mArr = Array.isArray(bdds.months) ? bdds.months : [];
-        const labels = mArr.length === 12 ? mArr.map(m => (m.name || '').slice(0, 3)) : ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
-        const inFact = mArr.length === 12 ? mArr.map(m => Number(m.inFact) || 0) : new Array(12).fill(0);
-        const outFact = mArr.length === 12 ? mArr.map(m => Number(m.outFact) || 0) : new Array(12).fill(0);
-        const endBal = mArr.length === 12 ? mArr.map(m => Number(m.endBalanceFact || m.endBalancePlan) || 0) : new Array(12).fill(0);
+        const labels = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+        const inFact = Array.isArray(bdds.inFactMonthly) && bdds.inFactMonthly.length === 12 ? bdds.inFactMonthly.map(v => Number(v) || 0) : new Array(12).fill(0);
+        const outFact = Array.isArray(bdds.outFactMonthly) && bdds.outFactMonthly.length === 12 ? bdds.outFactMonthly.map(v => Number(v) || 0) : new Array(12).fill(0);
+        const endBal = Array.isArray(bdds.balFactMonthly) && bdds.balFactMonthly.length === 12 ? bdds.balFactMonthly.map(v => Number(v) || 0) : new Array(12).fill(0);
         if (window._bfuBddsChartInst) { try { window._bfuBddsChartInst.destroy(); } catch (eD) {} }
         window._bfuBddsChartInst = new Chart(canvas.getContext('2d'), {
           type: 'bar',
@@ -4536,11 +4638,11 @@
         } else {
           bdrBody.innerHTML = objs.map(o => {
             const sl = sliceObjectByPeriod(o, pCtx);
-            const mPct = sl.factKs2 > 0 ? ((sl.margin / sl.factKs2) * 100).toFixed(1) + '%' : '—';
+            const mPct = sl.factKs2 > 0 ? ((sl.margin / sl.factKs2) * 100).toFixed(1) + '%' : 'Нет выручки';
             const cleanNm = String(o.name || '').replace(new RegExp('^\\[' + String(o.code).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\]\\s*', 'i'), '').trim();
             return `
-              <tr class="hover:bg-slate-800/40 cursor-pointer" onclick="openRealUrl('${o.bdrUrl || 'bdrSummaryUrl'}', 'БДР [${o.code}]')">
-                <td class="py-2.5 px-2 font-semibold text-white"><span class="text-cyan-300 font-mono-num mr-1">[${o.code}]</span>${cleanNm || o.code}</td>
+              <tr class="hover:bg-slate-800/40 cursor-pointer" onclick="openRealUrl('${escHtml_(o.bdrUrl || 'bdrSummaryUrl')}', 'БДР [${escHtml_(o.code)}]')">
+                <td class="py-2.5 px-2 font-semibold text-white"><span class="text-cyan-300 font-mono-num mr-1">[${escHtml_(o.code)}]</span>${escHtml_(cleanNm || o.code)}</td>
                 <td class="py-2.5 px-2 text-right font-mono-num text-slate-200">${formatMln(sl.contract)}</td>
                 <td class="py-2.5 px-2 text-right font-mono-num text-cyan-300">${formatRub(sl.factKs2)}</td>
                 <td class="py-2.5 px-2 text-right font-mono-num text-amber-300">${formatRub(sl.bdrTmc)}</td>
@@ -4556,6 +4658,7 @@
     function askFuncAi() {
       const inp = document.getElementById('funcAiInput');
       if (!inp.value.trim()) return;
+      const safeQ = escHtml_(inp.value.trim());
       const d = window._liveDashboardData || {};
       const kpi = d.kpi || {};
       const objs = d.objects || [];
@@ -4563,20 +4666,24 @@
       const ot = pc.otitbMatrix || {};
       const bdds = d.bddsContour || {};
       const pCtx = getActivePeriodContext(d);
-      const pPay = slicePayrollByPeriod(pc.payrollSummary || {}, pCtx);
-      const syncTs = (d.syncMeta && d.syncMeta.syncedAt) || (d.company && d.company.lastSync) || 'сейчас';
+      const pPay = slicePayrollByPeriod(d, pCtx);
+      const syncTs = escHtml_((d.syncMeta && d.syncMeta.syncedAt) || (d.company && d.company.lastSync) || 'сейчас');
       const objWord = pluralRu_(objs.length, 'объект', 'объекта', 'объектов');
       const armWord = pluralRu_(objs.length, 'индивидуальный АРМ', 'индивидуальных АРМа', 'индивидуальных АРМов');
 
       if (window._activeDashboardKey === 'bfu') {
         const totBdrCosts = objs.reduce((s, o) => s + (sliceObjectByPeriod(o, pCtx).bdrCosts || 0), 0);
         const totKs2 = objs.reduce((s, o) => s + (sliceObjectByPeriod(o, pCtx).factKs2 || 0), 0);
-        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">🤖 Ответ Корпоративного ИИ (Контур БФУ • срез ${syncTs}) на «${inp.value}»:</b> По данным <b>БДР, Расчетов ФОТ и БДДС (${pCtx.shortLabel})</b>: выручка КС-2 — <b>${formatRub(totKs2)}</b>, затраты БДР — <b>${formatRub(totBdrCosts)}</b>. Начислено ФОТ: <b>${formatRub(pPay.totalAccrued || 0)}</b> (СМР: ${formatRub(pPay.prodAccrued || 0)}, АУП: ${formatRub(pPay.aupAccrued || 0)}). Налоговый режим: <b>${bdds.taxRegime || 'ОСНО'} (${bdds.vatRate || 'НДС 22%'})</b>. Остаток ДС по БДДС: <b>${formatRub(bdds.endingBalance || 0)}</b>, КЗ к оплате: <b>${formatRub(bdds.kzUnpaid || 0)}</b>, ДЗ: <b>${formatRub(bdds.dzTotal || 0)}</b>, статус разрыва: <b>${(bdds.cashGapCount || 0) > 0 ? ('🚨 риск (' + bdds.cashGapCount + ' мес.)') : '🟢 норма'}</b>.`;
+        const cashBal = Number(bdds.balanceFact !== undefined ? bdds.balanceFact : bdds.endingBalance) || 0;
+        const kzVal = Number(bdds.kzFact !== undefined ? bdds.kzFact : bdds.pendingPaymentsSum) || 0;
+        const dzVal = Number(bdds.dzFact) || 0;
+        const vatStr = bdds.vatRatePct !== undefined ? ('НДС ' + bdds.vatRatePct + '%') : 'НДС 22%';
+        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">📊 Сводка (Контур БФУ • срез ${syncTs}) по запросу «${safeQ}»:</b> По данным <b>БДР, Расчетов ФОТ и БДДС (${escHtml_(pCtx.shortLabel)})</b>: выручка КС-2 — <b>${formatRub(totKs2)}</b>, затраты БДР — <b>${formatRub(totBdrCosts)}</b>. Начислено ФОТ: <b>${formatRub(pPay.totalAccrued || 0)}</b> (СМР: ${formatRub(pPay.prodAccrued || 0)}, АУП: ${formatRub(pPay.aupAccrued || 0)}). Налоговый режим: <b>${escHtml_(bdds.taxRegime || 'ОСНО')} (${vatStr})</b>. Остаток ДС по БДДС: <b>${formatRub(cashBal)}</b>, КЗ к оплате: <b>${formatRub(kzVal)}</b> (${bdds.pendingPaymentsCount || 0} сч.), ДЗ: <b>${formatRub(dzVal)}</b>, статус: <b>${escHtml_(bdds.gapStatus || '🟢 норма')}</b>.`;
       } else if (window._activeDashboardKey === 'production') {
-        const alerts = (ot.criticalAlerts || []).map(a => `${a.fio} (${a.cert}: ${a.daysLeft} дн.)`).join(', ') || 'нет';
-        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">🤖 Ответ Корпоративного ИИ (Производство • срез ${syncTs}) на «${inp.value}»:</b> По данным <b>Реестра работ 2026</b> и <b>Производственного плана</b> в работе <b>${objs.length} ${objWord} (${formatMln(kpi.totalContractPortfolio || 0)})</b>. В штате СМР и АУП: <b>${(pc.staffRegistry && pc.staffRegistry.totalStaffCount) || 0} чел.</b> По <b>Светофору ОТиТБ</b> внимания требуют: <b>${alerts}</b>.`;
+        const alerts = (ot.criticalAlerts || []).map(a => `${escHtml_(a.fio)} (${escHtml_(a.cert)}: ${a.daysLeft} дн.)`).join(', ') || 'нет';
+        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">📊 Сводка (Производство • срез ${syncTs}) по запросу «${safeQ}»:</b> По данным <b>Реестра работ</b> и <b>Производственного плана</b> в работе <b>${objs.length} ${objWord} (${formatMln(kpi.totalContractPortfolio || 0)})</b>. В штате СМР и АУП: <b>${(pc.staffRegistry && pc.staffRegistry.totalStaffCount) || 0} чел.</b> По <b>Светофору ОТиТБ</b> внимания требуют: <b>${alerts}</b>.`;
       } else {
-        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">🤖 Ответ Корпоративного ИИ (Снабжение • срез ${syncTs}) на «${inp.value}»:</b> По живым данным Google Таблиц проверены <b>Сводный склад ТМЦ (${kpi.totalWarehousePositions || 0} поз.)</b> и <b>${objs.length} ${armWord}</b> (портфель договоров <b>${formatMln(kpi.totalContractPortfolio || 0)}</b>). Дефицит к закупке: <b>${kpi.deficitItems || 0} поз.</b>, выдано в монтаж М-29: <b>${kpi.issuedM29Items || 0} поз.</b>`;
+        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">📊 Сводка (Снабжение • срез ${syncTs}) по запросу «${safeQ}»:</b> По живым данным Google Таблиц проверены <b>Сводный склад ТМЦ (${kpi.totalWarehousePositions || 0} поз.)</b> и <b>${objs.length} ${armWord}</b> (портфель договоров <b>${formatMln(kpi.totalContractPortfolio || 0)}</b>). Дефицит к закупке: <b>${kpi.deficitItems || 0} поз.</b>, выдано в монтаж М-29: <b>${kpi.issuedM29Items || 0} поз.</b>`;
       }
       inp.value = '';
     }
@@ -5609,7 +5716,7 @@
       }
 
       // По умолчанию авторизуем пользователя (включая доступ к текущему контуру)
-      const sessionPin = sessionStorage.getItem('qcenter_auth_pin') || urlPin || '58392';
+      const sessionPin = sessionStorage.getItem('qcenter_auth_pin') || '';
       if (sessionPin && RBAC_USERS[sessionPin]) {
         const u = RBAC_USERS[sessionPin];
         if (u.allowedDashboards.includes(requestedDashboardOnLoad)) {
@@ -5830,8 +5937,7 @@
       st.textContent = "⏳ ИИ-помощник (Gemini 3.5 Flash) готовит ответ...";
       st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-blue-950 text-blue-200 border border-blue-800";
 
-      const qs = new URLSearchParams(window.location.search);
-      const clientParam = (qs.get("client") || "Q-CENTER").trim().toUpperCase();
+      const clientParam = getSafeClientTag_();
       const dashParam = qs.get("dashboard") || "executive";
       const cbName = "qcAiCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
       const script = document.createElement("script");
