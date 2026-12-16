@@ -564,7 +564,10 @@
             <b class="text-cyan-300" id="execSchEquip">—</b>
           </div>
         </div>
-        <button onclick="openProductionScheduleFromExec()" class="px-3 py-2 rounded-xl bg-cyan-600/90 hover:bg-cyan-500 text-white font-bold text-xs cursor-pointer transition shrink-0 shadow-md shadow-cyan-600/20">📅 Открыть Гант и ресурсы →</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openRealUrl('scheduleResourcesUrl', '📅 График работ и Ресурсный план 2026')" class="px-3 py-2 rounded-xl bg-cyan-600/90 hover:bg-cyan-500 text-white font-bold text-xs cursor-pointer transition shadow-md shadow-cyan-600/20">📅 Открыть Гант и Ресурсы ↗</button>
+          <button onclick="openProductionScheduleFromExec()" title="Перейти к виджету Ганта на дашборде Производства" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-semibold text-xs cursor-pointer transition">📊 В виджет →</button>
+        </div>
       </section>
 
       <!-- ===================================================================== -->
@@ -991,28 +994,38 @@
                 <i data-lucide="bot" class="w-5 h-5"></i>
               </div>
               <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-base font-bold text-white">Корпоративный ИИ-Агент</h3>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-700/60 font-semibold">СЛУЖБЫ: СНАБЖЕНИЕ • ПРОИЗВОДСТВО • БФУ</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-base font-bold text-white">Корпоративный ИИ-Аналитик</h3>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold">👑 ПОЛНЫЙ ДОСТУП • GEMINI 3.5 FLASH</span>
                 </div>
-                <p class="text-xs text-slate-300 mt-0.5">Также встроен в каждый из 3 функциональных дашбордов для помощи сотрудникам</p>
+                <p class="text-xs text-slate-300 mt-0.5">Живой анализ по всем контурам компании (БДР, БДДС, ФОТ, Склад, Гант, ОТиТБ)</p>
               </div>
             </div>
 
             <div class="flex flex-wrap gap-2 mt-3">
-              <button onclick="runCorpAi('stock')" class="px-3 py-1.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-purple-800/50 text-xs text-slate-200 cursor-pointer">
+              <button onclick="askDashboardAiAnalyst('executive', 'Какие главные риски по дефициту ТМЦ и остаткам на складе сейчас?', 'corpAiOutput')" class="px-3 py-1.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-purple-800/50 text-xs text-slate-200 cursor-pointer">
                 📦 Дефицит ТМЦ и склад
               </button>
-              <button onclick="runCorpAi('ks2')" class="px-3 py-1.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-purple-800/50 text-xs text-slate-200 cursor-pointer">
-                📑 Реестр работ и КС-2 / М-29
+              <button onclick="askDashboardAiAnalyst('executive', 'Дай краткую сводку по объектам: портфель, выручка КС-2, затраты БДР и маржа.', 'corpAiOutput')" class="px-3 py-1.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-purple-800/50 text-xs text-slate-200 cursor-pointer">
+                📑 Объекты и маржа БДР
               </button>
-              <button onclick="runCorpAi('otitb')" class="px-3 py-1.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-purple-800/50 text-xs text-slate-200 cursor-pointer">
-                🛡️ Допуски ОТиТБ
+              <button onclick="askDashboardAiAnalyst('executive', 'Проанализируй БДДС: остаток ДС, КЗ к оплате, ДЗ, налоги и риск кассового разрыва.', 'corpAiOutput')" class="px-3 py-1.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-purple-800/50 text-xs text-slate-200 cursor-pointer">
+                💰 БДДС и кассовый разрыв
+              </button>
+              <button onclick="askDashboardAiAnalyst('executive', 'Какие просрочки или риски по допускам ОТиТБ и графику работ (Гант) требуют внимания?', 'corpAiOutput')" class="px-3 py-1.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-purple-800/50 text-xs text-slate-200 cursor-pointer">
+                🛡️ ОТиТБ и риски Ганта
               </button>
             </div>
 
-            <div id="corpAiOutput" class="mt-4 p-4 rounded-xl bg-slate-900/90 border border-purple-800/40 text-xs text-slate-200 leading-relaxed min-h-[88px]">
-              <b class="text-purple-400">🤖 Корпоративный ИИ:</b> Нажмите на любую кнопку выше или дождитесь синхронизации данных комплекта для формирования сводки по складу, объектам, финансам и ОТиТБ.
+            <div id="corpAiOutput" class="mt-4 p-4 rounded-xl bg-slate-900/90 border border-purple-800/40 text-xs text-slate-200 leading-relaxed min-h-[88px] max-h-[260px] overflow-y-auto">
+              <b class="text-purple-400">🤖 ИИ-Аналитик (Gemini 3.5 Flash):</b> Задайте любой вопрос по показателям компании или выберите быстрый запрос выше — ответ строится по живым данным Google Таблиц.
+            </div>
+
+            <div class="flex gap-2 mt-3">
+              <input type="text" id="execAiInput" placeholder="Например: Какой объект самый затратный? Есть ли кассовый разрыв в БДДС?" class="flex-1 bg-slate-900 border border-brand-border rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-500">
+              <button id="execAiBtn" onclick="askExecAiFromInput()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer transition shrink-0">
+                🤖 Спросить ИИ
+              </button>
             </div>
           </div>
         </div>
@@ -1673,19 +1686,19 @@
               <i data-lucide="bot" class="w-5 h-5"></i>
             </div>
             <div>
-              <div class="flex items-center gap-2">
-                <h3 class="text-base font-bold text-white" id="funcAiTitle">🤖 Корпоративный ИИ-Агент подразделения</h3>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-700/60 font-semibold">ОНЛАЙН-ПОМОЩНИК СОТРУДНИКА</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base font-bold text-white" id="funcAiTitle">🤖 Корпоративный ИИ-Аналитик подразделения</h3>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-700/60 font-semibold">🔒 RBAC-ФИЛЬТР КОНТУРА • GEMINI 3.5 FLASH</span>
               </div>
-              <p class="text-xs text-slate-300 mt-0.5" id="funcAiSubtitle">Быстрые ответы по таблицам, документам, остаткам и срокам без переключения вкладок</p>
+              <p class="text-xs text-slate-300 mt-0.5" id="funcAiSubtitle">Живой ИИ-анализ строго в пределах допуска текущего контура (данные чужих служб изолированы на сервере)</p>
             </div>
           </div>
         </div>
-        <div id="funcAiPromptBox" class="p-4 rounded-xl bg-slate-900/90 border border-purple-800/40 text-xs text-slate-200 leading-relaxed mb-3"></div>
+        <div id="funcAiPromptBox" class="p-4 rounded-xl bg-slate-900/90 border border-purple-800/40 text-xs text-slate-200 leading-relaxed mb-3 max-h-[260px] overflow-y-auto"></div>
         <div class="flex gap-2">
-          <input type="text" id="funcAiInput" placeholder="Задайте вопрос Корпоративному ИИ по вашему контуру..." class="flex-1 bg-slate-900 border border-brand-border rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-500">
-          <button onclick="askFuncAi()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer transition">
-            Спросить Корпоративный ИИ
+          <input type="text" id="funcAiInput" placeholder="Задайте аналитический вопрос по вашему контуру..." class="flex-1 bg-slate-900 border border-brand-border rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-500">
+          <button id="funcAiBtn" onclick="askFuncAi()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer transition shrink-0">
+            🤖 Спросить ИИ
           </button>
         </div>
       </div>
@@ -1907,8 +1920,14 @@
       const eb = document.getElementById('erpAuthErrorBox');
       const tn = String(tnInp ? tnInp.value : '').trim().toUpperCase();
       const pin = String(inp ? inp.value : '').replace(/\s+/g, '').trim();
-      if (!/^\d{4,6}$/.test(pin)) {
-        if (eb) { eb.innerText = 'Введите Таб. № и корректный 5-значный PIN-код.'; eb.classList.remove('hidden'); }
+      if (!tn) {
+        if (eb) { eb.innerText = 'Введите ваш Табельный № (например, ТН-001 или SVC-001) и 5-значный PIN-код.'; eb.classList.remove('hidden'); }
+        if (tnInp) tnInp.focus();
+        return;
+      }
+      if (!/^\d{5}$/.test(pin)) {
+        if (eb) { eb.innerText = 'Введите корректный 5-значный PIN-код.'; eb.classList.remove('hidden'); }
+        if (inp) inp.focus();
         return;
       }
       if (tn) { try { localStorage.setItem('erp_auth_tn_v1', tn); } catch (eLs) {} }
@@ -1944,6 +1963,12 @@
                 ['reestrUrl','planUrl','scheduleResourcesUrl','finRegisterUrl','finRegUrl','tabelUrl','payrollUrl','aupPayrollUrl','aupTabelUrl','otitbUrl','otitbMatrixUrl','staffUrl','staffRegistryUrl','corrUrl','tasksCenterUrl','warehouseUrl','bddsUrl','bdrSummaryUrl','rbacUrl','securityRbacUrl','yandexDiskUrl'].forEach(k => {
                   if (c[k]) window.REAL_URLS[k] = c[k];
                 });
+                if (!window.REAL_URLS.scheduleResourcesUrl && data.scheduleContour && data.scheduleContour.sheetUrl) {
+                  window.REAL_URLS.scheduleResourcesUrl = data.scheduleContour.sheetUrl;
+                }
+                if (!window.REAL_URLS.bddsUrl && data.bddsContour && data.bddsContour.sheetUrl) {
+                  window.REAL_URLS.bddsUrl = data.bddsContour.sheetUrl;
+                }
               }
               applyLiveDashboardPayload(data, 'open');
               showMockToast('✅ Вход выполнен (' + ((data.authUser && data.authUser.fio) || 'Авторизован') + ')');
@@ -1975,11 +2000,19 @@
         keyOrUrl = "https://script.google.com/macros/s/AKfycbxHUkaMpHu1mipjoEZQpbRfo9C1L4SCkRPi0C1C3-R3yvVxUwCrnDCSDKd6FGmHVvU/exec?mode=folder_gate&client=Q-CENTER" + (objC ? ("&obj=" + encodeURIComponent(objC)) : "");
       }
       let targetUrl = REAL_URLS[keyOrUrl] || keyOrUrl;
+      if (keyOrUrl === 'scheduleResourcesUrl' && (!targetUrl || !String(targetUrl).startsWith('http'))) {
+        const ld = window._liveDashboardData || {};
+        targetUrl = (ld.company && ld.company.scheduleResourcesUrl) || (ld.scheduleContour && ld.scheduleContour.sheetUrl) || '';
+      }
+      if (keyOrUrl === 'bddsUrl' && (!targetUrl || !String(targetUrl).startsWith('http'))) {
+        const ld = window._liveDashboardData || {};
+        targetUrl = (ld.company && ld.company.bddsUrl) || (ld.bddsContour && ld.bddsContour.sheetUrl) || '';
+      }
       if (targetUrl && targetUrl.startsWith('http')) {
         window.open(targetUrl, '_blank', 'noopener');
         showMockToast('Открыто: ' + (label || targetUrl));
       } else {
-        showMockToast(label || keyOrUrl);
+        showMockToast('⚠️ Ссылка ещё загружается — нажмите «Обновить» или подождите 2 сек: ' + (label || keyOrUrl));
       }
     }
 
@@ -2929,6 +2962,12 @@
             if (c.staffUrl) window.REAL_URLS.staffRegistryUrl = c.staffUrl;
             if (c.corrUrl && !window.REAL_URLS.tasksCenterUrl) window.REAL_URLS.tasksCenterUrl = c.corrUrl;
             if (c.rbacUrl) window.REAL_URLS.securityRbacUrl = c.rbacUrl;
+            if (!window.REAL_URLS.scheduleResourcesUrl && syncedData.scheduleContour && syncedData.scheduleContour.sheetUrl) {
+              window.REAL_URLS.scheduleResourcesUrl = syncedData.scheduleContour.sheetUrl;
+            }
+            if (!window.REAL_URLS.bddsUrl && syncedData.bddsContour && syncedData.bddsContour.sheetUrl) {
+              window.REAL_URLS.bddsUrl = syncedData.bddsContour.sheetUrl;
+            }
             if (c.name) {
               document.title = c.name + ' • Ситуационный Центр 2026';
               const orgTitleEl = document.getElementById('activeOrgTitle');
@@ -4586,37 +4625,66 @@
       }
     }
 
+    function formatAiAnalystHtml_(rawText) {
+      const safe = escHtml_(String(rawText || '').trim());
+      return safe
+        .replace(/\*\*([^*]+)\*\*/g, '<b class="text-white">$1</b>')
+        .replace(/\n/g, '<br>');
+    }
+
+    async function askDashboardAiAnalyst(contour, question, targetBoxId, btnId) {
+      const q = String(question || '').trim();
+      const box = document.getElementById(targetBoxId || 'funcAiPromptBox');
+      const btn = btnId ? document.getElementById(btnId) : null;
+      if (!q || !box) return;
+      const sess = (typeof getAuthSession_ === 'function') ? getAuthSession_() : null;
+      const tok = (sess && sess.token) ? String(sess.token).trim() : '';
+      if (!tok) {
+        box.innerHTML = '<b class="text-rose-400">⛔ Требуется авторизация по Таб. № и PIN.</b>';
+        return;
+      }
+      const webAppUrl = (window.REAL_URLS && window.REAL_URLS.liveAgentWebAppUrl) || '';
+      const clientTag = getSafeClientTag_();
+      const prevBtnTxt = btn ? btn.innerText : '';
+      if (btn) { btn.disabled = true; btn.innerText = '⏳ Анализ...'; }
+      box.innerHTML = '<div class="flex items-center gap-2 text-cyan-300"><span>⏳ <b>Gemini 3.5 Flash</b> анализирует живые данные контура [' + escHtml_(String(contour || '').toUpperCase()) + '] по запросу «' + escHtml_(q) + '»...</span></div>';
+      try {
+        const resp = await fetch(webAppUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'ai_analyst', client: clientTag, token: tok, contour: contour, question: q })
+        });
+        const res = await resp.json();
+        if (res && res.ok && res.answer) {
+          const scopeBadge = res.scopeLabel ? (' • ' + escHtml_(res.scopeLabel)) : '';
+          box.innerHTML =
+            '<div class="mb-2 text-[11px] text-purple-300 font-semibold">🤖 ИИ-Аналитик (' + escHtml_(res.model || 'Gemini 3.5 Flash') + scopeBadge + ') — запрос: «' + escHtml_(q) + '»</div>' +
+            '<div class="text-slate-100 leading-relaxed">' + formatAiAnalystHtml_(res.answer) + '</div>';
+        } else {
+          box.innerHTML = '<b class="text-rose-400">' + escHtml_((res && res.error) || 'Не удалось получить ответ ИИ-аналитика.') + '</b>';
+        }
+      } catch (err) {
+        box.innerHTML = '<b class="text-rose-400">⚠️ Ошибка связи с ИИ-аналитиком: ' + escHtml_(err && err.message ? err.message : String(err)) + '</b>';
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = prevBtnTxt || '🤖 Спросить ИИ'; }
+      }
+    }
+
+    function askExecAiFromInput() {
+      const inp = document.getElementById('execAiInput');
+      if (!inp || !inp.value.trim()) return;
+      const q = inp.value.trim();
+      inp.value = '';
+      askDashboardAiAnalyst('executive', q, 'corpAiOutput', 'execAiBtn');
+    }
+
     function askFuncAi() {
       const inp = document.getElementById('funcAiInput');
-      if (!inp.value.trim()) return;
-      const safeQ = escHtml_(inp.value.trim());
-      const d = window._liveDashboardData || {};
-      const kpi = d.kpi || {};
-      const objs = d.objects || [];
-      const pc = d.productionContour || {};
-      const ot = pc.otitbMatrix || {};
-      const bdds = d.bddsContour || {};
-      const pCtx = getActivePeriodContext(d);
-      const pPay = slicePayrollByPeriod(d, pCtx);
-      const syncTs = escHtml_((d.syncMeta && d.syncMeta.syncedAt) || (d.company && d.company.lastSync) || 'сейчас');
-      const objWord = pluralRu_(objs.length, 'объект', 'объекта', 'объектов');
-      const armWord = pluralRu_(objs.length, 'индивидуальный АРМ', 'индивидуальных АРМа', 'индивидуальных АРМов');
-
-      if (window._activeDashboardKey === 'bfu') {
-        const totBdrCosts = objs.reduce((s, o) => s + (sliceObjectByPeriod(o, pCtx).bdrCosts || 0), 0);
-        const totKs2 = objs.reduce((s, o) => s + (sliceObjectByPeriod(o, pCtx).factKs2 || 0), 0);
-        const cashBal = Number(bdds.balanceFact !== undefined ? bdds.balanceFact : bdds.endingBalance) || 0;
-        const kzVal = Number(bdds.kzFact !== undefined ? bdds.kzFact : bdds.pendingPaymentsSum) || 0;
-        const dzVal = Number(bdds.dzFact) || 0;
-        const vatStr = bdds.vatRatePct !== undefined ? ('НДС ' + bdds.vatRatePct + '%') : 'НДС 22%';
-        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">📊 Сводка (Контур БФУ • срез ${syncTs}) по запросу «${safeQ}»:</b> По данным <b>БДР, Расчетов ФОТ и БДДС (${escHtml_(pCtx.shortLabel)})</b>: выручка КС-2 — <b>${formatRub(totKs2)}</b>, затраты БДР — <b>${formatRub(totBdrCosts)}</b>. Начислено ФОТ: <b>${formatRub(pPay.totalAccrued || 0)}</b> (СМР: ${formatRub(pPay.prodAccrued || 0)}, АУП: ${formatRub(pPay.aupAccrued || 0)}). Налоговый режим: <b>${escHtml_(bdds.taxRegime || 'ОСНО')} (${vatStr})</b>. Остаток ДС по БДДС: <b>${formatRub(cashBal)}</b>, КЗ к оплате: <b>${formatRub(kzVal)}</b> (${bdds.pendingPaymentsCount || 0} сч.), ДЗ: <b>${formatRub(dzVal)}</b>, статус: <b>${escHtml_(bdds.gapStatus || '🟢 норма')}</b>.`;
-      } else if (window._activeDashboardKey === 'production') {
-        const alerts = (ot.criticalAlerts || []).map(a => `${escHtml_(a.fio)} (${escHtml_(a.cert)}: ${a.daysLeft} дн.)`).join(', ') || 'нет';
-        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">📊 Сводка (Производство • срез ${syncTs}) по запросу «${safeQ}»:</b> По данным <b>Реестра работ</b> и <b>Производственного плана</b> в работе <b>${objs.length} ${objWord} (${formatMln(kpi.totalContractPortfolio || 0)})</b>. В штате СМР и АУП: <b>${(pc.staffRegistry && pc.staffRegistry.totalStaffCount) || 0} чел.</b> По <b>Светофору ОТиТБ</b> внимания требуют: <b>${alerts}</b>.`;
-      } else {
-        document.getElementById('funcAiPromptBox').innerHTML = `<b class="text-purple-400">📊 Сводка (Снабжение • срез ${syncTs}) по запросу «${safeQ}»:</b> По живым данным Google Таблиц проверены <b>Сводный склад ТМЦ (${kpi.totalWarehousePositions || 0} поз.)</b> и <b>${objs.length} ${armWord}</b> (портфель договоров <b>${formatMln(kpi.totalContractPortfolio || 0)}</b>). Дефицит к закупке: <b>${kpi.deficitItems || 0} поз.</b>, выдано в монтаж М-29: <b>${kpi.issuedM29Items || 0} поз.</b>`;
-      }
+      if (!inp || !inp.value.trim()) return;
+      const q = inp.value.trim();
       inp.value = '';
+      const contour = window._activeDashboardKey || 'production';
+      askDashboardAiAnalyst(contour, q, 'funcAiPromptBox', 'funcAiBtn');
     }
 
     function closeAllDropdowns() {
@@ -5510,6 +5578,10 @@
       if (pinInp) {
         pinInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitDashboardPinLogin(); });
       }
+      const execAiInp = document.getElementById('execAiInput');
+      if (execAiInp) execAiInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') askExecAiFromInput(); });
+      const funcAiInp = document.getElementById('funcAiInput');
+      if (funcAiInp) funcAiInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') askFuncAi(); });
       // 1. А2: Проверяем наличие сохранённой PIN-сессии или ключа &k=... — иначе показываем экран PIN-входа!
       const qsInit = new URLSearchParams(window.location.search);
       if (getAuthSession_() || (qsInit.get('k') || '').trim()) {
