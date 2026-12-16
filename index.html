@@ -139,12 +139,19 @@
         </div>
       </div>
       <p class="text-xs text-slate-300 leading-relaxed">
-        Для просмотра данных организации введите ваш персональный <b>5-значный PIN-код</b>. Доступ проверяется в <b>Матрице допусков</b> (право <code>Веб-Дашборды: Вход по PIN</code>).
+        Для просмотра данных организации введите ваш <b>Табельный №</b> и персональный <b>5-значный PIN-код</b>. Доступ проверяется в <b>Матрице допусков</b>.
       </p>
-      <div class="space-y-2">
-        <label for="erpAuthPinInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Персональный PIN-код (скрытый ввод)</label>
-        <input id="erpAuthPinInput" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="•••••"
-          class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 text-white text-center text-xl tracking-[0.5em] font-mono outline-none transition" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <label for="erpAuthTnInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Табельный №</label>
+          <input id="erpAuthTnInput" type="text" autocomplete="username" placeholder="ТН-001"
+            class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 text-white text-center text-base font-mono uppercase outline-none transition" />
+        </div>
+        <div class="space-y-1.5">
+          <label for="erpAuthPinInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">PIN-код (5 цифр)</label>
+          <input id="erpAuthPinInput" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="•••••"
+            class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 text-white text-center text-xl tracking-[0.4em] font-mono outline-none transition" />
+        </div>
       </div>
       <div id="erpAuthErrorBox" class="hidden p-3 rounded-xl bg-rose-950/70 border border-rose-700/60 text-xs text-rose-200"></div>
       <button id="erpAuthSubmitBtn" onclick="submitDashboardPinLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-600/30 cursor-pointer transition">
@@ -1832,8 +1839,13 @@
         if (errMsg) { eb.innerText = errMsg; eb.classList.remove('hidden'); }
         else { eb.classList.add('hidden'); }
       }
+      const tnInp = document.getElementById('erpAuthTnInput');
+      if (tnInp && !tnInp.value) {
+        try { tnInp.value = localStorage.getItem('erp_auth_tn_v1') || ''; } catch (eLs) {}
+      }
       const inp = document.getElementById('erpAuthPinInput');
-      if (inp) setTimeout(() => inp.focus(), 60);
+      if (tnInp && !tnInp.value) setTimeout(() => tnInp.focus(), 60);
+      else if (inp) setTimeout(() => inp.focus(), 60);
     }
 
     function hideAuthOverlay_(userObj) {
@@ -1853,14 +1865,19 @@
           allowedDashboards: userObj.allowedDashboards
         };
         if (typeof updateNavigationVisibility === 'function') updateNavigationVisibility(window.currentUser);
-        // 🛡️ Аудит №29: сохраняем текущую активную вкладку при обновлении (если она разрешена пользователю!)
-        const curDash = window._activeDashboardKey;
+        // 🛡️ Аудит №29 + О14: уважаем URL-параметр ?dashboard=supply/production/bfu, если вкладка разрешена пользователю!
+        const qsDash = new URLSearchParams(window.location.search).get('dashboard') || new URLSearchParams(window.location.search).get('role') || '';
+        const curDash = qsDash || window._activeDashboardKey;
         const targetDash = (curDash && userObj.allowedDashboards.includes(curDash))
           ? curDash
           : (userObj.allowedDashboards.includes('executive') ? 'executive' : userObj.allowedDashboards[0]);
         if (typeof _origSwitchDashboard === 'function') {
           _origSwitchDashboard(targetDash);
         }
+      }
+      // 🛡️ Аудит Н02: загружаем ленту протоколов ТОЛЬКО после авторизации с токеном сессии!
+      if (typeof loadProtocolsFeed === 'function') {
+        setTimeout(() => loadProtocolsFeed(false), 120);
       }
     }
 
@@ -1884,18 +1901,21 @@
     }
 
     async function submitDashboardPinLogin() {
+      const tnInp = document.getElementById('erpAuthTnInput');
       const inp = document.getElementById('erpAuthPinInput');
       const btn = document.getElementById('erpAuthSubmitBtn');
       const eb = document.getElementById('erpAuthErrorBox');
+      const tn = String(tnInp ? tnInp.value : '').trim().toUpperCase();
       const pin = String(inp ? inp.value : '').replace(/\s+/g, '').trim();
       if (!/^\d{4,6}$/.test(pin)) {
-        if (eb) { eb.innerText = 'Введите корректный 5-значный PIN-код.'; eb.classList.remove('hidden'); }
+        if (eb) { eb.innerText = 'Введите Таб. № и корректный 5-значный PIN-код.'; eb.classList.remove('hidden'); }
         return;
       }
+      if (tn) { try { localStorage.setItem('erp_auth_tn_v1', tn); } catch (eLs) {} }
       if (eb) eb.classList.add('hidden');
-      if (btn) { btn.disabled = true; btn.innerText = '⏳ Проверка PIN и Матрицы допусков...'; }
+      if (btn) { btn.disabled = true; btn.innerText = '⏳ Проверка Таб. № + PIN и RBAC...'; }
       try {
-        // 🔒 Аудит №15: передаём PIN скрытым POST-запросом (никогда в URL!) и получаем временный sessionToken
+        // 🔒 Аудит Н03: передаём Таб. № + PIN скрытым POST-запросом (никогда в URL!) и получаем подписанный sessionToken
         const webAppUrl = (window.REAL_URLS && window.REAL_URLS.liveAgentWebAppUrl) || '';
         const clientTag = getSafeClientTag_();
         let postOk = false;
@@ -1904,7 +1924,7 @@
             const resp = await fetch(webAppUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ action: 'auth', client: clientTag, pin: pin, includeData: true })
+              body: JSON.stringify({ action: 'auth', client: clientTag, tn: tn, pin: pin, includeData: true })
             });
             const data = await resp.json();
             if (data && data.authRequired) {
@@ -2150,10 +2170,10 @@
               <div><span class="text-slate-400 block text-[10px]">Прибыль</span><b class="${margin >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${formatRub(margin)}</b></div>
             </div>
             <div class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-slate-800/60 text-[10px]">
-              <button onclick="openRealUrl('${liveObj.armUrl || ''}', 'АРМ Снабжения [${code}]')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer">📦 АРМ ↗</button>
-              <button onclick="openRealUrl('${liveObj.bdrUrl || ''}', 'БДР [${code}]')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 cursor-pointer">📊 БДР ↗</button>
-              <button onclick="openRealUrl('${liveObj.ks2FolderUrl || ''}', 'Папка КС-2/3 [${code}]')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">📁 КС-2/3 ↗</button>
-              <button onclick="openRealUrl('${liveObj.deliveryFolderUrl || ''}', 'Папка Поставки [${code}]')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 cursor-pointer">🚚 Поставка ↗</button>
+              <button data-act="openRealUrl" data-a1="${escHtml_(liveObj.armUrl || '')}" data-a2="${escHtml_(`АРМ Снабжения [${code}]`)}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer">📦 АРМ ↗</button>
+              <button data-act="openRealUrl" data-a1="${escHtml_(liveObj.bdrUrl || '')}" data-a2="${escHtml_(`БДР [${code}]`)}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 cursor-pointer">📊 БДР ↗</button>
+              <button data-act="openRealUrl" data-a1="${escHtml_(liveObj.ks2FolderUrl || '')}" data-a2="${escHtml_(`Папка КС-2/3 [${code}]`)}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">📁 КС-2/3 ↗</button>
+              <button data-act="openRealUrl" data-a1="${escHtml_(liveObj.deliveryFolderUrl || '')}" data-a2="${escHtml_(`Папка Поставки [${code}]`)}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 cursor-pointer">🚚 Поставка ↗</button>
             </div>
           </div>
         `;
@@ -2341,7 +2361,7 @@
             <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400"></i>
           </div>
           ${objects.map(o => `
-            <div class="p-2 rounded-lg hover:bg-slate-800 text-xs text-slate-200 flex items-center justify-between cursor-pointer" onclick="openRealUrl('${escHtml_(o.armUrl || '')}', 'АРМ Снабжения и КС-2 [${escHtml_(o.code)}]')">
+            <div class="p-2 rounded-lg hover:bg-slate-800 text-xs text-slate-200 flex items-center justify-between cursor-pointer" data-act="openRealUrl" data-a1="${escHtml_(escHtml_(o.armUrl || ''))}" data-a2="${escHtml_(`АРМ Снабжения и КС-2 [${escHtml_(o.code)}]`)}">
               <span>📦 АРМ комплектации [${escHtml_(o.code)}] ${escHtml_(o.name)}</span>
               <i data-lucide="external-link" class="w-3.5 h-3.5 text-cyan-400"></i>
             </div>
@@ -2503,7 +2523,7 @@
       if (elKpd) elKpd.innerText = `КПД БРИГАД: ${smrPctLabor}%`;
       if (elPctSmr) elPctSmr.innerText = `● Объекты СМР: ${smrPctLabor}%`;
       if (elPctBase) elPctBase.innerText = `● База: ${basePctLabor}%`;
-      if (elPctAbs) elPctAbs.innerText = `● Отпуска/БЛ: 0.0%`;
+      if (elPctAbs) elPctAbs.innerText = '';
       if (elBarSmr) elBarSmr.style.width = `${smrPctLabor}%`;
       if (elBarBase) elBarBase.style.width = `${basePctLabor}%`;
       if (elSmrH) elSmrH.innerText = `${combatH} ч.`;
@@ -2584,7 +2604,7 @@
             const hrsLabel = e.hours > 0 ? `${e.hours} ч.` : '0 ч.';
             const accLabel = e.accrued > 0 ? formatRub(e.accrued) : '0 ₽';
             return `
-              <tr class="hover:bg-slate-800/40 cursor-pointer" onclick="openRealUrl('${e.otitbUrl}', '${e.fio || 'Сотрудник'}')">
+              <tr class="hover:bg-slate-800/40 cursor-pointer" data-act="openRealUrl" data-a1="${escHtml_(e.otitbUrl || '')}" data-a2="${escHtml_(e.fio || 'Сотрудник')}">
                 <th class="py-2.5 px-3 font-semibold text-white">${e.fio || '—'} <span class="text-slate-400 font-normal block text-[10px]">${e.role}${e.month ? (' • ' + e.month) : ''}</span></th>
                 <td class="py-2.5 px-2 text-cyan-300 font-mono-num">${e.tabNo || 'СМР'}</td>
                 <td class="py-2.5 px-2 text-center font-mono-num text-white">${hrsLabel}</td>
@@ -2738,7 +2758,7 @@
               </div>
               <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center justify-between text-xs">
                 <span class="font-mono-num text-cyan-300 font-semibold">${m.stat}</span>
-                <button onclick="openRealUrl('${m.urlKey || 'rootDriveUrl'}', '${m.title}')" class="text-white bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-lg border border-slate-600 cursor-pointer">Открыть таблицу ↗</button>
+                <button data-act="openRealUrl" data-a1="${escHtml_(m.urlKey || 'rootDriveUrl')}" data-a2="${escHtml_(m.title || '')}" class="text-white bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-lg border border-slate-600 cursor-pointer">Открыть таблицу ↗</button>
               </div>
             </div>
           `).join('');
@@ -3129,11 +3149,11 @@
             ? `<div class="mt-2 p-2 rounded-lg bg-rose-950/30 border border-rose-800/50 text-[11px] text-rose-200"><b>Дефицит ТМЦ:</b> ${o.criticalTmc.join(' • ')}</div>`
             : '';
           const folderBtns = [
-            o.bdrUrl ? `<button onclick="openRealUrl('${o.bdrUrl}', 'БДР [${o.code}] ${o.name}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">📊 БДР ↗</button>` : '',
-            o.deliveryFolderUrl ? `<button onclick="openRealUrl('${o.deliveryFolderUrl}', 'Папка Поставка [${o.code}]')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 cursor-pointer">🚚 Поставка ↗</button>` : '',
-            o.updFolderUrl ? `<button onclick="openRealUrl('${o.updFolderUrl}', 'Счета и УПД Поставщиков [${o.code}]')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 cursor-pointer">🧾 Счета и УПД ↗</button>` : '',
-            o.m29FolderUrl ? `<button onclick="openRealUrl('${o.m29FolderUrl}', 'Акты М-29 в монтаж [${o.code}]')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">🛠️ Акты М-29 ↗</button>` : '',
-            o.folderUrl ? `<button onclick="openRealUrl('${o.folderUrl}', 'Папка объекта [${o.code}]')" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">📁 Папка объекта ↗</button>` : ''
+            o.bdrUrl ? `<button data-act="openRealUrl" data-a1="${escHtml_(`${o.bdrUrl}`)}" data-a2="${escHtml_(`БДР [${o.code}] ${o.name}`)}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">📊 БДР ↗</button>` : '',
+            o.deliveryFolderUrl ? `<button data-act="openRealUrl" data-a1="${escHtml_(`${o.deliveryFolderUrl}`)}" data-a2="${escHtml_(`Папка Поставка [${o.code}]`)}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 cursor-pointer">🚚 Поставка ↗</button>` : '',
+            o.updFolderUrl ? `<button data-act="openRealUrl" data-a1="${escHtml_(`${o.updFolderUrl}`)}" data-a2="${escHtml_(`Счета и УПД Поставщиков [${o.code}]`)}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 cursor-pointer">🧾 Счета и УПД ↗</button>` : '',
+            o.m29FolderUrl ? `<button data-act="openRealUrl" data-a1="${escHtml_(`${o.m29FolderUrl}`)}" data-a2="${escHtml_(`Акты М-29 в монтаж [${o.code}]`)}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">🛠️ Акты М-29 ↗</button>` : '',
+            o.folderUrl ? `<button data-act="openRealUrl" data-a1="${escHtml_(`${o.folderUrl}`)}" data-a2="${escHtml_(`Папка объекта [${o.code}]`)}" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">📁 Папка объекта ↗</button>` : ''
           ].filter(Boolean).join('');
           return `
             <div class="p-4 rounded-2xl bg-brand-card/90 border border-brand-border hover:border-cyan-500/50 transition flex flex-col justify-between">
@@ -3180,7 +3200,7 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-1.5 mt-3 pt-2.5 border-t border-slate-800/80 text-[11px]">
-                <button onclick="openRealUrl('${o.armUrl}', 'АРМ Снабжения и КС-2 [${o.code}] ${o.name}')" class="px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold cursor-pointer flex items-center gap-1">
+                <button data-act="openRealUrl" data-a1="${escHtml_(`${o.armUrl}`)}" data-a2="${escHtml_(`АРМ Снабжения и КС-2 [${o.code}] ${o.name}`)}" class="px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold cursor-pointer flex items-center gap-1">
                   <span>📦 АРМ Снабжения</span>
                   <i data-lucide="external-link" class="w-3 h-3"></i>
                 </button>
@@ -3310,7 +3330,7 @@
         }
 
         movTbody.innerHTML = combinedRows.slice(0, 12).map(row => `
-          <tr class="hover:bg-slate-800/40 cursor-pointer" onclick="openRealUrl('${row.url}', '${row.doc}')">
+          <tr class="hover:bg-slate-800/40 cursor-pointer" data-act="openRealUrl" data-a1="${escHtml_(`${row.url}`)}" data-a2="${escHtml_(`${row.doc}`)}">
             <th class="py-2.5 px-3 font-semibold text-white">
               <span class="text-cyan-300 font-mono-num text-[11px] block">${row.doc}</span>
               <span class="text-slate-400 font-normal text-[10px]">${row.sub}</span>
@@ -3347,9 +3367,9 @@
                 <p class="text-[11px] text-slate-400 mt-0.5">Куда ляжет после проверки: <span class="text-cyan-300">${st.targetTables}</span></p>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-[11px]">
-                <button onclick="openRealUrl('${st.fileUrl}', 'Исходный файл в подпапке')" class="text-sky-300 hover:underline cursor-pointer">📄 Открыть исходный файл ↗</button>
+                <button data-act="openRealUrl" data-a1="${escHtml_(`${st.fileUrl}`)}" data-a2="Исходный файл в подпапке" class="text-sky-300 hover:underline cursor-pointer">📄 Открыть исходный файл ↗</button>
                 <div class="flex items-center gap-1.5">
-                  <button onclick="openRealUrl('${st.targetSheetUrl}', 'Принять документ к учету и действию')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">✅ Принять к учету ↗</button>
+                  <button data-act="openRealUrl" data-a1="${escHtml_(`${st.targetSheetUrl}`)}" data-a2="Принять документ к учету и действию" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">✅ Принять к учету ↗</button>
                   <button onclick="showMockToast('Файл помечен как случайный/черновик и исключен из разноски в таблицы')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-950 text-rose-300 border border-slate-700 cursor-pointer">🚫 Случайный файл</button>
                 </div>
               </div>
@@ -3617,7 +3637,7 @@
               ? `<span class="px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/50 text-[9.5px]">🏗️ Автовышка</span>`
               : '';
             return `
-              <div onclick="setScheduleObjFilter('${o.code}')" class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 hover:border-cyan-400/70 hover:bg-slate-900 transition cursor-pointer group">
+              <div data-act="setScheduleObjFilter" data-a1="${escHtml_(`${o.code}`)}" class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 hover:border-cyan-400/70 hover:bg-slate-900 transition cursor-pointer group">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div class="flex items-center gap-1.5 min-w-0">
                     <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono-num text-[10px] font-bold shrink-0">${o.code}</span>
@@ -3794,41 +3814,6 @@
       try { lucide.createIcons(); } catch (eIc) {}
     }
 
-    function openEmployeeQrModal(tabNo, fio) {
-      const cleanTn = String(tabNo || '').replace(/^ТН-/i, '').trim();
-      const baseAgentUrl = 'https://script.google.com/macros/s/AKfycbxHUkaMpHu1mipjoEZQpbRfo9C1L4SCkRPi0C1C3-R3yvVxUwCrnDCSDKd6FGmHVvU/exec';
-      const badgeUrl = `${baseAgentUrl}?mode=otitb_badge&client=Q-CENTER&tn=${encodeURIComponent(cleanTn)}`;
-      let modal = document.getElementById('otitbPersonalQrModal');
-      if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'otitbPersonalQrModal';
-        modal.className = 'fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4';
-        modal.innerHTML = `
-          <div class="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-950/60">
-              <div class="text-sm font-bold text-white" id="otitbQrModalTitle">🛡️ Личный QR-бейдж ОТиТБ</div>
-              <button onclick="closeEmployeeQrModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
-            </div>
-            <iframe id="otitbQrModalFrame" class="w-full h-[540px] border-0 bg-slate-950"></iframe>
-          </div>`;
-        modal.onclick = closeEmployeeQrModal;
-        document.body.appendChild(modal);
-      }
-      document.getElementById('otitbQrModalTitle').innerText = `🛡️ Личный QR-бейдж • ${fio || ('ТН-' + cleanTn)}`;
-      document.getElementById('otitbQrModalFrame').src = badgeUrl;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeEmployeeQrModal() {
-      const modal = document.getElementById('otitbPersonalQrModal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        const fr = document.getElementById('otitbQrModalFrame');
-        if (fr) fr.src = 'about:blank';
-      }
-    }
 
     // ШАГ 2: ЖИВОЙ РЕНДЕР ДАШБОРДА №2 (КОНТУР ПРОИЗВОДСТВА, СМР, ТАБЕЛЯ И ОТиТБ)
     function renderProductionContourLive(triggerLabel) {
@@ -3967,7 +3952,7 @@
                     <span class="text-xs font-bold font-mono-num text-white block">${o.contractSumMln}</span>
                     <span class="text-[9px] text-cyan-400 font-mono-num">БДР яч. В7</span>
                   </div>
-                  <button onclick="openObjectHistoryModal('${o.code}')" class="px-2 py-0.5 rounded-lg bg-purple-950 hover:bg-purple-900 text-purple-300 border border-purple-800 text-[10px] font-semibold cursor-pointer transition shadow-sm" title="Сквозной график выполнения СМР/ПНР и ТМЦ (все годы)">📜 История</button>
+                  <button data-act="openObjectHistoryModal" data-a1="${escHtml_(`${o.code}`)}" class="px-2 py-0.5 rounded-lg bg-purple-950 hover:bg-purple-900 text-purple-300 border border-purple-800 text-[10px] font-semibold cursor-pointer transition shadow-sm" title="Сквозной график выполнения СМР/ПНР и ТМЦ (все годы)">📜 История</button>
                 </div>
               </div>
 
@@ -4060,19 +4045,19 @@
 
             <!-- 7. КНОПКИ ПЕРЕХОДА (5 ШТУК) -->
             <div class="pt-2 border-t border-brand-border/60 grid grid-cols-5 gap-1 text-[10px]">
-              <button onclick="openRealUrl('${o.folderUrl}', 'Папка объекта [${o.code}] Q-CENTER')" class="py-1 px-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-center font-medium cursor-pointer transition truncate" title="Открыть папку объекта на Google Диске Q-CENTER">📁 Папка</button>
-              <button onclick="openRealUrl('${o.planUrl}', 'План СМР [${o.code}] Q-CENTER')" class="py-1 px-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-center font-medium cursor-pointer transition truncate" title="Открыть график План СМР Q-CENTER">📅 План</button>
+              <button data-act="openRealUrl" data-a1="${escHtml_(`${o.folderUrl}`)}" data-a2="${escHtml_(`Папка объекта [${o.code}] Q-CENTER`)}" class="py-1 px-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-center font-medium cursor-pointer transition truncate" title="Открыть папку объекта на Google Диске Q-CENTER">📁 Папка</button>
+              <button data-act="openRealUrl" data-a1="${escHtml_(`${o.planUrl}`)}" data-a2="${escHtml_(`План СМР [${o.code}] Q-CENTER`)}" class="py-1 px-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-center font-medium cursor-pointer transition truncate" title="Открыть график План СМР Q-CENTER">📅 План</button>
               ${o.bdrUrl ? `
-                <button onclick="openRealUrl('${o.bdrUrl}', 'БДР [${o.code}] Q-CENTER')" class="py-1 px-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-center font-medium cursor-pointer transition truncate" title="Открыть БДР [${o.code}] Q-CENTER">📊 БДР</button>
+                <button data-act="openRealUrl" data-a1="${escHtml_(`${o.bdrUrl}`)}" data-a2="${escHtml_(`БДР [${o.code}] Q-CENTER`)}" class="py-1 px-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-center font-medium cursor-pointer transition truncate" title="Открыть БДР [${o.code}] Q-CENTER">📊 БДР</button>
               ` : `
-                <button onclick="showMockToast('Файл БДР в папке объекта [${o.code}] отсутствует');" class="py-1 px-0.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-500 border border-slate-800 text-center font-medium cursor-pointer transition truncate" title="Файл БДР в папке объекта отсутствует">📊 БДР (—)</button>
+                <button data-act="showMockToast" data-a1="${escHtml_(`Файл БДР в папке объекта [${o.code}] отсутствует`)}" class="py-1 px-0.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-500 border border-slate-800 text-center font-medium cursor-pointer transition truncate" title="Файл БДР в папке объекта отсутствует">📊 БДР (—)</button>
               `}
               ${o.armUrl ? `
-                <button onclick="openRealUrl('${o.armUrl}', 'АРМ ТМЦ [${o.code}] Q-CENTER')" class="py-1 px-0.5 rounded-lg bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-800 text-center font-medium cursor-pointer transition truncate" title="Открыть АРМ ТМЦ и комплектацию Q-CENTER">📦 АРМ ТМЦ</button>
+                <button data-act="openRealUrl" data-a1="${escHtml_(`${o.armUrl}`)}" data-a2="${escHtml_(`АРМ ТМЦ [${o.code}] Q-CENTER`)}" class="py-1 px-0.5 rounded-lg bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-800 text-center font-medium cursor-pointer transition truncate" title="Открыть АРМ ТМЦ и комплектацию Q-CENTER">📦 АРМ ТМЦ</button>
               ` : `
-                <button onclick="showMockToast('Файл АРМ в папке объекта [${o.code}] отсутствует');" class="py-1 px-0.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-500 border border-slate-800 text-center font-medium cursor-pointer transition truncate" title="Файл АРМ в папке объекта отсутствует">📦 АРМ (—)</button>
+                <button data-act="showMockToast" data-a1="${escHtml_(`Файл АРМ в папке объекта [${o.code}] отсутствует`)}" class="py-1 px-0.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-500 border border-slate-800 text-center font-medium cursor-pointer transition truncate" title="Файл АРМ в папке объекта отсутствует">📦 АРМ (—)</button>
               `}
-              <button onclick="openRealUrl('${o.payrollUrl}', 'АРМ Начисления [${o.code}] Q-CENTER')" class="py-1 px-0.5 rounded-lg bg-indigo-950 hover:bg-indigo-900 text-indigo-300 border border-indigo-800 text-center font-medium cursor-pointer transition truncate" title="Открыть АРМ Начисления 2026 (Расчеты с персоналом Q-CENTER)">💳 АРМ Начисления</button>
+              <button data-act="openRealUrl" data-a1="${escHtml_(`${o.payrollUrl}`)}" data-a2="${escHtml_(`АРМ Начисления [${o.code}] Q-CENTER`)}" class="py-1 px-0.5 rounded-lg bg-indigo-950 hover:bg-indigo-900 text-indigo-300 border border-indigo-800 text-center font-medium cursor-pointer transition truncate" title="Открыть АРМ Начисления 2026 (Расчеты с персоналом Q-CENTER)">💳 АРМ Начисления</button>
             </div>
           </div>
         `).join("");
@@ -4136,10 +4121,10 @@
               </td>
               <td class="py-3 px-3 text-right">
                 <div class="flex flex-wrap items-center justify-end gap-1">
-                  <button onclick="openObjectHistoryModal('${o.code}')" class="px-2 py-1 rounded bg-purple-950 hover:bg-purple-900 text-purple-300 border border-purple-800 text-[11px] font-semibold cursor-pointer transition" title="Открыть сквозной график объекта СМР/ПНР и ТМЦ (План и Факт)">📜 История ↗</button>
-                  <button onclick="openRealUrl('${o.folderUrl}', 'Папка объекта [${o.code}] ${o.name}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-[11px] font-semibold cursor-pointer" title="Открыть папки объекта по PIN">📁 Папка ↗</button>
-                  <button onclick="openRealUrl('${o.planDeepLink || REAL_URLS.planUrl}', 'Строка объекта [${o.code}] в Производственном плане 2026')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] font-semibold cursor-pointer">📅 План ↗</button>
-                  <button onclick="openRealUrl('${o.armUrl}', 'АРМ комплектации и М-29 [${o.code}]')" class="px-2 py-1 rounded bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-800 text-[11px] font-semibold cursor-pointer">📦 АРМ/М-29 ↗</button>
+                  <button data-act="openObjectHistoryModal" data-a1="${escHtml_(`${o.code}`)}" class="px-2 py-1 rounded bg-purple-950 hover:bg-purple-900 text-purple-300 border border-purple-800 text-[11px] font-semibold cursor-pointer transition" title="Открыть сквозной график объекта СМР/ПНР и ТМЦ (План и Факт)">📜 История ↗</button>
+                  <button data-act="openRealUrl" data-a1="${escHtml_(`${o.folderUrl}`)}" data-a2="${escHtml_(`Папка объекта [${o.code}] ${o.name}`)}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-[11px] font-semibold cursor-pointer" title="Открыть папки объекта по PIN">📁 Папка ↗</button>
+                  <button data-act="openRealUrl" data-a1="${escHtml_(`${o.planDeepLink || REAL_URLS.planUrl}`)}" data-a2="${escHtml_(`Строка объекта [${o.code}] в Производственном плане 2026`)}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] font-semibold cursor-pointer">📅 План ↗</button>
+                  <button data-act="openRealUrl" data-a1="${escHtml_(`${o.armUrl}`)}" data-a2="${escHtml_(`АРМ комплектации и М-29 [${o.code}]`)}" class="px-2 py-1 rounded bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-800 text-[11px] font-semibold cursor-pointer">📦 АРМ/М-29 ↗</button>
                 </div>
               </td>
             </tr>
@@ -4186,7 +4171,7 @@
             const rowBg = isTotal ? 'bg-slate-800/40' : '';
             const titleCol = isObj ? 'text-cyan-300' : (isTotal ? 'text-emerald-300' : 'text-white');
             return `
-              <tr class="hover:bg-slate-800/40 cursor-pointer ${rowBg}" onclick="openRealUrl('tabelUrl', '${String(w.indicator || '').replace(/'/g, '')}')">
+              <tr class="hover:bg-slate-800/40 cursor-pointer ${rowBg}" data-act="openRealUrl" data-a1="tabelUrl" data-a2="${escHtml_(String(w.indicator || ''))}">
                 <th class="py-2 px-3 font-semibold ${titleCol}">${w.indicator}</th>
                 <td class="py-2 px-2 text-right whitespace-nowrap">${fmtWfCell(w.all, false)}</td>
                 <td class="py-2 px-2 text-right whitespace-nowrap">${fmtWfCell(w.month, false)}</td>
@@ -4208,7 +4193,7 @@
               ? `<span class="px-1.5 py-0.5 rounded bg-amber-950/70 text-amber-300 border border-amber-700/60 font-mono-num font-bold" title="${a.todayDetails || ''}">${a.todayPeople} чел. (${a.todayMaxDays} дн.)</span>`
               : `<span class="text-slate-500">0</span>`;
             return `
-              <tr class="hover:bg-slate-800/40 cursor-pointer" onclick="openRealUrl('tabelUrl', '${a.title}')">
+              <tr class="hover:bg-slate-800/40 cursor-pointer" data-act="openRealUrl" data-a1="tabelUrl" data-a2="${escHtml_(`${a.title}`)}">
                 <th class="py-1.5 px-3 font-medium text-slate-200">${a.title}</th>
                 <td class="py-1.5 px-2 text-right font-mono-num text-slate-200">${a.monthPeople || 0}</td>
                 <td class="py-1.5 px-2 text-right font-mono-num text-slate-200">${a.weekPeople || 0}</td>
@@ -4283,7 +4268,7 @@
           const safeTn = String(e.tabNo || '').replace(/'/g, '');
           const safeFio = String(e.fio || '').replace(/'/g, '');
           return `
-            <tr class="hover:bg-slate-800/40 cursor-pointer" onclick="openEmployeeQrModal('${safeTn}', '${safeFio}')">
+            <tr class="hover:bg-slate-800/40 cursor-pointer" data-act="openEmployeeQrModal" data-a1="${escHtml_(`${safeTn}`)}" data-a2="${escHtml_(`${safeFio}`)}">
               <th class="py-2.5 px-3 font-semibold text-white">
                 <span class="font-mono-num text-cyan-300 text-[11px] block">Таб. №${e.tabNo}</span>
                 <span>${e.fio}</span>
@@ -4309,41 +4294,6 @@
       lucide.createIcons();
     }
 
-    function openEmployeeQrModal(tabNo, fio) {
-      const cleanTn = String(tabNo || '').replace(/^ТН-/i, '').trim();
-      const baseAgentUrl = 'https://script.google.com/macros/s/AKfycbxHUkaMpHu1mipjoEZQpbRfo9C1L4SCkRPi0C1C3-R3yvVxUwCrnDCSDKd6FGmHVvU/exec';
-      const badgeUrl = `${baseAgentUrl}?mode=otitb_badge&client=Q-CENTER&tn=${encodeURIComponent(cleanTn)}`;
-      let modal = document.getElementById('otitbPersonalQrModal');
-      if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'otitbPersonalQrModal';
-        modal.className = 'fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4';
-        modal.innerHTML = `
-          <div class="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-950/60">
-              <div class="text-sm font-bold text-white" id="otitbQrModalTitle">🛡️ Личный QR-бейдж ОТиТБ</div>
-              <button onclick="closeEmployeeQrModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
-            </div>
-            <iframe id="otitbQrModalFrame" class="w-full h-[540px] border-0 bg-slate-950"></iframe>
-          </div>`;
-        modal.onclick = closeEmployeeQrModal;
-        document.body.appendChild(modal);
-      }
-      document.getElementById('otitbQrModalTitle').innerText = `🛡️ Личный QR-бейдж • ${fio || ('ТН-' + cleanTn)}`;
-      document.getElementById('otitbQrModalFrame').src = badgeUrl;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeEmployeeQrModal() {
-      const modal = document.getElementById('otitbPersonalQrModal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        const fr = document.getElementById('otitbQrModalFrame');
-        if (fr) fr.src = 'about:blank';
-      }
-    }
 
     // Детальное наполнение 3 функциональных дашбордов (включая Реестр работ в Производстве и Корпоративный ИИ в каждом!)
     const FUNC_CONTOURS = {
@@ -4453,7 +4403,7 @@
               </div>
               <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center justify-between text-xs">
                 <span class="font-mono-num text-cyan-300 font-semibold">${m.stat}</span>
-                <button onclick="openRealUrl('${m.urlKey || 'rootDriveUrl'}', '${m.title}')" class="text-white bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-lg border border-slate-600 cursor-pointer">Открыть таблицу ↗</button>
+                <button data-act="openRealUrl" data-a1="${escHtml_(m.urlKey || 'rootDriveUrl')}" data-a2="${escHtml_(m.title || '')}" class="text-white bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-lg border border-slate-600 cursor-pointer">Открыть таблицу ↗</button>
               </div>
             </div>
           `).join('');
@@ -4503,41 +4453,6 @@
       lucide.createIcons();
     }
 
-    function openEmployeeQrModal(tabNo, fio) {
-      const cleanTn = String(tabNo || '').replace(/^ТН-/i, '').trim();
-      const baseAgentUrl = 'https://script.google.com/macros/s/AKfycbxHUkaMpHu1mipjoEZQpbRfo9C1L4SCkRPi0C1C3-R3yvVxUwCrnDCSDKd6FGmHVvU/exec';
-      const badgeUrl = `${baseAgentUrl}?mode=otitb_badge&client=Q-CENTER&tn=${encodeURIComponent(cleanTn)}`;
-      let modal = document.getElementById('otitbPersonalQrModal');
-      if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'otitbPersonalQrModal';
-        modal.className = 'fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4';
-        modal.innerHTML = `
-          <div class="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-950/60">
-              <div class="text-sm font-bold text-white" id="otitbQrModalTitle">🛡️ Личный QR-бейдж ОТиТБ</div>
-              <button onclick="closeEmployeeQrModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
-            </div>
-            <iframe id="otitbQrModalFrame" class="w-full h-[540px] border-0 bg-slate-950"></iframe>
-          </div>`;
-        modal.onclick = closeEmployeeQrModal;
-        document.body.appendChild(modal);
-      }
-      document.getElementById('otitbQrModalTitle').innerText = `🛡️ Личный QR-бейдж • ${fio || ('ТН-' + cleanTn)}`;
-      document.getElementById('otitbQrModalFrame').src = badgeUrl;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeEmployeeQrModal() {
-      const modal = document.getElementById('otitbPersonalQrModal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        const fr = document.getElementById('otitbQrModalFrame');
-        if (fr) fr.src = 'about:blank';
-      }
-    }
 
     function renderBfuContourLive() {
       const d = window._liveDashboardData || {};
@@ -4657,7 +4572,7 @@
             const mPct = sl.factKs2 > 0 ? ((sl.margin / sl.factKs2) * 100).toFixed(1) + '%' : 'Нет выручки';
             const cleanNm = String(o.name || '').replace(new RegExp('^\\[' + String(o.code).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\]\\s*', 'i'), '').trim();
             return `
-              <tr class="hover:bg-slate-800/40 cursor-pointer" onclick="openRealUrl('${escHtml_(o.bdrUrl || 'bdrSummaryUrl')}', 'БДР [${escHtml_(o.code)}]')">
+              <tr class="hover:bg-slate-800/40 cursor-pointer" data-act="openRealUrl" data-a1="${escHtml_(escHtml_(o.bdrUrl || 'bdrSummaryUrl'))}" data-a2="${escHtml_(`БДР [${escHtml_(o.code)}]`)}">
                 <td class="py-2.5 px-2 font-semibold text-white"><span class="text-cyan-300 font-mono-num mr-1">[${escHtml_(o.code)}]</span>${escHtml_(cleanNm || o.code)}</td>
                 <td class="py-2.5 px-2 text-right font-mono-num text-slate-200">${formatMln(sl.contract)}</td>
                 <td class="py-2.5 px-2 text-right font-mono-num text-cyan-300">${formatRub(sl.factKs2)}</td>
@@ -4753,41 +4668,6 @@
       lucide.createIcons();
     }
 
-    function openEmployeeQrModal(tabNo, fio) {
-      const cleanTn = String(tabNo || '').replace(/^ТН-/i, '').trim();
-      const baseAgentUrl = 'https://script.google.com/macros/s/AKfycbxHUkaMpHu1mipjoEZQpbRfo9C1L4SCkRPi0C1C3-R3yvVxUwCrnDCSDKd6FGmHVvU/exec';
-      const badgeUrl = `${baseAgentUrl}?mode=otitb_badge&client=Q-CENTER&tn=${encodeURIComponent(cleanTn)}`;
-      let modal = document.getElementById('otitbPersonalQrModal');
-      if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'otitbPersonalQrModal';
-        modal.className = 'fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4';
-        modal.innerHTML = `
-          <div class="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-950/60">
-              <div class="text-sm font-bold text-white" id="otitbQrModalTitle">🛡️ Личный QR-бейдж ОТиТБ</div>
-              <button onclick="closeEmployeeQrModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
-            </div>
-            <iframe id="otitbQrModalFrame" class="w-full h-[540px] border-0 bg-slate-950"></iframe>
-          </div>`;
-        modal.onclick = closeEmployeeQrModal;
-        document.body.appendChild(modal);
-      }
-      document.getElementById('otitbQrModalTitle').innerText = `🛡️ Личный QR-бейдж • ${fio || ('ТН-' + cleanTn)}`;
-      document.getElementById('otitbQrModalFrame').src = badgeUrl;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeEmployeeQrModal() {
-      const modal = document.getElementById('otitbPersonalQrModal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        const fr = document.getElementById('otitbQrModalFrame');
-        if (fr) fr.src = 'about:blank';
-      }
-    }
     function closeCorrModal() {
       document.getElementById('corrModal').classList.add('hidden');
     }
@@ -4801,8 +4681,15 @@
     window._protocolModalOnlyMine = false;
 
     async function loadProtocolsFeed(showToastOnDone) {
+      const sess = (typeof getAuthSession_ === 'function') ? getAuthSession_() : null;
+      const tok = (sess && sess.token) ? String(sess.token).trim() : '';
+      if (!tok) return; // 🛡️ Аудит Н02: не запрашиваем протоколы без активной авторизованной сессии!
       try {
-        const res = await fetchJsonp(AGENT2_PROTOCOLS_WEBAPP_URL + '?mode=get_protocols&client=Q-CENTER', 25000);
+        const clientTag = (typeof getSafeClientTag_ === 'function') ? getSafeClientTag_() : 'Q-CENTER';
+        const res = await fetchJsonp(
+          AGENT2_PROTOCOLS_WEBAPP_URL + '?mode=get_protocols&client=' + encodeURIComponent(clientTag) + '&token=' + encodeURIComponent(tok),
+          25000
+        );
         if (res && res.ok) {
           window._protocolsFeedData = res;
           renderProtocolsFeed();
@@ -4834,7 +4721,7 @@
             const st = p.stats || {};
             const encKey = encodeURIComponent(p.protocolKey || '');
             return `
-              <div onclick="openProtocolDetailModal(decodeURIComponent('${encKey}'))" class="p-3.5 rounded-xl bg-slate-900/90 border border-cyan-800/40 hover:border-cyan-400/80 cursor-pointer transition flex flex-col justify-between gap-2 group">
+              <div data-act="openProtocolDetailModal" data-a1="${encKey}" class="p-3.5 rounded-xl bg-slate-900/90 border border-cyan-800/40 hover:border-cyan-400/80 cursor-pointer transition flex flex-col justify-between gap-2 group">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <span class="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-mono-num text-[10px] font-bold">${p.docDate || '—'}</span>
@@ -5006,7 +4893,7 @@
                       ${optsStatus}
                     </select>
                     <input id="protoComm_${idx}" type="text" placeholder="Комментарий / отчёт..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white placeholder:text-slate-500 outline-none focus:border-cyan-500">
-                    <button onclick="saveProtocolItemStatus('${it.id}', ${idx}, this)" class="w-full py-1 px-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-[11px] cursor-pointer transition">💾 Сохранить отметку</button>
+                    <button data-act="saveProtocolItemStatus" data-a1="${escHtml_(`${it.id}`)}" data-a2="${idx}" class="w-full py-1 px-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-[11px] cursor-pointer transition">💾 Сохранить отметку</button>
                   </td>
                 </tr>
               `;
@@ -5036,7 +4923,14 @@
       }
 
       try {
-        const url = `${AGENT2_PROTOCOLS_WEBAPP_URL}?mode=update_protocol_item&client=Q-CENTER&itemId=${encodeURIComponent(itemId)}&executor=${encodeURIComponent(executor)}&status=${encodeURIComponent(status)}&comment=${encodeURIComponent(comment)}`;
+        const sess = (typeof getAuthSession_ === 'function') ? getAuthSession_() : null;
+        const tok = (sess && sess.token) ? String(sess.token).trim() : '';
+        if (!tok) {
+          showMockToast('⛔ Сессия истекла — войдите по Таб. № и PIN повторно.');
+          return;
+        }
+        const clientTag = (typeof getSafeClientTag_ === 'function') ? getSafeClientTag_() : 'Q-CENTER';
+        const url = `${AGENT2_PROTOCOLS_WEBAPP_URL}?mode=update_protocol_item&client=${encodeURIComponent(clientTag)}&token=${encodeURIComponent(tok)}&itemId=${encodeURIComponent(itemId)}&executor=${encodeURIComponent(executor)}&status=${encodeURIComponent(status)}&comment=${encodeURIComponent(comment)}`;
         const res = await fetchJsonp(url, 25000);
         if (res && res.ok) {
           showMockToast(`✅ Отметка «${status}» сохранена (${executor})`);
@@ -5252,7 +5146,7 @@
                       <span class="text-[10px] text-slate-400 block">Бюджет / Факт:</span>
                       <b class="text-sm text-white">${formatRub(sumPlan)} / <span class="text-emerald-400">${formatRub(sumFact)}</span></b>
                     </div>
-                    <button onclick="openRealUrl('https://script.google.com/macros/s/AKfycbxHUkaMpHu1mipjoEZQpbRfo9C1L4SCkRPi0C1C3-R3yvVxUwCrnDCSDKd6FGmHVvU/exec?mode=folder_gate&client=Q-CENTER&obj=${encodeURIComponent(obj.code)}', 'Папка объекта [${obj.code}]')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-semibold cursor-pointer">
+                    <button data-act="openRealUrl" data-a1="${escHtml_(`https://script.google.com/macros/s/AKfycbxHUkaMpHu1mipjoEZQpbRfo9C1L4SCkRPi0C1C3-R3yvVxUwCrnDCSDKd6FGmHVvU/exec?mode=folder_gate&client=Q-CENTER&obj=${encodeURIComponent(obj.code)}`)}" data-a2="${escHtml_(`Папка объекта [${obj.code}]`)}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-semibold cursor-pointer">
                       📁 Папка ↗
                     </button>
                   </div>
@@ -5607,6 +5501,11 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      const tnInpDom = document.getElementById('erpAuthTnInput');
+      if (tnInpDom) {
+        try { if (!tnInpDom.value) tnInpDom.value = localStorage.getItem('erp_auth_tn_v1') || ''; } catch (eLs) {}
+        tnInpDom.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const p = document.getElementById('erpAuthPinInput'); if (p) p.focus(); } });
+      }
       const pinInp = document.getElementById('erpAuthPinInput');
       if (pinInp) {
         pinInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitDashboardPinLogin(); });
@@ -5618,8 +5517,6 @@
       } else {
         showAuthOverlay_();
       }
-      // 2. ТРИГГЕР №3: Планировщик ежедневной авто-синхронизации ночью в 04:00 утра (перед сменой)
-      scheduleDaily0400Sync();
 
             const ctxBdr = document.getElementById('bdrDynamicsChart').getContext('2d');
       window._bdrDynamicsChart = new Chart(ctxBdr, {
@@ -5785,35 +5682,18 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initRbacAuth();
-      loadProtocolsFeed(false);
+      // 🛡️ Аудит Н02: протоколы загружаются строго после авторизации (в hideAuthOverlay_ / applyLiveDashboardPayload)
     });
   
-    // ⏰ РЕАЛЬНАЯ АВТОМАТИЗАЦИЯ ДАШБОРДА: триггеры времени (07:00 ежедневно + каждые 10 мин)
+    // ⏰ Авто-обновление открытого авторизованного дашборда каждые 10 мин (серверный кэш прогревается триггером Apps Script)
     (function initAutomationSchedule() {
-      // Авто-опрос каждые 10 минут
       if (!window._autoSyncInterval) {
         window._autoSyncInterval = setInterval(() => {
-          console.log('⏰ Авто-триггер времени: периодическая синхронизация дашборда (каждые 10 мин)...');
-          triggerLiveSync('periodic_10m', false);
+          if (typeof getAuthSession_ === 'function' && getAuthSession_()) {
+            triggerLiveSync('periodic_10m', false);
+          }
         }, 10 * 60 * 1000);
       }
-
-      // Ежедневный триггер в 07:00 утра
-      function scheduleDaily0700() {
-        const now = new Date();
-        const next07 = new Date();
-        next07.setHours(7, 0, 0, 0);
-        if (now.getTime() >= next07.getTime()) {
-          next07.setDate(next07.getDate() + 1);
-        }
-        const delay = next07.getTime() - now.getTime();
-        setTimeout(() => {
-          console.log('⏰ Ежедневный утренний триггер: автоматическая синхронизация в 07:00...');
-          triggerLiveSync('daily_0700', true);
-          scheduleDaily0700();
-        }, delay);
-      }
-      scheduleDaily0700();
     })();
 
   </script>
@@ -5949,44 +5829,59 @@
         return;
       }
       btnAi.disabled = true;
-      appendQcSupMsg("Вы: " + q, true);
-      qcSupChatLog.push("Пользователь: " + q);
-      st.textContent = "⏳ ИИ-помощник (Gemini 3.5 Flash) готовит ответ...";
-      st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-blue-950 text-blue-200 border border-blue-800";
+      try {
+        appendQcSupMsg("Вы: " + q, true);
+        qcSupChatLog.push("Пользователь: " + q);
+        st.textContent = "⏳ ИИ-помощник (Gemini 3.5 Flash) готовит ответ...";
+        st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-blue-950 text-blue-200 border border-blue-800";
 
-      const clientParam = getSafeClientTag_();
-      const dashParam = qs.get("dashboard") || "executive";
-      const cbName = "qcAiCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-      const script = document.createElement("script");
-      const timer = setTimeout(() => {
-        delete window[cbName];
-        if (script.parentNode) script.parentNode.removeChild(script);
-        btnAi.disabled = false;
-        st.textContent = "⚠️ ИИ не ответил вовремя. Нажмите «👨‍💻 Передать специалисту».";
-        st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-amber-950 text-amber-200 border border-amber-800";
-      }, 30000);
+        const qs = new URLSearchParams(window.location.search);
+        const clientParam = getSafeClientTag_();
+        const dashParam = qs.get("dashboard") || "executive";
+        const cbName = "qcAiCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        const script = document.createElement("script");
+        const timer = setTimeout(() => {
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          btnAi.disabled = false;
+          st.textContent = "⚠️ ИИ не ответил вовремя. Нажмите «👨‍💻 Передать специалисту».";
+          st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-amber-950 text-amber-200 border border-amber-800";
+        }, 30000);
 
-      window[cbName] = function(res) {
-        clearTimeout(timer);
-        delete window[cbName];
-        if (script.parentNode) script.parentNode.removeChild(script);
-        btnAi.disabled = false;
-        if (res && res.ok && res.answer) {
-          appendQcSupMsg("🤖 ИИ: " + res.answer, false);
-          qcSupChatLog.push("ИИ: " + res.answer);
-          st.textContent = "✅ Ответ получен. Если нужна помощь человека — нажмите «👨‍💻 Передать специалисту».";
-          st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-emerald-950 text-emerald-200 border border-emerald-800";
-        } else {
-          st.textContent = (res && res.error) || "Не удалось получить ответ ИИ.";
+        window[cbName] = function(res) {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          btnAi.disabled = false;
+          if (res && res.ok && res.answer) {
+            appendQcSupMsg("🤖 ИИ: " + res.answer, false);
+            qcSupChatLog.push("ИИ: " + res.answer);
+            st.textContent = "✅ Ответ получен. Если нужна помощь человека — нажмите «👨‍💻 Передать специалисту».";
+            st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-emerald-950 text-emerald-200 border border-emerald-800";
+          } else {
+            st.textContent = (res && res.error) || "Не удалось получить ответ ИИ.";
+            st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-red-950 text-red-200 border border-red-800";
+          }
+        };
+        script.onerror = function() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          btnAi.disabled = false;
+          st.textContent = "⚠️ Ошибка соединения с ИИ-сервером. Повторите или передайте специалисту.";
           st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-red-950 text-red-200 border border-red-800";
-        }
-      };
-      script.src = QC_SUPPORT_CORE_URL +
-        "?action=SUPPORT_AI_CHAT&client=" + encodeURIComponent(clientParam) +
-        "&ctx=" + encodeURIComponent("dashboard=" + dashParam) +
-        "&q=" + encodeURIComponent(q.slice(0, 900)) +
-        "&callback=" + cbName;
-      document.head.appendChild(script);
+        };
+        script.src = QC_SUPPORT_CORE_URL +
+          "?action=SUPPORT_AI_CHAT&client=" + encodeURIComponent(clientParam) +
+          "&ctx=" + encodeURIComponent("dashboard=" + dashParam) +
+          "&q=" + encodeURIComponent(q.slice(0, 900)) +
+          "&callback=" + cbName;
+        document.head.appendChild(script);
+      } catch (eAsk) {
+        btnAi.disabled = false;
+        st.textContent = "⚠️ Внутренняя ошибка чата: " + (eAsk && eAsk.message ? eAsk.message : eAsk);
+        st.className = "text-xs rounded-lg px-3 py-2 mb-2.5 bg-red-950 text-red-200 border border-red-800";
+      }
     }
     async function submitQcSupportTicket() {
       const desc = (document.getElementById("qcSupDesc").value || "").trim();
@@ -6042,5 +5937,31 @@
     }
   </script>
 
+
+  <script>
+    // 🛡️ Аудит Н16: единый делегированный обработчик кликов вместо inline onclick с подстановкой данных API (защита от XSS)
+    document.addEventListener("click", function(ev) {
+      const el = ev.target && ev.target.closest ? ev.target.closest("[data-act]") : null;
+      if (!el) return;
+      const act = el.getAttribute("data-act");
+      const a1 = el.getAttribute("data-a1") || "";
+      const a2 = el.getAttribute("data-a2") || "";
+      if (act === "openRealUrl" && typeof openRealUrl === "function") {
+        openRealUrl(a1, a2);
+      } else if (act === "showMockToast" && typeof showMockToast === "function") {
+        showMockToast(a1);
+      } else if (act === "setScheduleObjFilter" && typeof setScheduleObjFilter === "function") {
+        setScheduleObjFilter(a1);
+      } else if (act === "openObjectHistoryModal" && typeof openObjectHistoryModal === "function") {
+        openObjectHistoryModal(a1);
+      } else if (act === "openEmployeeQrModal" && typeof openEmployeeQrModal === "function") {
+        openEmployeeQrModal(a1, a2);
+      } else if (act === "openProtocolDetailModal" && typeof openProtocolDetailModal === "function") {
+        try { openProtocolDetailModal(decodeURIComponent(a1)); } catch (_) { openProtocolDetailModal(a1); }
+      } else if (act === "saveProtocolItemStatus" && typeof saveProtocolItemStatus === "function") {
+        saveProtocolItemStatus(a1, Number(a2) || 0, el);
+      }
+    });
+  </script>
 </body>
 </html>
