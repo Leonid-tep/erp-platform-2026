@@ -4854,10 +4854,33 @@
     // =========================================================================
     // 📋 АГЕНТ 2: ЛЕНТА ПРОТОКОЛОВ СОВЕЩАНИЙ И ПОРУЧЕНИЙ ДИРЕКТОРА
     // =========================================================================
-    const AGENT2_PROTOCOLS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzg9dTRqsbnwsdBdnmJ1mPCJAnaEpfm1XvAjMGiS8ItgARj052r_4lqaj3YJiTiHsYp/exec';
+    const AGENT2_PROTOCOLS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzNbh0iomZfZVwkGsx9JTILDQZ1yPhF6HaveP1aFg62SmS-_HbzO5aJK2-OYqU0VJgaKg/exec';
     window._protocolsFeedData = { protocols: [], aupStaff: [], statusList: ['Не назначено', 'Ознакомлен', 'В работе', 'Выполнен', 'Просрочен'], sheetUrl: '' };
     window._activeProtocolKey = null;
     window._protocolModalOnlyMine = false;
+
+    async function fetchCore4Json_(url, timeoutMs) {
+      const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 25000) : null;
+      try {
+        const resp = await fetch(url, {
+          method: 'GET',
+          credentials: 'omit',
+          redirect: 'follow',
+          cache: 'no-store',
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        const txt = await resp.text();
+        if (txt && txt.trim().startsWith('{')) {
+          return JSON.parse(txt);
+        }
+      } catch (eFetch) {
+        console.warn('CORE-4 fetch(omit) fallback to JSONP:', eFetch);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+      return await fetchJsonp(url, timeoutMs || 25000);
+    }
 
     async function loadProtocolsFeed(showToastOnDone) {
       const sess = (typeof getAuthSession_ === 'function') ? getAuthSession_() : null;
@@ -4872,7 +4895,7 @@
       }
       try {
         const clientTag = (typeof getSafeClientTag_ === 'function') ? getSafeClientTag_() : 'Q-CENTER';
-        const res = await fetchJsonp(
+        const res = await fetchCore4Json_(
           AGENT2_PROTOCOLS_WEBAPP_URL + '?mode=get_protocols&client=' + encodeURIComponent(clientTag) + '&token=' + encodeURIComponent(tok),
           25000
         );
@@ -5141,7 +5164,7 @@
         }
         const clientTag = (typeof getSafeClientTag_ === 'function') ? getSafeClientTag_() : 'Q-CENTER';
         const url = `${AGENT2_PROTOCOLS_WEBAPP_URL}?mode=update_protocol_item&client=${encodeURIComponent(clientTag)}&token=${encodeURIComponent(tok)}&itemId=${encodeURIComponent(itemId)}&executor=${encodeURIComponent(executor)}&status=${encodeURIComponent(status)}&comment=${encodeURIComponent(comment)}`;
-        const res = await fetchJsonp(url, 25000);
+        const res = await fetchCore4Json_(url, 25000);
         if (res && res.ok) {
           showMockToast(`✅ Отметка «${status}» сохранена (${executor})`);
           await loadProtocolsFeed(false);
