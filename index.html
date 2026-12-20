@@ -1274,12 +1274,16 @@
 
         <!-- 2. БЛОК: КОНТРОЛЬ ПОРУЧЕНИЙ И КОРРЕСПОНДЕНЦИИ (4 КАРТОЧКИ ПО СКРИНШОТУ 2) -->
         <div class="glass-panel p-5 rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/20 via-slate-900/90 to-slate-900/90 space-y-3.5">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
               <i data-lucide="bell-ring" class="w-5 h-5 text-amber-400 animate-bounce"></i>
               <h3 class="text-sm font-bold text-white uppercase tracking-wider">КОНТРОЛЬ ПОРУЧЕНИЙ И КОРРЕСПОНДЕНЦИИ (ПРОИЗВОДСТВО)</h3>
             </div>
-            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-700/60 font-mono-num">Авто-синхронизация с Telegram & Таблицей</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="openRealUrl('inboxProtocolsFolderUrl', 'Папка-сканер: 02_Протоколы_Совещаний')" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white text-[11px] font-bold transition cursor-pointer">📥 Папка-сканер ↗</button>
+              <button onclick="openRealUrl('tasksCenterUrl', 'Таблица: Реестр корреспонденции и поручений 2026')" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold transition cursor-pointer">📋 Реестр 2026 ↗</button>
+              <button onclick="openCorrModal('all')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer font-medium"><span id="prodAllTasksBtnText">Все задачи (0)</span></button>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1293,14 +1297,14 @@
                   </div>
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
-                  <span class="text-2xl font-bold font-mono-num text-amber-400">0</span>
+                  <span id="prodCardUnassignedNum" class="text-2xl font-bold font-mono-num text-amber-400">0</span>
                   <span class="text-[11px] text-amber-300/80">ожидают резолюции</span>
                 </div>
-                <div class="mt-2 pt-2 border-t border-amber-900/30 text-[11px] text-slate-300 leading-relaxed">
-                  • Нет новых входящих писем
+                <div id="prodCardUnassignedSub" class="mt-2 pt-2 border-t border-amber-900/30 text-[11px] text-slate-300 leading-relaxed">
+                  • Все задачи распределены
                 </div>
               </div>
-              <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-amber-950/50 hover:bg-amber-900/60 border border-amber-700/60 text-amber-300 text-xs font-medium flex items-center justify-center gap-1.5 transition">
+              <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-amber-950/50 hover:bg-amber-900/60 border border-amber-700/60 text-amber-300 text-xs font-medium flex items-center justify-center gap-1.5 transition cursor-pointer">
                 <span>Назначить исполнителя</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </button>
@@ -1316,14 +1320,14 @@
                   </div>
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
-                  <span class="text-2xl font-bold font-mono-num text-cyan-400">0</span>
+                  <span id="prodCardDirectorNum" class="text-2xl font-bold font-mono-num text-cyan-400">0</span>
                   <span class="text-[11px] text-cyan-300/80">в работе у отделов</span>
                 </div>
-                <div class="mt-2 pt-2 border-t border-cyan-900/30 text-[11px] text-slate-300 leading-relaxed">
+                <div id="prodCardDirectorSub" class="mt-2 pt-2 border-t border-cyan-900/30 text-[11px] text-slate-300 leading-relaxed">
                   • Активных поручений нет
                 </div>
               </div>
-              <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-700/60 text-cyan-300 text-xs font-medium flex items-center justify-center gap-1.5 transition">
+              <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-700/60 text-cyan-300 text-xs font-medium flex items-center justify-center gap-1.5 transition cursor-pointer">
                 <span>Статус по отделам</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </button>
@@ -1339,14 +1343,14 @@
                   </div>
                 </div>
                 <div class="mt-2 flex items-baseline gap-2">
-                  <span class="text-2xl font-bold font-mono-num text-purple-300">0</span>
+                  <span id="prodCardProtocolsNum" class="text-2xl font-bold font-mono-num text-purple-300">0</span>
                   <span class="text-[11px] text-purple-300/80">пунктов на контроле</span>
                 </div>
-                <div class="mt-2 pt-2 border-t border-purple-900/30 text-[11px] text-slate-300 leading-relaxed">
+                <div id="prodCardProtocolsSub" class="mt-2 pt-2 border-t border-purple-900/30 text-[11px] text-slate-300 leading-relaxed">
                   • Активных протоколов нет
                 </div>
               </div>
-              <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-purple-950/50 hover:bg-purple-900/60 border border-purple-700/60 text-purple-300 text-xs font-medium flex items-center justify-center gap-1.5 transition">
+              <button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-purple-950/50 hover:bg-purple-900/60 border border-purple-700/60 text-purple-300 text-xs font-medium flex items-center justify-center gap-1.5 transition cursor-pointer">
                 <span>Контрольные сроки</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </button>
@@ -1708,24 +1712,30 @@
   </main>
 
   <!-- МОДАЛЬНОЕ ОКНО: КОРРЕСПОНДЕНЦИЯ, ПОРУЧЕНИЯ И ПРОТОКОЛЫ -->
-  <div id="corrModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-    <div class="glass-panel w-full max-w-3xl rounded-2xl border border-brand-border shadow-2xl flex flex-col max-h-[85vh] overflow-hidden">
-      <div class="p-5 border-b border-brand-border flex items-center justify-between bg-slate-900/80">
+  <div id="corrModal" onclick="closeCorrModal()" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="glass-panel w-full max-w-4xl rounded-2xl border border-brand-border shadow-2xl flex flex-col max-h-[88vh] overflow-hidden bg-slate-950/95">
+      <div class="p-4 sm:p-5 border-b border-brand-border flex items-center justify-between bg-slate-900/90">
         <div class="flex items-center gap-3">
           <div class="p-2.5 rounded-xl bg-cyan-950 text-cyan-400 border border-cyan-800">
             <i data-lucide="clipboard-check" class="w-5 h-5"></i>
           </div>
           <div>
             <h3 id="corrModalTitle" class="font-bold text-white text-base">Центр поручений, писем и протоколов совещаний</h3>
-            <p class="text-xs text-slate-400">Контроль сроков исполнения по корпоративным планеркам и протоколам Заказчика</p>
+            <p class="text-xs text-slate-400">Контроль сроков исполнения по корпоративным планеркам, письмам и протоколам Заказчика</p>
           </div>
         </div>
         <button onclick="closeCorrModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div id="corrModalBody" class="p-5 overflow-y-auto space-y-3 text-xs"></div>
-      <div class="px-5 py-3 border-t border-brand-border bg-slate-900/60 flex justify-end">
+      <div id="corrModalTabs" class="px-4 sm:px-5 py-2.5 border-b border-slate-800/80 bg-slate-900/50 flex flex-wrap items-center gap-1.5 text-xs"></div>
+      <div id="corrModalBody" class="p-4 sm:p-5 overflow-y-auto space-y-3 text-xs flex-1"></div>
+      <div class="px-4 sm:px-5 py-3 border-t border-brand-border bg-slate-900/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openRealUrl('tasksCenterUrl', 'Таблица: Реестр корреспонденции и поручений 2026')" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer transition">📋 Реестр корреспонденции ↗</button>
+          <button onclick="openRealUrl('protocolsSheetUrl', 'Таблица: Реестр протоколов совещаний')" class="px-3 py-1.5 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-purple-100 border border-purple-700/70 text-xs font-semibold cursor-pointer transition">📄 Реестр протоколов ↗</button>
+          <button onclick="openRealUrl('inboxProtocolsFolderUrl', 'Папка-сканер: 02_Протоколы_Совещаний')" class="px-3 py-1.5 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer transition">📥 Папка-сканер ↗</button>
+        </div>
         <button onclick="closeCorrModal()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium cursor-pointer">Закрыть</button>
       </div>
     </div>
@@ -1960,9 +1970,15 @@
               hideAuthOverlay_(data.authUser || { fio: 'Авторизованный пользователь', pos: '' });
               if (data.company && window.REAL_URLS) {
                 const c = data.company;
-                ['reestrUrl','planUrl','scheduleResourcesUrl','finRegisterUrl','finRegUrl','tabelUrl','payrollUrl','aupPayrollUrl','aupTabelUrl','otitbUrl','otitbMatrixUrl','staffUrl','staffRegistryUrl','corrUrl','tasksCenterUrl','warehouseUrl','bddsUrl','bdrSummaryUrl','rbacUrl','securityRbacUrl','yandexDiskUrl'].forEach(k => {
+                ['reestrUrl','planUrl','scheduleResourcesUrl','finRegisterUrl','finRegUrl','tabelUrl','payrollUrl','aupPayrollUrl','aupTabelUrl','otitbUrl','otitbMatrixUrl','staffUrl','staffRegistryUrl','corrUrl','tasksCenterUrl','protocolsSheetUrl','inboxProtocolsFolderUrl','warehouseUrl','bddsUrl','bdrSummaryUrl','rbacUrl','securityRbacUrl','yandexDiskUrl'].forEach(k => {
                   if (c[k]) window.REAL_URLS[k] = c[k];
                 });
+                if (!window.REAL_URLS.inboxProtocolsFolderUrl && data.tasksSummary && data.tasksSummary.inboxProtocolsFolderUrl) {
+                  window.REAL_URLS.inboxProtocolsFolderUrl = data.tasksSummary.inboxProtocolsFolderUrl;
+                }
+                if (!window.REAL_URLS.protocolsSheetUrl && data.tasksSummary && data.tasksSummary.protocolsSheetUrl) {
+                  window.REAL_URLS.protocolsSheetUrl = data.tasksSummary.protocolsSheetUrl;
+                }
                 if (!window.REAL_URLS.scheduleResourcesUrl && data.scheduleContour && data.scheduleContour.sheetUrl) {
                   window.REAL_URLS.scheduleResourcesUrl = data.scheduleContour.sheetUrl;
                 }
@@ -2007,6 +2023,34 @@
       if (keyOrUrl === 'bddsUrl' && (!targetUrl || !String(targetUrl).startsWith('http'))) {
         const ld = window._liveDashboardData || {};
         targetUrl = (ld.company && ld.company.bddsUrl) || (ld.bddsContour && ld.bddsContour.sheetUrl) || '';
+      }
+      if (keyOrUrl === 'inboxProtocolsFolderUrl' && (!targetUrl || !String(targetUrl).startsWith('http'))) {
+        const ld = window._liveDashboardData || {};
+        const pf = window._protocolsFeedData || {};
+        targetUrl = (ld.company && ld.company.inboxProtocolsFolderUrl)
+          || (ld.tasksSummary && ld.tasksSummary.inboxProtocolsFolderUrl)
+          || (ld.tasksCenter && ld.tasksCenter.inboxProtocolsFolderUrl)
+          || pf.protocolsFolderUrl
+          || '';
+      }
+      if (keyOrUrl === 'tasksCenterUrl' && (!targetUrl || !String(targetUrl).startsWith('http'))) {
+        const ld = window._liveDashboardData || {};
+        targetUrl = REAL_URLS.corrUrl
+          || (ld.company && (ld.company.tasksCenterUrl || ld.company.corrUrl))
+          || (ld.tasksSummary && ld.tasksSummary.corrSheetUrl)
+          || (ld.tasksCenter && ld.tasksCenter.tasksCenterUrl)
+          || '';
+      }
+      if (keyOrUrl === 'protocolsSheetUrl' && (!targetUrl || !String(targetUrl).startsWith('http'))) {
+        const ld = window._liveDashboardData || {};
+        const pf = window._protocolsFeedData || {};
+        targetUrl = (ld.company && ld.company.protocolsSheetUrl)
+          || (ld.tasksSummary && ld.tasksSummary.protocolsSheetUrl)
+          || (ld.tasksCenter && ld.tasksCenter.protocolsSheetUrl)
+          || pf.sheetUrl
+          || REAL_URLS.tasksCenterUrl
+          || REAL_URLS.corrUrl
+          || '';
       }
       if (targetUrl && targetUrl.startsWith('http')) {
         window.open(targetUrl, '_blank', 'noopener');
@@ -2449,12 +2493,19 @@
 
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
       setTxt('execAllTasksBtnText', `Все задачи (${cntAllTasks})`);
+      setTxt('prodAllTasksBtnText', `Все задачи (${cntAllTasks})`);
       setTxt('execCardUnassignedNum', String(cntUnassigned));
+      setTxt('prodCardUnassignedNum', String(cntUnassigned));
       setTxt('execCardUnassignedSub', cntUnassigned > 0 ? `• Требуют назначения: ${cntUnassigned}` : '• Все задачи распределены');
+      setTxt('prodCardUnassignedSub', cntUnassigned > 0 ? `• Требуют назначения: ${cntUnassigned}` : '• Все задачи распределены');
       setTxt('execCardDirectorNum', String(cntDirector));
+      setTxt('prodCardDirectorNum', String(cntDirector));
       setTxt('execCardDirectorSub', cntDirector > 0 ? `• Активных писем/поручений: ${cntDirector}` : '• Активных поручений нет');
+      setTxt('prodCardDirectorSub', cntDirector > 0 ? `• Активных писем/поручений: ${cntDirector}` : '• Активных поручений нет');
       setTxt('execCardProtocolsNum', String(cntProtocols));
+      setTxt('prodCardProtocolsNum', String(cntProtocols));
       setTxt('execCardProtocolsSub', cntProtocols > 0 ? `• Пунктов протоколов: ${cntProtocols}` : '• Активных протоколов нет');
+      setTxt('prodCardProtocolsSub', cntProtocols > 0 ? `• Пунктов протоколов: ${cntProtocols}` : '• Активных протоколов нет');
       setTxt('execCardOverdueNum', String(cntOverdue));
       setTxt('prodCardOverdueNum', String(cntOverdue));
       const overdueSubHtml = cntOverdue > 0
@@ -2475,27 +2526,35 @@
         }
       }
 
-      // 2. Обновляем живые поручения и протоколы из таблицы «Центр поручений, корреспонденции и протоколов 2026»
-      if (tc && tc.allTasks && tc.allTasks.length > 0) {
-        MOCK_CORR.all = tc.allTasks;
-        if (tc.unassigned && tc.unassigned.length) MOCK_CORR.unassigned = tc.unassigned;
-        if (tc.directorInstructions && tc.directorInstructions.length) MOCK_CORR.in_progress = tc.directorInstructions;
-        if (tc.customerProtocols && tc.customerProtocols.length) MOCK_CORR.protocols = tc.customerProtocols;
-        if (tc.overdueOrUrgent && tc.overdueOrUrgent.length) MOCK_CORR.overdue = tc.overdueOrUrgent;
+      // 2. Обновляем живые поручения и протоколы из tasksSummary / tasksCenter + _protocolsFeedData
+      const srcAll = (tc && Array.isArray(tc.allTasks)) ? tc.allTasks : (Array.isArray(ts.allTasks) ? ts.allTasks : []);
+      const srcUnass = (tc && Array.isArray(tc.unassigned)) ? tc.unassigned : (Array.isArray(ts.unassignedList) ? ts.unassignedList : []);
+      const srcDir = (tc && Array.isArray(tc.directorInstructions)) ? tc.directorInstructions : (Array.isArray(ts.directorList) ? ts.directorList : []);
+      const srcProto = (tc && Array.isArray(tc.customerProtocols)) ? tc.customerProtocols : (Array.isArray(ts.protocolsList) ? ts.protocolsList : []);
+      const srcOver = (tc && Array.isArray(tc.overdueOrUrgent)) ? tc.overdueOrUrgent : (Array.isArray(ts.overdueList) ? ts.overdueList : []);
 
-        if (tc.byDepartment) {
-          ['supply', 'production', 'bfu'].forEach(deptKey => {
-            const deptItems = tc.byDepartment[deptKey] || [];
-            if (deptItems.length > 0 && FUNC_CONTOURS[deptKey]) {
-              FUNC_CONTOURS[deptKey].tasks = deptItems.map(it => ({
-                tag: `${it.type} • ${it.id} (Объект [${it.object || 'Все'}])`,
-                text: it.subj,
-                due: `Срок: ${it.dueDate} • ${it.status} (${it.assignee})`,
-                url: tc.tasksCenterUrl || REAL_URLS.tasksCenterUrl
-              }));
-            }
-          });
-        }
+      MOCK_CORR.all = srcAll.slice();
+      MOCK_CORR.unassigned = srcUnass.slice();
+      MOCK_CORR.in_progress = srcDir.slice();
+      MOCK_CORR.protocols = srcProto.slice();
+      MOCK_CORR.overdue = srcOver.slice();
+
+      if (ts.inboxProtocolsFolderUrl && window.REAL_URLS) window.REAL_URLS.inboxProtocolsFolderUrl = ts.inboxProtocolsFolderUrl;
+      if (ts.protocolsSheetUrl && window.REAL_URLS) window.REAL_URLS.protocolsSheetUrl = ts.protocolsSheetUrl;
+      if (ts.corrSheetUrl && window.REAL_URLS && !window.REAL_URLS.tasksCenterUrl) window.REAL_URLS.tasksCenterUrl = ts.corrSheetUrl;
+
+      if (tc && tc.byDepartment) {
+        ['supply', 'production', 'bfu'].forEach(deptKey => {
+          const deptItems = tc.byDepartment[deptKey] || [];
+          if (deptItems.length > 0 && FUNC_CONTOURS[deptKey]) {
+            FUNC_CONTOURS[deptKey].tasks = deptItems.map(it => ({
+              tag: `${it.type} • ${it.id} (Объект [${it.object || 'Все'}])`,
+              text: it.subj,
+              due: `Срок: ${it.dueDate} • ${it.status} (${it.assignee})`,
+              url: tc.tasksCenterUrl || REAL_URLS.tasksCenterUrl
+            }));
+          }
+        });
       }
 
       
@@ -2954,9 +3013,15 @@
           hideAuthOverlay_(syncedData.authUser || { fio: 'Авторизованный пользователь', pos: '' });
           if (syncedData.company && window.REAL_URLS) {
             const c = syncedData.company;
-            ['reestrUrl','planUrl','scheduleResourcesUrl','finRegisterUrl','finRegUrl','tabelUrl','payrollUrl','aupPayrollUrl','aupTabelUrl','otitbUrl','otitbMatrixUrl','staffUrl','staffRegistryUrl','corrUrl','tasksCenterUrl','warehouseUrl','bddsUrl','bdrSummaryUrl','rbacUrl','securityRbacUrl','yandexDiskUrl'].forEach(k => {
+            ['reestrUrl','planUrl','scheduleResourcesUrl','finRegisterUrl','finRegUrl','tabelUrl','payrollUrl','aupPayrollUrl','aupTabelUrl','otitbUrl','otitbMatrixUrl','staffUrl','staffRegistryUrl','corrUrl','tasksCenterUrl','protocolsSheetUrl','inboxProtocolsFolderUrl','warehouseUrl','bddsUrl','bdrSummaryUrl','rbacUrl','securityRbacUrl','yandexDiskUrl'].forEach(k => {
               if (c[k]) window.REAL_URLS[k] = c[k];
             });
+            if (!window.REAL_URLS.inboxProtocolsFolderUrl && syncedData.tasksSummary && syncedData.tasksSummary.inboxProtocolsFolderUrl) {
+              window.REAL_URLS.inboxProtocolsFolderUrl = syncedData.tasksSummary.inboxProtocolsFolderUrl;
+            }
+            if (!window.REAL_URLS.protocolsSheetUrl && syncedData.tasksSummary && syncedData.tasksSummary.protocolsSheetUrl) {
+              window.REAL_URLS.protocolsSheetUrl = syncedData.tasksSummary.protocolsSheetUrl;
+            }
             if (c.otitbUrl) window.REAL_URLS.otitbMatrixUrl = c.otitbUrl;
             if (c.finRegisterUrl) window.REAL_URLS.finRegUrl = c.finRegisterUrl;
             if (c.staffUrl) window.REAL_URLS.staffRegistryUrl = c.staffUrl;
@@ -4713,25 +4778,71 @@
     MOCK_CORR.all = [];
 
     function openCorrModal(tab) {
+      const activeTab = ['all', 'unassigned', 'in_progress', 'protocols', 'overdue'].includes(tab) ? tab : 'all';
       const modal = document.getElementById('corrModal');
       const body = document.getElementById('corrModalBody');
-      const items = MOCK_CORR[tab] || MOCK_CORR.all;
-      body.innerHTML = items.map(it => `
-        <div class="p-3.5 rounded-xl bg-slate-900 border border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 text-[10px] font-bold">${it.type}</span>
-              <span class="font-mono-num text-white font-bold">${it.num || it.id}</span>
-              <span class="text-slate-400">• ${it.from}</span>
+      const titleEl = document.getElementById('corrModalTitle');
+      const tabsEl = document.getElementById('corrModalTabs');
+
+      const tabMeta = {
+        all:         { label: 'Все задачи',          title: 'Все активные письма, поручения и протоколы', empty: 'Активных писем, поручений и пунктов протоколов сейчас нет.' },
+        unassigned:  { label: 'Не назначено',        title: 'Назначить исполнителя (без резолюции)',     empty: 'Все задачи и письма распределены по исполнителям.' },
+        in_progress: { label: 'Поручения директора', title: 'Статус поручений и входящих по отделам',    empty: 'Активных входящих писем и поручений директора нет.' },
+        protocols:   { label: 'Протоколы',           title: 'Протоколы совещаний и контрольные сроки',   empty: 'Активных пунктов протоколов на контроле нет.' },
+        overdue:     { label: 'Просрочено',          title: 'Эскалация директору (просрочено / <24ч)',   empty: 'Просроченных поручений и нарушений сроков нет.' }
+      };
+
+      if (titleEl) titleEl.innerText = tabMeta[activeTab].title;
+      if (tabsEl) {
+        tabsEl.innerHTML = Object.keys(tabMeta).map(k => {
+          const cnt = (MOCK_CORR[k] || []).length;
+          const isAct = (k === activeTab);
+          const cls = isAct
+            ? 'px-3 py-1 rounded-lg bg-cyan-600 text-white font-bold cursor-pointer'
+            : 'px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer';
+          return `<button onclick="openCorrModal('${k}')" class="${cls}">${tabMeta[k].label} (${cnt})</button>`;
+        }).join('');
+      }
+
+      const items = Array.isArray(MOCK_CORR[activeTab]) ? MOCK_CORR[activeTab] : [];
+      if (items.length === 0) {
+        const primaryKey = (activeTab === 'protocols') ? 'protocolsSheetUrl' : 'tasksCenterUrl';
+        const primaryTitle = (activeTab === 'protocols') ? '📄 Открыть Реестр протоколов ↗' : '📋 Открыть Реестр корреспонденции 2026 ↗';
+        body.innerHTML = `
+          <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800 text-center space-y-3">
+            <div class="text-emerald-400 font-semibold text-sm">✅ ${escHtml_(tabMeta[activeTab].empty)}</div>
+            <p class="text-slate-400 text-xs">Вы можете напрямую открыть рабочую Google Таблицу или папку-сканер для добавления нового поручения или протокола:</p>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button onclick="openRealUrl('${primaryKey}', '${escHtml_(primaryTitle)}')" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer transition">${primaryTitle}</button>
+              <button onclick="openRealUrl('inboxProtocolsFolderUrl', 'Папка-сканер: 02_Протоколы_Совещаний')" class="px-3.5 py-2 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer transition">📥 Открыть папку-сканер протоколов ↗</button>
             </div>
-            <div class="text-slate-200 mt-1.5 font-medium">${it.subj}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700 whitespace-nowrap font-mono-num text-[11px]">${it.sla}</span>
-            <button onclick="openRealUrl('tasksCenterUrl', 'Таблица поручений и протоколов 2026')" class="px-2.5 py-1 rounded-lg bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-700 text-[11px] font-semibold cursor-pointer">Открыть ↗</button>
-          </div>
-        </div>
-      `).join('');
+          </div>`;
+      } else {
+        body.innerHTML = items.map(it => {
+          const targetUrl = (it.url && String(it.url).startsWith('http')) ? it.url : ((it.type === 'Протокол') ? 'protocolsSheetUrl' : 'tasksCenterUrl');
+          const safeTarget = String(targetUrl).replace(/'/g, "\\'");
+          const badgeCls = it.isOverdue
+            ? 'bg-rose-950 text-rose-300 border-rose-800'
+            : (it.type === 'Протокол' ? 'bg-purple-950 text-purple-300 border-purple-800' : 'bg-cyan-950 text-cyan-300 border-cyan-800');
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-900 border border-brand-border hover:border-cyan-600/60 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${badgeCls}">${escHtml_(it.type || 'Поручение')}</span>
+                  <span class="font-mono-num text-white font-bold">${escHtml_(it.num || it.id || '—')}</span>
+                  ${it.object ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono-num text-[10px]">[${escHtml_(it.object)}]</span>` : ''}
+                  <span class="text-slate-400">• ${escHtml_(it.from || '')}</span>
+                </div>
+                <div class="text-slate-200 mt-1.5 font-medium">${escHtml_(it.subj || it.text || 'Без описания')}</div>
+                <div class="text-[11px] text-slate-400 mt-1">👤 Исполнитель: <span class="text-slate-200 font-semibold">${escHtml_(it.resp || 'Не назначен')}</span>${it.status ? ` • Статус: <span class="text-cyan-300">${escHtml_(it.status)}</span>` : ''}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 ${it.isOverdue ? 'text-rose-300 border-rose-700/60' : 'text-amber-300 border-slate-700'} border whitespace-nowrap font-mono-num text-[11px]">${escHtml_(it.sla || it.deadline || 'В работе')}</span>
+                <button onclick="openRealUrl('${safeTarget}', 'Открыть документ в реестре')" class="px-2.5 py-1 rounded-lg bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-700 text-[11px] font-semibold cursor-pointer whitespace-nowrap">Открыть файл ↗</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
       modal.classList.remove('hidden');
       lucide.createIcons();
     }
@@ -4751,7 +4862,14 @@
     async function loadProtocolsFeed(showToastOnDone) {
       const sess = (typeof getAuthSession_ === 'function') ? getAuthSession_() : null;
       const tok = (sess && sess.token) ? String(sess.token).trim() : '';
-      if (!tok) return; // 🛡️ Аудит Н02: не запрашиваем протоколы без активной авторизованной сессии!
+      if (!tok) {
+        if (showToastOnDone) showMockToast('🔒 Требуется вход по Таб. № + PIN для загрузки протоколов');
+        return; // 🛡️ Аудит Н02: не запрашиваем протоколы без активной авторизованной сессии!
+      }
+      const refreshBtns = Array.from(document.querySelectorAll('button[onclick="loadProtocolsFeed(true)"]'));
+      if (showToastOnDone) {
+        refreshBtns.forEach(b => { b.disabled = true; b.innerText = '⏳ Обновляем...'; });
+      }
       try {
         const clientTag = (typeof getSafeClientTag_ === 'function') ? getSafeClientTag_() : 'Q-CENTER';
         const res = await fetchJsonp(
@@ -4760,19 +4878,43 @@
         );
         if (res && res.ok) {
           window._protocolsFeedData = res;
+          if (window.REAL_URLS) {
+            if (res.sheetUrl) window.REAL_URLS.protocolsSheetUrl = res.sheetUrl;
+            if (res.protocolsFolderUrl) window.REAL_URLS.inboxProtocolsFolderUrl = res.protocolsFolderUrl;
+          }
           renderProtocolsFeed();
           if (window._activeProtocolKey) {
             renderProtocolModalBody(window._activeProtocolKey);
           }
           if (showToastOnDone) {
-            showMockToast('✅ Лента протоколов обновлена (' + (res.protocols ? res.protocols.length : 0) + ' док.)');
+            const cntDocs = res.protocols ? res.protocols.length : 0;
+            showMockToast(cntDocs > 0
+              ? ('✅ Лента протоколов обновлена (' + cntDocs + ' док.)')
+              : '✅ Лента проверена: в папке «02_Протоколы_Совещаний» пока 0 протоколов');
           }
+        } else {
+          const errMsg = (res && res.error) ? res.error : 'Сервер протоколов (CORE-4) не вернул данные.';
+          console.warn('Ошибка ответа CORE-4:', errMsg);
+          const errHtml = '<div class="p-3 rounded-xl bg-rose-950/40 border border-rose-800/60 text-rose-200 col-span-full">⚠️ ' + escHtml_(errMsg) + '</div>';
+          ['execProtocolsFeed', 'prodProtocolsFeed'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = errHtml;
+          });
+          if (showToastOnDone) showMockToast('⚠️ ' + errMsg);
         }
       } catch (err) {
         console.warn('Не удалось загрузить ленту протоколов из Агента 2:', err);
-        const execEl = document.getElementById('execProtocolsFeed');
-        if (execEl && (!window._protocolsFeedData.protocols || window._protocolsFeedData.protocols.length === 0)) {
-          execEl.innerHTML = '<div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-slate-400">⚠️ Не удалось загрузить ленту протоколов. Нажмите «Обновить протоколы».</div>';
+        const errHtml = '<div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-slate-400 col-span-full">⚠️ Не удалось загрузить ленту протоколов. Нажмите «Обновить протоколы».</div>';
+        ['execProtocolsFeed', 'prodProtocolsFeed'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && (!window._protocolsFeedData.protocols || window._protocolsFeedData.protocols.length === 0)) {
+            el.innerHTML = errHtml;
+          }
+        });
+        if (showToastOnDone) showMockToast('⚠️ Нет ответа от сервиса протоколов (CORE-4)');
+      } finally {
+        if (showToastOnDone) {
+          refreshBtns.forEach(b => { b.disabled = false; b.innerText = '🔄 Обновить протоколы'; });
         }
       }
     }
